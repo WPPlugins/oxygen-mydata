@@ -1,0 +1,357 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"Project-Id-Version: Oxygen MyData for WooCommerce\n"
+"POT-Creation-Date: 2022-08-04 19:30+0300\n"
+"PO-Revision-Date: 2022-07-29 01:36+0300\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 2.4\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-WPHeader: oxygen-mydata.php\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
+"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
+"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.min.js\n"
+
+#: inc/class-oxygen.php:91
+msgid "Settings"
+msgstr ""
+
+#. Author of the plugin/theme
+#: inc/class-oxygenorder.php:101 inc/class-oxygenorder.php:1002
+#: inc/class-oxygenwoosettings.php:74
+msgid "Oxygen"
+msgstr ""
+
+#: inc/class-oxygenorder.php:120
+msgid "Oxygen setup"
+msgstr ""
+
+#: inc/class-oxygenorder.php:140 inc/class-oxygenorder.php:1026
+#: inc/class-oxygenorder.php:1132
+msgid "View Invoice"
+msgstr ""
+
+#: inc/class-oxygenorder.php:141 inc/class-oxygenorder.php:1027
+#: inc/class-oxygenorder.php:1133
+msgid "PDF Download"
+msgstr ""
+
+#: inc/class-oxygenorder.php:142
+msgid "Oxygen invoice:"
+msgstr ""
+
+#: inc/class-oxygenorder.php:153
+msgid "Payment Note Type"
+msgstr ""
+
+#: inc/class-oxygenorder.php:167
+msgid "Create Invoice"
+msgstr ""
+
+#: inc/class-oxygenorder.php:172
+msgid "View Notice"
+msgstr ""
+
+#: inc/class-oxygenorder.php:176
+msgid "Create Notice"
+msgstr ""
+
+#. translators: %s: URL to Oxygen platform
+#: inc/class-oxygenorder.php:261
+#, php-format
+msgid ""
+"<p>The Oxygen API key is missing. <a href=\"%s\">Click here to add one</a>.</"
+"p>"
+msgstr ""
+
+#: inc/class-oxygenorder.php:318
+msgid "Invalid Oxygen action"
+msgstr ""
+
+#: inc/class-oxygenorder.php:322 inc/class-oxygenorder.php:348
+msgid "Payment Note Type has not been defined"
+msgstr ""
+
+#: inc/class-oxygenorder.php:355
+msgid "Invalid Payment Note Type"
+msgstr ""
+
+#: inc/class-oxygenorder.php:392
+msgid "Payment method not found"
+msgstr ""
+
+#: inc/class-oxygenorder.php:419
+msgid "Invoice details are missing or incomplete"
+msgstr ""
+
+#: inc/class-oxygenorder.php:486
+msgid "Could not create contact"
+msgstr ""
+
+#: inc/class-oxygenorder.php:559
+msgid "Shipping: "
+msgstr ""
+
+#: inc/class-oxygenorder.php:638
+msgid "Invoice Created"
+msgstr ""
+
+#: inc/class-oxygenorder.php:642
+msgid "Could not save PDF invoice file in "
+msgstr ""
+
+#: inc/class-oxygenorder.php:673
+msgid "Could not create notice"
+msgstr ""
+
+#: inc/class-oxygenorder.php:676
+msgid "Could not create invoice"
+msgstr ""
+
+#: inc/class-oxygenorder.php:754 inc/class-oxygenorder.php:796
+#: inc/class-oxygenorder.php:889 inc/class-oxygenorder.php:913
+#: inc/class-oxygenorder.php:964
+msgid "VAT #"
+msgstr ""
+
+#: inc/class-oxygenorder.php:755
+msgid "ex. EL1234567890"
+msgstr ""
+
+#: inc/class-oxygenorder.php:760 inc/class-oxygenorder.php:806
+msgid "Work Field"
+msgstr ""
+
+#: inc/class-oxygenorder.php:761
+msgid "ex. Accountant"
+msgstr ""
+
+#: inc/class-oxygenorder.php:766 inc/class-oxygenorder.php:815
+#: inc/class-oxygenorder.php:974
+msgid "Tax Office"
+msgstr ""
+
+#: inc/class-oxygenorder.php:767
+msgid "ex. D"
+msgstr ""
+
+#: inc/class-oxygenorder.php:772
+msgid "I need an invoice"
+msgstr ""
+
+#: inc/class-oxygenorder.php:797
+msgctxt "placeholder"
+msgid "VAT #"
+msgstr ""
+
+#: inc/class-oxygenorder.php:807
+msgctxt "placeholder"
+msgid "Work Field"
+msgstr ""
+
+#: inc/class-oxygenorder.php:816
+msgctxt "placeholder"
+msgid "Tax Office"
+msgstr ""
+
+#: inc/class-oxygenorder.php:825 inc/class-oxygenorder.php:898
+#: inc/class-oxygenorder.php:925 inc/class-oxygenorder.php:979
+msgid "Issue invoice"
+msgstr ""
+
+#: inc/class-oxygenorder.php:826
+msgctxt "placeholder"
+msgid "Issue invoice"
+msgstr ""
+
+#: inc/class-oxygenorder.php:892 inc/class-oxygenorder.php:917
+#: inc/class-oxygenorder.php:969
+msgid "Work field"
+msgstr ""
+
+#: inc/class-oxygenorder.php:895 inc/class-oxygenorder.php:921
+msgid "Tax office"
+msgstr ""
+
+#: inc/class-oxygenorder.php:928
+msgid "1 is on, 0 is off"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:92
+msgid "Could not connect to Oxygen."
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:94
+msgid "Connected to Oxygen"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:147
+msgid "Oxygen Settings"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:149
+msgid "The following options are used to configure the Oxygen Pelatologio"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:154
+msgid "Oxygen API Key"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:155
+msgid "API key provided by Oxygen Pelatologio"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:158
+msgid ""
+"API key provided by <a href=\"https://www.pelatologio.gr/\" target=\"_blank"
+"\" title=\"Oxygen Pelatologio\">Oxygen Pelatologio</a>"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:162
+msgid "Enviroment"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:166
+msgid "Live"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:167
+msgid "Test"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:171
+msgid "Default myData Category"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:177
+msgid "Default myData Classification Type"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:184
+msgid "Default Customer"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:190
+msgid "Customer VAT Key"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:196
+msgid "Customer Working Field Key"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:202
+msgid "Customer Tax Office Field Key"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:208
+msgid "Issue an invoice when this field is checked"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:214
+msgid "Create the checkout fields for me"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:215
+msgid ""
+"The Oxygen plugin will create the fields for the customer VAT and Work Field "
+"for you"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:224
+msgid "Default Document Type"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:228
+msgid "Default Receipt Document Type"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:232
+msgid "Type of receipt document to create when the below order status is met"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:236
+msgid "Default Invoice Document Type"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:240
+msgid "Type of invoice document to create when the below order status is met"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:244
+msgid "Default Order Status"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:247
+msgid "Do not autocreate"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:248
+msgid "Order status to autocreate the invoice"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:255
+msgid "Numbering Sequences (Series)"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:275
+msgid "Taxes Configuration"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:296
+msgid "Payment Methods"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:427
+msgid "Inactive"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:511
+msgctxt "Oxygen product settings"
+msgid "Oxygen options"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:537
+msgid "Product myData Category"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:539 inc/class-oxygenwoosettings.php:552
+msgid "This will override the category value"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:550
+msgid "Product myData Classification Type"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:573 inc/class-oxygenwoosettings.php:620
+msgid "myData Category"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:588 inc/class-oxygenwoosettings.php:637
+msgid "myData Type"
+msgstr ""
+
+#. Plugin Name of the plugin/theme
+msgid "Oxygen MyData"
+msgstr ""
+
+#. Plugin URI of the plugin/theme
+msgid "https://wordpress.org/plugins/oxygen-mydata/"
+msgstr ""
+
+#. Description of the plugin/theme
+msgid ""
+"A WordPress plugin to connect WooCommerce with Oxygen Pelatologio and MyData"
+msgstr ""
+
+#. Author URI of the plugin/theme
+msgid "https://pelatologio.gr/"
+msgstr ""

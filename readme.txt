@@ -5,11 +5,11 @@ Plugin URI: https://wordpress.org/plugins/oxygen-mydata/
 Contributors: oxygensuite, spyrosvl
 Tags: oxygen, mydata, invoices, woocommerce invoices, invoices Greece
 Requires at least: 5.5
-Tested up to: 6.0.1
+Tested up to: 6.0.2
 WC requires at least: 4.7
-WC tested up to: 6.7
-Version: 1.0.0
-Stable tag: 1.0.0
+WC tested up to: 6.9.2
+Version: 1.0.2
+Stable tag: 1.0.2
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,7 +21,7 @@ The WooCommerce Oxygen Suite extension allows you to automatically create your c
 
 By having all your data entered into Oxygen Suite automatically upon order, you save hours of manual entry every day, your customers will have immediate access to download PDF invoices, and you can even send invoices automatically.
 
-You will need a free account on https://www.pelatologio.gr/
+**An account with https://www.pelatologio.gr/ is required.**
 
 == Installation ==
 
@@ -60,6 +60,18 @@ You can match your existing users' metadata with the data required by myData. Ho
 8. My account page invoice view action.
 
 == Changelog ==
+
+= 1.0.2 =
+* Minor code fixes
+* Created additional messages and alerts
+
+= 1.0.1 =
+* Fixed wrong API key error
+* Fixed live API URL
+* Fixed default myData values
+* UI improvements
+* Added notice functionality
+* Fixed duplicate client creation in the Oxygen platform
 
 = 1.0.0 =
 * Initial plugin release.

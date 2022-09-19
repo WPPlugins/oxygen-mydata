@@ -67,6 +67,19 @@ class OxygenApi {
 			self::$instance = new self();
 
 		}
+
+		self::$api_key       = OxygenWooSettings::get_option( 'oxygen_api_key' );
+		self::$oxygen_status = OxygenWooSettings::get_option( 'oxygen_status' );
+
+		if ( 'live' === self::$oxygen_status ) {
+
+			self::$api_url = 'https://api.oxygen.gr/v1';
+
+		} else {
+
+			self::$api_url = 'https://sandbox-api.oxygen.gr/v1';
+		}
+
 		return self::$instance;
 	}
 
@@ -75,18 +88,26 @@ class OxygenApi {
 	 */
 	public function __construct() {
 
-		self::$api_key       = OxygenWooSettings::get_option( 'oxygen_api_key' );
-		self::$oxygen_status = OxygenWooSettings::get_option( 'oxygen_status' );
+	}
 
-		if ( 'live' === self::$oxygen_status ) {
+	/**
+	 *  Oxygen set new API KEY.
+	 *
+	 *  @param string $key API key to force.
+	 *  @return void.
+	 */
+	public static function set_apikey( $key ) {
+		self::$api_key = $key;
+	}
 
-			self::$api_url = 'https://live-api.oxygen.gr/v1';
-
-		} else {
-
-			self::$api_url = 'https://sandbox-api.oxygen.gr/v1';
-		}
-
+	/**
+	 *  Oxygen set API status.
+	 *
+	 *  @param string $status API key to force.
+	 *  @return void.
+	 */
+	public static function set_status( $status ) {
+		self::$oxygen_status = $status;
 	}
 
 	/**
@@ -193,7 +214,7 @@ class OxygenApi {
 
 		$taxes = wp_remote_get( $url, $args );
 
-		if ( isset( $taxes['response'] ) && isset( $taxes['response']['code'] ) && 200 !== $taxes['response']['code'] ) {
+		if ( is_array( $taxes ) && isset( $taxes['response'] ) && isset( $taxes['response']['code'] ) && 200 !== $taxes['response']['code'] ) {
 
 			return $taxes['response'];
 		}
@@ -320,9 +341,9 @@ class OxygenApi {
 			return $result;
 		}
 
-		if ( is_array( $result ) && isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
+		if ( is_array( $result ) && isset( $result['response'] ) && isset( $result['response']['code'] ) && ! ( 200 === $result['response']['code'] || 201 === $result['response']['code'] ) ) {
 
-			return wp_json_encode( $result['response'] );
+			return $result['body'];
 		}
 
 		return $result;
@@ -348,7 +369,7 @@ class OxygenApi {
 
 		$result = wp_remote_get( $url, $args );
 
-		if ( isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
+		if ( isset( $result['response'] ) && isset( $result['response']['code'] ) && ! ( 200 === $result['response']['code'] || 201 === $result['response']['code'] ) ) {
 
 			return $result['response'];
 		}
@@ -431,7 +452,7 @@ class OxygenApi {
 
 		$result = wp_remote_get( $url, $args );
 
-		if ( isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
+		if ( is_array( $result ) && isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
 
 			return $result['response'];
 		}
@@ -485,7 +506,7 @@ class OxygenApi {
 
 		$result = wp_remote_get( $url, $args );
 
-		if ( isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
+		if ( is_array( $result ) && isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
 
 			return $result['response'];
 		}
@@ -529,7 +550,7 @@ class OxygenApi {
 	 */
 	public static function check_connection() {
 
-		$url  = self::$api_url . '/ping';
+		$url  = self::$api_url . '/numbering-sequences';
 		$args = array(
 			'body'    => array(),
 			'headers' => array(

@@ -26,6 +26,13 @@ class OxygenWooSettings {
 	 **/
 	private static $instance = null;
 
+	/**
+	 * Debug settings
+	 *
+	 * @var int 0|1
+	 **/
+	private static $debug = 0;
+
 
 	/**
 	 * Singleton init Function
@@ -45,9 +52,11 @@ class OxygenWooSettings {
 	 */
 	private function __construct() {
 
+		self::$debug = get_option( 'oxygen_debug', 0 );
+
+		add_action( 'woocommerce_update_options_oxygen', __CLASS__ . '::update_settings', 1 );
 		add_filter( 'woocommerce_settings_tabs_array', __CLASS__ . '::add_settings_tab', 50 );
 		add_action( 'woocommerce_settings_tabs_oxygen', __CLASS__ . '::settings_tab' );
-		add_action( 'woocommerce_update_options_oxygen', __CLASS__ . '::update_settings' );
 		add_action( 'woocommerce_admin_field_html', __CLASS__ . '::html_field', 10, 1 );
 
 		add_action( 'product_cat_add_form_fields', __CLASS__ . '::add_term_fields' );
@@ -84,18 +93,51 @@ class OxygenWooSettings {
 	 */
 	public static function settings_tab() {
 
+		OxygenApi::init();
+
 		$check = OxygenApi::check_connection();
 
 		// if connection can not be made.
 
-		if ( ! $check ) {
+		if ( ! $check || ( is_array( $check ) && isset( $check['code'] ) && 401 === $check['code'] ) ) {
 			WC_Admin_Settings::add_error( esc_html__( 'Could not connect to Oxygen.', 'oxygen' ) );
+			WC_Admin_Settings::add_error( sanitize_text_field( $check['message'] ) );
 		} elseif ( is_array( $check ) && isset( $check['code'] ) && 200 === $check['code'] && 'OK' === $check['message'] ) {
 			WC_Admin_Settings::add_message( esc_html__( 'Connected to Oxygen', 'oxygen' ) );
 		}
+		$settings = self::get_settings();
+
+		$api_checks = self::api_checks();
+
+		if ( false !== $api_checks ) {
+
+			foreach ( $api_checks as $error ) {
+
+				WC_Admin_Settings::add_error( sanitize_text_field( $error ) );
+
+			}
+		}
+
 		WC_Admin_Settings::show_messages();
 
-		woocommerce_admin_fields( self::get_settings() );
+		woocommerce_admin_fields( $settings );
+		?>
+		<style>
+		.alert {
+			display: inline-block;
+			padding: 3px 6px;
+			border-radius: 4px;
+		}
+		.danger {
+			background-color:var(--wc-red);
+			color:var(--wc-highligh-text);
+		}
+		.success {
+			background-color:var(--wc-highlight);
+			color:var(--wc-highligh-text);
+		}
+		</style>
+		<?php
 	}
 
 	/**
@@ -158,15 +200,25 @@ class OxygenWooSettings {
 			'desc'     => __( 'API key provided by <a href="https://www.pelatologio.gr/" target="_blank" title="Oxygen Pelatologio">Oxygen Pelatologio</a>', 'oxygen' ),
 		);
 
-		$settings['oxygen_status']              = array(
+		$settings['oxygen_status'] = array(
 			'name'    => __( 'Enviroment', 'oxygen' ),
 			'id'      => 'oxygen_status',
 			'type'    => 'select',
 			'options' => array(
 				'live' => __( 'Live', 'oxygen' ),
-				'test' => __( 'Test', 'oxygen' ),
+				'test' => __( 'Sandbox', 'oxygen' ),
 			),
+
 		);
+		if ( 'test' === get_option( 'oxygen_status' ) ) {
+
+			$settings['oxygen_status']['desc'] = __( '<span class="alert danger">You are on SANDBOX mode</span>', 'oxygen' );
+
+		} elseif ( 'live' === get_option( 'oxygen_status' ) ) {
+
+			$settings['oxygen_status']['desc'] = __( '<span class="alert success">You are on LIVE mode</span>', 'oxygen' );
+
+		}
 		$settings['mydata_category']            = array(
 			'name'    => __( 'Default myData Category', 'oxygen' ),
 			'id'      => 'mydata_category',
@@ -187,13 +239,13 @@ class OxygenWooSettings {
 			'options' => $default_users,
 		);
 		$settings['oxygen_vat_metakey']           = array(
-			'name'    => __( 'Customer VAT Key', 'oxygen' ),
+			'name'    => __( 'Customer VAT/TIN number Key', 'oxygen' ),
 			'id'      => 'oxygen_vat_metakey',
 			'type'    => 'select',
 			'options' => array( '0' => '' ) + $user_meta_keys,
 		);
 		$settings['oxygen_working_field_metakey'] = array(
-			'name'    => __( 'Customer Working Field Key', 'oxygen' ),
+			'name'    => __( 'Customer Job Description Field Key', 'oxygen' ),
 			'id'      => 'oxygen_working_field_metakey',
 			'type'    => 'select',
 			'options' => array( '0' => '' ) + $user_meta_keys,
@@ -212,7 +264,7 @@ class OxygenWooSettings {
 		);
 		$settings['oxygen_self_fields']           = array(
 			'name'     => __( 'Create the checkout fields for me', 'oxygen' ),
-			'desc_tip' => __( 'The Oxygen plugin will create the fields for the customer VAT and Work Field for you', 'oxygen' ),
+			'desc_tip' => __( 'The Oxygen plugin will create the fields for the customer VAT/TIN number and Job Description Field for you', 'oxygen' ),
 			'id'       => 'oxygen_self_fields',
 			'type'     => 'checkbox',
 		);
@@ -263,7 +315,7 @@ class OxygenWooSettings {
 					'name'    => $oxygen_document_type_names[ $doc_key ],
 					'id'      => 'oxygen_num_sequence' . $doc_key,
 					'type'    => 'select',
-					'options' => $oxygen_sequences,
+					'options' => ( isset( $oxygen_sequences[ $doc_type ] ) ? array( '0' => '' ) + $oxygen_sequences[ $doc_type ] : array() ),
 				);
 			}
 		}
@@ -310,6 +362,24 @@ class OxygenWooSettings {
 			}
 		}
 
+		$settings['oxygen_dev_header'] = array(
+			'name' => '',
+			'id'   => 'oxygen_dev_header',
+			'type' => 'html',
+			'html' => '<h4>' . __( 'Developer Settings', 'oxygen' ) . '</h4>',
+		);
+
+		$settings['oxygen_debug'] = array(
+			'name'    => __( 'Enable oxygen debug', 'oxygen' ),
+			'id'      => 'oxygen_debug',
+			'type'    => 'select',
+			'options' => array(
+				'0' => esc_attr( 'no' ),
+				'1' => esc_attr( 'yes' ),
+			),
+			'desc'    => __( 'This will add WooCommerce logs for Oxygen plugin actions', 'oxygen' ),
+		);
+
 		$settings['section_end'] = array(
 			'type' => 'sectionend',
 			'id'   => 'wc_oxygen_section_end',
@@ -326,7 +396,7 @@ class OxygenWooSettings {
 	 */
 	public static function get_option( $option ) {
 
-		return get_option( $option );
+		return WC_Admin_Settings::get_option( $option );
 
 	}
 
@@ -410,7 +480,7 @@ class OxygenWooSettings {
 		$oxygen_sequences_json = '';
 		$oxygen_sequences      = array();
 
-		if ( isset( $oxygen_get_sequences['code'] ) && 200 !== $oxygen_get_sequences['code'] ) {
+		if ( is_array( $oxygen_get_sequences ) && isset( $oxygen_get_sequences['code'] ) && 200 !== $oxygen_get_sequences['code'] ) {
 			return false;
 		}
 
@@ -424,7 +494,7 @@ class OxygenWooSettings {
 					continue;
 				}
 
-				$oxygen_sequences[ $oxygen_sequence['id'] ] = $oxygen_sequence['title'] . ' ' . $oxygen_sequence['name'] . ' ' . ( 0 === $oxygen_sequence['status'] ? ' - ' . __( 'Inactive', 'oxygen' ) : '' );
+				$oxygen_sequences[ $oxygen_sequence['document_type'] ][ $oxygen_sequence['id'] ] = $oxygen_sequence['title'] . ' ' . $oxygen_sequence['name'] . ' ' . ( 0 === $oxygen_sequence['status'] ? ' - ' . __( 'Inactive', 'oxygen' ) : '' );
 
 			}
 		}
@@ -444,7 +514,7 @@ class OxygenWooSettings {
 		$oxygen_payment_methods_json = '';
 		$oxygen_payment_methods      = array();
 
-		if ( isset( $oxygen_get_payment_methods['code'] ) && 200 !== $oxygen_get_payment_methods['code'] ) {
+		if ( is_array( $oxygen_get_payment_methods ) && isset( $oxygen_get_payment_methods['code'] ) && 200 !== $oxygen_get_payment_methods['code'] ) {
 			return false;
 		}
 
@@ -482,7 +552,7 @@ class OxygenWooSettings {
 			AND $wpdb->usermeta.meta_key NOT RegExp '(^[_0-9].+$)' 
 			AND $wpdb->usermeta.meta_key NOT RegExp '(^[0-9]+$)'
 		";
-		$meta_keys = $wpdb->get_col( $wpdb->prepare( $query ) ); // phpcs:ignore unprepared SQL OK.
+		$meta_keys = $wpdb->get_col( $query ); // phpcs:ignore unprepared SQL OK.
 		set_transient( 'oxygen_user_meta_keys', $meta_keys, 60 * 60 * 24 ); // create 1 Day Expiration.
 		return $meta_keys;
 	}
@@ -617,7 +687,7 @@ class OxygenWooSettings {
 		?>
 		<tr class="form-field">
 			<th>
-				<label for="mydata_category"><?php esc_html_e( 'myData Category' ); ?></label>
+				<label for="mydata_category"><?php esc_html_e( 'myData Category', 'oxygen' ); ?></label>
 			</th>
 			<td>
 				<select name="mydata_category">';
@@ -755,9 +825,9 @@ class OxygenWooSettings {
 	private static function mydata_classification_categories() {
 
 		return array(
-			'category1_1' => ' Έσοδα από Πώληση Εμπορευμάτων',
-			'category1_2' => ' Έσοδα από Πώληση Προϊόντων',
-			'category1_3' => 'Έσοδα από Παροχή Υπηρεσιών',
+			'category1_1' => 'category1_1 - Έσοδα από Πώληση Εμπορευμάτων',
+			'category1_2' => 'category1_2 - Έσοδα από Πώληση Προϊόντων',
+			'category1_3' => 'category1_3 - Έσοδα από Παροχή Υπηρεσιών',
 		);
 
 	}
@@ -770,15 +840,15 @@ class OxygenWooSettings {
 	public static function mydata_classification_types() {
 
 		return array(
-			'E3_561_001' => 'Αγορές Εμπορευμάτων',
-			'E3_561_001' => 'Πωλήσεις αγαθών και υπηρεσιών Χονδρικές - Επιτηδευματιών',
-			'E3_561_002' => 'Πωλήσεις αγαθών και υπηρεσιών Χονδρικές βάσει άρθρου 39α παρ 5 του Κώδικα Φ.Π.Α. (Ν.2859/2000)',
-			'E3_561_003' => 'Πωλήσεις αγαθών και υπηρεσιών Λιανικές - Ιδιωτική Πελατεία',
-			'E3_561_004' => 'Πωλήσεις αγαθών και υπηρεσιών Λιανικές βάσει άρθρου 39α παρ 5 του Κώδικα Φ.Π.Α. (Ν.2859/2000)',
-			'E3_561_005' => 'Πωλήσεις αγαθών και υπηρεσιών Εξωτερικού Ενδοκοινοτικές',
-			'E3_561_006' => 'Πωλήσεις αγαθών και υπηρεσιών Εξωτερικού Τρίτες Χώρες',
-			'E3_561_007' => 'Πωλήσεις αγαθών και υπηρεσιών Λοιπά',
-			'E3_562'     => 'Λοιπά συνήθη έσοδα',
+			'E3_561_001' => 'E3_561_001 - Αγορές Εμπορευμάτων',
+			'E3_561_001' => 'E3_561_001 - Πωλήσεις αγαθών και υπηρεσιών Χονδρικές - Επιτηδευματιών',
+			'E3_561_002' => 'E3_561_002 - Πωλήσεις αγαθών και υπηρεσιών Χονδρικές βάσει άρθρου 39α παρ 5 του Κώδικα Φ.Π.Α. (Ν.2859/2000)',
+			'E3_561_003' => 'E3_561_003 - Πωλήσεις αγαθών και υπηρεσιών Λιανικές - Ιδιωτική Πελατεία',
+			'E3_561_004' => 'E3_561_004 - Πωλήσεις αγαθών και υπηρεσιών Λιανικές βάσει άρθρου 39α παρ 5 του Κώδικα Φ.Π.Α. (Ν.2859/2000)',
+			'E3_561_005' => 'E3_561_005 - Πωλήσεις αγαθών και υπηρεσιών Εξωτερικού Ενδοκοινοτικές',
+			'E3_561_006' => 'E3_561_006 - Πωλήσεις αγαθών και υπηρεσιών Εξωτερικού Τρίτες Χώρες',
+			'E3_561_007' => 'E3_561_007 - Πωλήσεις αγαθών και υπηρεσιών Λοιπά',
+			'E3_562'     => 'E3_562 - Λοιπά συνήθη έσοδα',
 
 		);
 
@@ -792,10 +862,11 @@ class OxygenWooSettings {
 	public static function document_types() {
 
 		return array(
-			'tpy'  => 's',
-			'tpda' => 'p',
-			'apy'  => 'rs',
-			'alp'  => 'rp',
+			'tpy'    => 's',
+			'tpda'   => 'p',
+			'apy'    => 'rs',
+			'alp'    => 'rp',
+			'notice' => 'notice',
 		);
 
 	}
@@ -808,12 +879,95 @@ class OxygenWooSettings {
 	public static function document_type_names() {
 
 		return array(
-			'tpy'  => 'Τιμολόγιο Παροχής Υπηρεσιών - ΤΠΥ',
-			'tpda' => 'Τιμολόγιο Πώλησης - Δελτίο αποστολής - ΤΠΔΑ',
-			'apy'  => 'Απόδειξη παροχής υπηρεσιών - ΑΠΥ',
-			'alp'  => 'Απόδειξη πώλησης αγαθών (Απόδειξη Λιανικής πώλησης) - ΑΛΠ',
+			'tpy'    => 'Τιμολόγιο Παροχής Υπηρεσιών - ΤΠΥ',
+			'tpda'   => 'Τιμολόγιο Πώλησης - Δελτίο αποστολής - ΤΠΔΑ',
+			'apy'    => 'Απόδειξη παροχής υπηρεσιών - ΑΠΥ',
+			'alp'    => 'Απόδειξη πώλησης αγαθών (Απόδειξη Λιανικής πώλησης) - ΑΛΠ',
+			'notice' => 'Ειδοποιήσεις - Παραγγελίες',
 		);
 
+	}
+
+	/**
+	 *  Oxygen API Checks
+	 *
+	 *  @return array|bool
+	 */
+	public static function api_checks() {
+
+		$oxygen_document_types      = self::document_types();
+		$oxygen_document_type_names = self::document_type_names();
+		$oxygen_taxes               = get_option( 'oxygen_taxes' );
+		$oxygen_payment_methods     = get_option( 'oxygen_payment_methods' );
+		$mydata_category            = get_option( 'mydata_category' );
+		$mydata_classification_type = get_option( 'mydata_classification_type' );
+
+		$errors = array();
+
+		if ( ! empty( $oxygen_document_types ) ) {
+
+			foreach ( $oxygen_document_types as $doc_key => $doc_type ) {
+
+				if ( empty( get_option( 'oxygen_num_sequence' . $doc_key ) ) ) {
+
+					$errors[] = esc_attr__( 'The numbering sequences values are empty', 'oxygen' );
+					break;
+				}
+			}
+		}
+
+		if ( empty( $oxygen_taxes ) || ( is_array( $oxygen_taxes ) && array_filter( $oxygen_taxes ) !== $oxygen_taxes ) ) {
+
+			$errors[] = esc_attr__( 'The taxes configuration has not been setup', 'oxygen' );
+
+		}
+
+		if ( empty( $oxygen_payment_methods ) || ( is_array( $oxygen_payment_methods ) && array_filter( $oxygen_payment_methods ) !== $oxygen_payment_methods ) ) {
+
+			$errors[] = esc_attr__( 'The payment methods have not been setup', 'oxygen' );
+
+		}
+
+		if ( empty( $mydata_category ) ) {
+
+			$errors[] = esc_attr__( 'The default myData category has not been setup', 'oxygen' );
+
+		}
+
+		if ( empty( $mydata_classification_type ) ) {
+
+			$errors[] = esc_attr__( 'The default myData classification type has not been setup', 'oxygen' );
+
+		}
+
+		if ( ! empty( $errors ) ) {
+
+			return $errors;
+
+		}
+
+		return false;
+
+	}
+
+	/**
+	 *  Oxygen Debug
+	 *
+	 *  @param array $log Array of strings to log.
+	 *
+	 *  @return void
+	 */
+	public static function debug( $log = array() ) {
+
+		if ( 1 === intval( self::$debug ) && function_exists( 'wc_get_logger' ) && ( is_array( $log ) && ! empty( $log ) ) ) {
+
+			$logger = wc_get_logger();
+
+			foreach ( $log as $l ) {
+
+				$logger->error( print_r( $l, true ), array( 'source' => 'oxygen' ) );
+			}
+		}
 	}
 
 

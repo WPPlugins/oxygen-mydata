@@ -130,9 +130,8 @@ class OxygenOrder {
 		$document_type_names = OxygenWooSettings::document_type_names();
 
 		$invoice_data = get_post_meta( self::$order_id, '_oxygen_invoice', true );
+		$notice_data  = get_post_meta( self::$order_id, '_oxygen_notice', true );
 		$pdf          = get_post_meta( self::$order_id, '_oxygen_invoice_pdf', true );
-
-		$notice_data = get_post_meta( self::$order_id, '_oxygen_notice', true );
 
 		if ( isset( $invoice_data['iview_url'] ) && ! empty( $invoice_data['iview_url'] ) ) {
 			?>
@@ -169,11 +168,11 @@ class OxygenOrder {
 
 				<?php if ( ! empty( $notice_data ) && isset( $notice_data['iview_url'] ) && ! empty( $notice_data['iview_url'] ) ) { ?>
 
-					<p><a href="<?php echo esc_url( $notice_data['iview_url'] ); ?>" target="_blank" class="button wide-fat"><span class="dashicons dashicons-search"></span> <?php esc_html_e( 'View Notice', 'oxygen' ); ?></a></p>
+					<p><a href="<?php echo esc_url( $notice_data['iview_url'] ); ?>" target="_blank" class="button wide-fat"><span class="dashicons dashicons-media-document" style="transform: translateY(4px)"></span> <?php esc_html_e( 'View Notice', 'oxygen' ); ?></a></p>
 
-				<?php } elseif ( 1 === 2 ) { ?>
+				<?php } elseif ( empty( $notice_data ) ) { ?>
 					<p>
-					<a href="<?php echo esc_url( get_admin_url() . 'post.php?post=' . intval( $post->ID ) . '&action=edit&oxygen=create_notice&_wpnonce=' . esc_attr( $nonce ) ); ?>" class="button action create_invoice disabled"><?php esc_html_e( 'Create Notice', 'oxygen' ); ?></a>
+					<a href="<?php echo esc_url( get_admin_url() . 'post.php?post=' . intval( $post->ID ) . '&action=edit&oxygen=create_notice&_wpnonce=' . esc_attr( $nonce ) ); ?>" class="button action create_notice"><?php esc_html_e( 'Create Notice', 'oxygen' ); ?></a>
 					</p>
 				<?php } ?>
 			</div>
@@ -211,7 +210,7 @@ class OxygenOrder {
 
 					});
 
-					$( '.create_invoice' ).on( 'click', function( e ) {
+					$( '.create_invoice,.create_notice' ).on( 'click', function( e ) {
 
 						e.preventDefault();
 
@@ -227,6 +226,21 @@ class OxygenOrder {
 			</script>
 			<?php
 		}
+
+		if ( ! isset( $_GET['oxygen'] ) || ! isset( $_GET['_wpnonce'] ) ) {
+
+			WC_Admin_Notices::remove_notice( 'oxygen_payment_note_missing' );
+			WC_Admin_Notices::remove_notice( 'oxygen_invalid_action' );
+			WC_Admin_Notices::remove_notice( 'oxygen_payment_method_missing' );
+			WC_Admin_Notices::remove_notice( 'oxygen_invoice_info_missing' );
+			WC_Admin_Notices::remove_notice( 'oxygen_contact_error' );
+			WC_Admin_Notices::remove_notice( 'oxygen_invoice_error' );
+			WC_Admin_Notices::remove_notice( 'oxygen_invoice_success' );
+			WC_Admin_Notices::remove_notice( 'oxygen_notice_success' );
+			WC_Admin_Notices::remove_notice( 'oxygen_no_api' );
+
+			return;
+		}
 	}
 
 	/**
@@ -241,15 +255,6 @@ class OxygenOrder {
 		}
 
 		if ( ! isset( $_GET['oxygen'] ) || ! isset( $_GET['_wpnonce'] ) ) {
-
-			WC_Admin_Notices::remove_notice( 'oxygen_payment_note_missing' );
-			WC_Admin_Notices::remove_notice( 'oxygen_invalid_action' );
-			WC_Admin_Notices::remove_notice( 'oxygen_payment_method_missing' );
-			WC_Admin_Notices::remove_notice( 'oxygen_invoice_info_missing' );
-			WC_Admin_Notices::remove_notice( 'oxygen_contact_error' );
-			WC_Admin_Notices::remove_notice( 'oxygen_invoice_error' );
-			WC_Admin_Notices::remove_notice( 'oxygen_invoice_success' );
-			WC_Admin_Notices::remove_notice( 'oxygen_no_api' );
 
 			return;
 		}
@@ -299,7 +304,7 @@ class OxygenOrder {
 
 		$_GET['notetype'] = false;
 
-		if ( isset( $_GET['_oxygen_payment_note_type'] ) && ! empty( $_GET['_oxygen_payment_note_type'] ) ) {
+		if ( ( isset( $_GET['_oxygen_payment_note_type'] ) && ! empty( $_GET['_oxygen_payment_note_type'] ) ) || ( empty( $_GET['_oxygen_payment_note_type'] ) && 'create_notice' === $oxygen_action ) ) {
 
 			if ( 'create_invoice' === $oxygen_action ) {
 
@@ -334,6 +339,30 @@ class OxygenOrder {
 	 */
 	public static function create_invoice( $order_id, $order ) {
 
+		if ( isset( $_REQUEST['_wpnonce'] ) ) {
+			$nonce = sanitize_key( $_REQUEST['_wpnonce'] );
+		} else {
+			return;
+		}
+
+		$post_id = 0;
+
+		if ( isset( $_REQUEST['post'] ) ) {
+			$post_id = intval( $_REQUEST['post'] );
+		}
+
+		$verify = wp_verify_nonce( $nonce, 'oxygen-' . $post_id . '-nonce' );
+
+		if ( ! $verify ) {
+
+			WC_Admin_Notices::add_custom_notice( 'oxygen', '<p>Could not verify request</p>' );
+			WC_Admin_Notices::output_custom_notices();
+
+			WC_Admin_Notices::remove_notice( 'oxygen' );
+
+			return;
+		}
+
 		$doc_key = false;
 
 		if ( isset( $_GET['_oxygen_payment_note_type'] ) ) {
@@ -343,16 +372,19 @@ class OxygenOrder {
 		$oxygen_default_receipt_doctype = get_option( 'oxygen_default_receipt_doctype' );
 		$oxygen_default_invoice_doctype = get_option( 'oxygen_default_invoice_doctype' );
 
-		if ( isset( $_GET['oxygen'] ) && empty( $doc_key ) ) {
+		if ( ! isset( $_GET['notetype'] ) ) {
 
-			WC_Admin_Notices::add_custom_notice( 'oxygen_payment_note_missing', '<p>' . __( 'Payment Note Type has not been defined', 'oxygen' ) . '</p>' );
+			WC_Admin_Notices::add_custom_notice( 'oxygen_payment_note_missing', '<p>' . __( 'Invalid Payment Note Type', 'oxygen' ) . '</p>' );
 
 			return false;
 
 		}
-		if ( ! isset( $_GET['notetype'] ) ) {
 
-			WC_Admin_Notices::add_custom_notice( 'oxygen_payment_note_missing', '<p>' . __( 'Invalid Payment Note Type', 'oxygen' ) . '</p>' );
+		$notetype = sanitize_text_field( wp_unslash( $_GET['notetype'] ) );
+
+		if ( isset( $_GET['oxygen'] ) && 'notice' !== $notetype && empty( $doc_key ) ) {
+
+			WC_Admin_Notices::add_custom_notice( 'oxygen_payment_note_missing', '<p>' . __( 'Payment Note Type has not been defined', 'oxygen' ) . '</p>' );
 
 			return false;
 
@@ -400,8 +432,8 @@ class OxygenOrder {
 			$oxygen_customer_id = get_user_meta( $customer->ID, 'oxygen_id', true );
 		}
 
-		// if there is a customer in the WP DB and the customer ID is missing, search user by VAT# .
-		if ( ! empty( $customer ) && ! $oxygen_customer_id ) {
+		// if there is not a custom OR there is a customer in the WP DB AND the customer ID is missing, search user by VAT# .
+		if ( empty( $customer ) || ( ! empty( $customer ) && ! $oxygen_customer_id ) ) {
 
 			if ( isset( $get_billing_vat_info['billing_vat'] ) ) {
 
@@ -414,12 +446,14 @@ class OxygenOrder {
 			}
 		}
 
-		if ( ( 'tpda' === $doc_key || 'tpy' === $doc_key ) && false === $get_billing_vat_info ) {
+		if ( 'notice' !== $notetype ) {
+			if ( ( 'tpda' === $doc_key || 'tpy' === $doc_key ) && false === $get_billing_vat_info ) {
 
-			WC_Admin_Notices::add_custom_notice( 'oxygen_invoice_info_missing', '<p>' . __( 'Invoice details are missing or incomplete', 'oxygen' ) . '</p>' );
+				WC_Admin_Notices::add_custom_notice( 'oxygen_invoice_info_missing', '<p>' . __( 'Invoice details are missing or incomplete', 'oxygen' ) . '</p>' );
 
-			return false;
+				return false;
 
+			}
 		}
 
 		// get contact arguments.
@@ -438,31 +472,41 @@ class OxygenOrder {
 				$billing_invoice    = $get_billing_vat_info['billing_invoice'];
 
 				// set customer type to 2 ONLY if all values are set.
-				if ( false === $get_billing_vat_info && ! empty( $order->get_billing_company() ) ) {
+				if ( false !== $billing_vat && ! empty( $order->get_billing_company() ) ) {
 					$customer_type = 2;
 				}
 			}
 
-			$contact_args = array(
-				'code'         => '',
-				'type'         => $customer_type,
-				'is_client'    => true,
-				'is_supplier'  => false,
-				'name'         => $order->get_billing_first_name(),
-				'surname'      => $order->get_billing_last_name(),
-				'company_name' => $order->get_billing_company(),
-				'profession'   => $billing_job,
-				'vat_number'   => $billing_vat,
-				'tax_office'   => $billing_tax_office,
-				'telephone'    => $order->get_billing_phone(),
-				'mobile'       => $order->get_billing_phone(),
-				'email'        => $order->get_billing_email(),
-				'street'       => str_replace( '  ', ' ', preg_replace( '/\d+/', '', $order->get_billing_address_1() ) ) . ( ! empty( $order->get_billing_address_2() ) ? ', ' . $order->get_billing_address_2() : '' ),
-				'number'       => preg_replace( '/[^0-9]/', '', $order->get_billing_address_1() ),
-				'city'         => $order->get_billing_city(),
-				'zip_code'     => $order->get_billing_postcode(),
-				'country'      => $order->get_billing_country(),
+			$contact_args = array_filter(
+				array(
+					'code'         => '',
+					'type'         => $customer_type,
+					'is_client'    => true,
+					'name'         => $order->get_billing_first_name(),
+					'surname'      => $order->get_billing_last_name(),
+					'company_name' => $order->get_billing_company(),
+					'profession'   => $billing_job,
+					'vat_number'   => $billing_vat,
+					'tax_office'   => $billing_tax_office,
+					'telephone'    => $order->get_billing_phone(),
+					'mobile'       => $order->get_billing_phone(),
+					'email'        => $order->get_billing_email(),
+					'street'       => str_replace( '  ', ' ', preg_replace( '/\d+/', '', $order->get_billing_address_1() ) ) . ( ! empty( $order->get_billing_address_2() ) ? ', ' . $order->get_billing_address_2() : '' ),
+					'number'       => ( preg_replace( '/[^0-9]/', '', $order->get_billing_address_1() ) ? preg_replace( '/[^0-9]/', '', $order->get_billing_address_1() ) : 0 ),
+					'city'         => $order->get_billing_city(),
+					'zip_code'     => $order->get_billing_postcode(),
+					'country'      => $order->get_billing_country(),
+				)
 			);
+
+			if ( empty( $billing_vat ) ) {
+				unset( $contact_args['vat_number'] );
+			}
+
+			$log = array( '----------------- NEW CONTACT -----------------', $contact_args );
+			OxygenWooSettings::debug( $log );
+
+			$contact_args['is_supplier'] = false;
 
 			$contact = json_decode( OxygenApi::add_contact( $contact_args ), true );
 
@@ -489,15 +533,32 @@ class OxygenOrder {
 			}
 		}
 
-		$args = array(
-			'numbering_sequence_id' => OxygenWooSettings::get_option( 'oxygen_num_sequence' . $doc_key ),
-			'issue_date'            => wp_date( 'Y-m-d' ),
-			'document_type'         => $document_types[ $doc_key ], // p or rp if physical product exists.
-			'language'              => 'GR',
-			'mydata_document_type'  => 'string', // 1.1, 1.2, 1.3, 2.1, 2.2, 2.3, 11.1, 11.2 // Ilias.
-			'payment_method_id'     => $payment_methods[ $order->get_payment_method() ],
-			'contact_id'            => $oxygen_customer_id,
-		);
+		if ( 'notice' === $notetype ) {
+
+			$args = array_filter(
+				array(
+					'numbering_sequence_id' => OxygenWooSettings::get_option( 'oxygen_num_sequence' . $doc_key ),
+					'issue_date'            => wp_date( 'Y-m-d' ),
+					'expire_date'           => wp_date( 'Y-m-d', strtotime( '+1 month' ) ),
+					'language'              => 'GR',
+					'contact_id'            => $oxygen_customer_id,
+				)
+			);
+
+		} else {
+
+			$args = array_filter(
+				array(
+					'numbering_sequence_id' => OxygenWooSettings::get_option( 'oxygen_num_sequence' . $doc_key ),
+					'issue_date'            => wp_date( 'Y-m-d' ),
+					'document_type'         => $document_types[ $doc_key ], // p or rp if physical product exists.
+					'language'              => 'GR',
+					'mydata_document_type'  => 'string', // 1.1, 1.2, 1.3, 2.1, 2.2, 2.3, 11.1, 11.2 // Ilias.
+					'payment_method_id'     => $payment_methods[ $order->get_payment_method() ],
+					'contact_id'            => $oxygen_customer_id,
+				)
+			);
+		}
 
 		$oxygen_taxes = get_option( 'oxygen_taxes' );
 
@@ -602,11 +663,18 @@ class OxygenOrder {
 
 		if ( 'notice' === $notetype ) {
 
-			$add_invoice = json_decode( OxygenApi::add_notice( $args ), true );
+			$result = OxygenApi::add_notice( $args );
 
 		} else {
 
-			$add_invoice = json_decode( OxygenApi::add_invoice( $args ), true );
+			$result = OxygenApi::add_invoice( $args );
+
+		}
+
+		if ( is_array( $result ) && isset( $result['body'] ) ) {
+			$add_invoice = json_decode( $result['body'], true );
+		} else {
+			$add_invoice = json_decode( $result, true );
 		}
 
 		if ( is_array( $add_invoice ) && isset( $add_invoice['id'] ) ) {
@@ -614,6 +682,7 @@ class OxygenOrder {
 			if ( 'notice' === $notetype ) {
 
 				update_post_meta( $order_id, '_oxygen_notice', $add_invoice );
+				WC_Admin_Notices::add_custom_notice( 'oxygen_notice_success', '<p>' . __( 'Notice Created', 'oxygen' ) . '</p>' );
 
 			} else {
 
@@ -647,10 +716,6 @@ class OxygenOrder {
 			if ( ! isset( $_GET['oxygen'] ) ) {
 				return;
 			}
-
-				wp_safe_redirect( get_admin_url() . 'post.php?post=' . $order_id . '&action=edit' );
-				die;
-
 		} else {
 
 			$errors = array();
@@ -676,8 +741,12 @@ class OxygenOrder {
 				WC_Admin_Notices::add_custom_notice( 'oxygen_invoice_error', '<p>' . __( 'Could not create invoice', 'oxygen' ) . ' | ' . implode( ',', $errors ) . '</p>' );
 			}
 
-			return false;
+			$log = array( '----------------- ' . $notetype . ' error -----------------', $args, $add_invoice );
+			OxygenWooSettings::debug( $log );
 		}
+
+		wp_safe_redirect( get_admin_url() . 'post.php?post=' . $order_id . '&action=edit' );
+		die;
 	}
 
 	/**
@@ -757,7 +826,7 @@ class OxygenOrder {
 		);
 		$fields['billing']['billing_job']        = array(
 			'type'        => 'text',
-			'label'       => __( 'Work Field', 'oxygen' ),
+			'label'       => __( 'Job Description Field', 'oxygen' ),
 			'placeholder' => __( 'ex. Accountant', 'oxygen' ),
 			'priority'    => 151,
 		);
@@ -803,8 +872,8 @@ class OxygenOrder {
 
 		if ( ! isset( $address['billing_job'] ) ) {
 			$address['billing_job'] = array(
-				'label'       => __( 'Work Field', 'oxygen' ),
-				'placeholder' => _x( 'Work Field', 'placeholder', 'oxygen' ),
+				'label'       => __( 'Job Description Field', 'oxygen' ),
+				'placeholder' => _x( 'Job Description Field', 'placeholder', 'oxygen' ),
 				'required'    => false,
 				'class'       => array( 'form-row-last' ),
 				'value'       => sanitize_text_field( get_user_meta( get_current_user_id(), 'billing_job', true ) ),
@@ -889,7 +958,7 @@ class OxygenOrder {
 			$address['{vat}'] = __( 'VAT #', 'oxygen' ) . ' ' . strtoupper( $args['vat'] );
 		}
 		if ( ! empty( $args['job'] ) ) {
-			$address['{job}'] = __( 'Work field', 'oxygen' ) . ' ' . strtoupper( $args['job'] );
+			$address['{job}'] = __( 'Job Description Field', 'oxygen' ) . ' ' . strtoupper( $args['job'] );
 		}
 		if ( ! empty( $args['tax_office'] ) ) {
 			$address['{tax_office}'] = __( 'Tax office', 'oxygen' ) . ' ' . strtoupper( $args['tax_office'] );
@@ -914,7 +983,7 @@ class OxygenOrder {
 			'show'  => true,
 		);
 		$fields['job']        = array(
-			'label' => __( 'Work field', 'oxygen' ),
+			'label' => __( 'Job Description Field', 'oxygen' ),
 			'show'  => true,
 		);
 		$fields['tax_office'] = array(
@@ -966,7 +1035,7 @@ class OxygenOrder {
 		);
 
 		$fields['billing']['fields']['billing_job'] = array(
-			'label'       => __( 'Work field', 'oxygen' ),
+			'label'       => __( 'Job Description Field', 'oxygen' ),
 			'description' => '',
 		);
 
@@ -1017,6 +1086,7 @@ class OxygenOrder {
 			case 'oxygen':
 				// Get custom post meta data.
 				$invoice_data = get_post_meta( $post_id, '_oxygen_invoice', true );
+				$notice_data  = get_post_meta( $post_id, '_oxygen_notice', true );
 				$pdf          = get_post_meta( $post_id, '_oxygen_invoice_pdf', true );
 
 				if ( isset( $invoice_data['iview_url'] ) && ! empty( $invoice_data['iview_url'] ) ) {
@@ -1026,6 +1096,15 @@ class OxygenOrder {
 						<a href="<?php echo esc_url( $invoice_data['iview_url'] ); ?>" target="_blank"><span class="dashicons dashicons-search"></span> <?php esc_html_e( 'View Invoice', 'oxygen' ); ?></a> / 
 						<a href="<?php echo esc_url( $pdf ); ?>" target="_blank"><span class="dashicons dashicons-pdf"></span> <?php esc_html_e( 'PDF Download', 'oxygen' ); ?></a> / 
 						<?php echo '#<a href="' . esc_url( $invoice_data['iview_url'] ) . '" target="_blank">' . esc_html( $invoice_data['sequence'] . $invoice_data['number'] ) . '</a></strong>'; ?>
+						</p>
+					</div>
+					<?php
+				}
+				if ( isset( $notice_data['iview_url'] ) && ! empty( $notice_data['iview_url'] ) ) {
+					?>
+					<div>
+						<p>
+						<a href="<?php echo esc_url( $notice_data['iview_url'] ); ?>" target="_blank"><span class="dashicons dashicons-media-document"></span> <?php esc_html_e( 'View Notice', 'oxygen' ); ?></a>
 						</p>
 					</div>
 					<?php
@@ -1123,6 +1202,7 @@ class OxygenOrder {
 	public function my_account_my_orders_actions( $actions, $order ) {
 
 		$invoice_data = get_post_meta( $order->get_id(), '_oxygen_invoice', true );
+		$notice_data  = get_post_meta( $order->get_id(), '_oxygen_notice', true );
 		$pdf          = get_post_meta( $order->get_id(), '_oxygen_invoice_pdf', true );
 
 		if ( isset( $invoice_data['iview_url'] ) && ! empty( esc_url( $invoice_data['iview_url'] ) ) ) {
@@ -1131,6 +1211,15 @@ class OxygenOrder {
 				<p>
 				<a href="<?php echo esc_url( $invoice_data['iview_url'] ); ?>" target="_blank" title="<?php esc_attr_e( 'View Invoice', 'oxygen' ); ?>" class="woocommerce-button button" style="margin-bottom: 2px;"><?php esc_html_e( 'View Invoice', 'oxygen' ); ?> <span class="dashicons dashicons-search"></span></a><br />
 				<a href="<?php echo esc_url( $pdf ); ?>" target="_blank" title="<?php esc_html_e( 'PDF Download', 'oxygen' ); ?>" class="woocommerce-button button"  style="margin-bottom: 2px;"><?php esc_html_e( 'PDF Download', 'oxygen' ); ?> <span class="dashicons dashicons-pdf"></span></a><br />
+				</p>
+			</div>
+			<?php
+		}
+		if ( isset( $notice_data['iview_url'] ) && ! empty( $notice_data['iview_url'] ) ) {
+			?>
+			<div>
+				<p>
+				<a href="<?php echo esc_url( $notice_data['iview_url'] ); ?>" target="_blank"><span class="dashicons dashicons-media-document"></span> <?php esc_html_e( 'View Notice', 'oxygen' ); ?></a>
 				</p>
 			</div>
 			<?php

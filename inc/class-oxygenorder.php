@@ -66,6 +66,7 @@ class OxygenOrder {
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_box' ) );
 		add_action( 'admin_init', array( $this, 'oxygen_actions' ) );
 		add_action( 'save_post_shop_order', array( $this, 'save_order' ), 10, 3 );
+		add_action( 'woocommerce_new_order', array( $this, 'on_order_create' ), 10, 1 );
 
 		if ( 'yes' === get_option( 'oxygen_self_fields' ) ) {
 
@@ -416,6 +417,7 @@ class OxygenOrder {
 		}
 
 		$document_types  = OxygenWooSettings::document_types();
+		$mydata_types    = OxygenWooSettings::mydata_document_types();
 		$payment_methods = OxygenWooSettings::get_option( 'oxygen_payment_methods' );
 		$oxygen_taxes    = OxygenWooSettings::oxygen_tax_options();
 
@@ -456,6 +458,8 @@ class OxygenOrder {
 			}
 		}
 
+		$customer_type = 1;
+
 		// get contact arguments.
 		if ( ! $oxygen_customer_id ) {
 
@@ -492,7 +496,7 @@ class OxygenOrder {
 					'mobile'       => $order->get_billing_phone(),
 					'email'        => $order->get_billing_email(),
 					'street'       => str_replace( '  ', ' ', preg_replace( '/\d+/', '', $order->get_billing_address_1() ) ) . ( ! empty( $order->get_billing_address_2() ) ? ', ' . $order->get_billing_address_2() : '' ),
-					'number'       => ( preg_replace( '/[^0-9]/', '', $order->get_billing_address_1() ) ? preg_replace( '/[^0-9]/', '', $order->get_billing_address_1() ) : 0 ),
+					'number'       => intval( ( preg_replace( '/[^0-9]/', '', $order->get_billing_address_1() ) ? preg_replace( '/[^0-9]/', '', $order->get_billing_address_1() ) : 0 ) ),
 					'city'         => $order->get_billing_city(),
 					'zip_code'     => $order->get_billing_postcode(),
 					'country'      => $order->get_billing_country(),
@@ -553,7 +557,7 @@ class OxygenOrder {
 					'issue_date'            => wp_date( 'Y-m-d' ),
 					'document_type'         => $document_types[ $doc_key ], // p or rp if physical product exists.
 					'language'              => 'GR',
-					'mydata_document_type'  => 'string', // 1.1, 1.2, 1.3, 2.1, 2.2, 2.3, 11.1, 11.2 // Ilias.
+					'mydata_document_type'  => $mydata_types[ $doc_key ],
 					'payment_method_id'     => $payment_methods[ $order->get_payment_method() ],
 					'contact_id'            => $oxygen_customer_id,
 				)
@@ -579,14 +583,18 @@ class OxygenOrder {
 				}
 			}
 
-			$get_product_mydata_info = self::get_product_mydata_info( $item->get_product_id() );
-			$args['items'][]         = array(
+			if ( 'notice' === $notetype ) {
+				$get_product_mydata_info = self::get_product_mydata_receipt_info( $item->get_product_id() );
+			} else {
+				$get_product_mydata_info = self::get_product_mydata_info( $item->get_product_id() );
+			}
+			$args['items'][] = array(
 				'description'                    => $item->get_name(),
 				'quantity'                       => $item->get_quantity(),
-				'unit_net_value'                 => round( ( $item->get_subtotal() / $item->get_quantity() ), 2 ),
+				'unit_net_value'                 => round( ( $item->get_total() / $item->get_quantity() ), 2 ),
 				'tax_id'                         => $oxygen_taxes[ $rate_id ],
-				'vat_amount'                     => $item->get_subtotal_tax(),
-				'net_amount'                     => $item->get_subtotal(),
+				'vat_amount'                     => $item->get_total_tax(),
+				'net_amount'                     => $item->get_total(),
 				'mydata_classification_category' => ( is_array( $get_product_mydata_info['mydata_category'] ) ? $get_product_mydata_info['mydata_category'][0] : $get_product_mydata_info['mydata_category'] ),
 				'mydata_classification_type'     => ( is_array( $get_product_mydata_info['mydata_classification_type'] ) ? $get_product_mydata_info['mydata_classification_type'][0] : $get_product_mydata_info['mydata_classification_type'] ),
 			);
@@ -1115,9 +1123,34 @@ class OxygenOrder {
 	}
 
 	/**
-	 *  On order save actionsn
+	 *  On order create actions
 	 *
-	 *  @param int    $post_id the ID of the product.
+	 *  @param int $order_id the ID of the order.
+	 *  @return void
+	 */
+	public function on_order_create( $order_id ) {
+
+		$order = wc_get_order( $order_id );
+
+		$oxygen_default_receipt_doctype = get_option( 'oxygen_default_receipt_doctype' );
+		$oxygen_default_invoice_doctype = get_option( 'oxygen_default_invoice_doctype' );
+
+		$get_billing_vat_info = self::get_billing_vat_info( $order_id );
+
+		if ( false !== $get_billing_vat_info && ! empty( $order->get_billing_company() ) && ! empty( $oxygen_default_invoice_doctype ) ) {
+
+			update_post_meta( $order_id, '_oxygen_payment_note_type', $oxygen_default_receipt_doctype );
+		}
+		if ( ! empty( $oxygen_default_invoice_doctype ) ) {
+
+			update_post_meta( $order_id, '_oxygen_payment_note_type', $oxygen_default_invoice_doctype );
+		}
+	}
+
+	/**
+	 *  On order save actions
+	 *
+	 *  @param int    $post_id the ID of the order.
 	 *  @param object $post WP_Post.
 	 *  @param bool   $update update or new.
 	 *  @return void
@@ -1159,8 +1192,10 @@ class OxygenOrder {
 		if ( ! empty( $meta['mydata_category'] ) && ! empty( $meta['mydata_classification_type'] ) ) {
 
 			return array(
-				'mydata_category'            => $meta['mydata_category'],
-				'mydata_classification_type' => $meta['mydata_classification_type'],
+				'mydata_category'                    => $meta['mydata_category'],
+				'mydata_classification_type'         => $meta['mydata_classification_type'],
+				'mydata_category_receipt'            => $meta['mydata_category_receipt'],
+				'mydata_classification_type_receipt' => $meta['mydata_classification_type_receipt'],
 			);
 
 		}
@@ -1171,8 +1206,60 @@ class OxygenOrder {
 
 			foreach ( $categories as $cat ) {
 
-				$mydata_category            = get_term_meta( $cat->term_id, 'mydata_category', true );
-				$mydata_classification_type = get_term_meta( $cat->term_id, 'mydata_classification_type', true );
+				$mydata_category                    = get_term_meta( $cat->term_id, 'mydata_category', true );
+				$mydata_classification_type         = get_term_meta( $cat->term_id, 'mydata_classification_type', true );
+				$mydata_category_receipt            = get_term_meta( $cat->term_id, 'mydata_category_receipt', true );
+				$mydata_classification_type_receipt = get_term_meta( $cat->term_id, 'mydata_classification_type_receipt', true );
+
+				if ( ! empty( $mydata_category ) && ! empty( $mydata_classification_type ) ) {
+
+					return array(
+						'mydata_category'            => $mydata_category,
+						'mydata_classification_type' => $mydata_classification_type,
+						'mydata_category_receipt'    => $mydata_category_receipt,
+						'mydata_classification_type_receipt' => $mydata_classification_type_receipt,
+					);
+
+				}
+			}
+		}
+
+		return array(
+			'mydata_category'                    => get_option( 'mydata_category' ),
+			'mydata_classification_type'         => get_option( 'mydata_classification_type' ),
+			'mydata_category_receipt'            => get_option( 'mydata_category_receipt' ),
+			'mydata_classification_type_receipt' => get_option( 'mydata_classification_type_receipt' ),
+		);
+
+	}
+
+	/**
+	 *  Fetches product myData receipt settings
+	 *
+	 *  @param int $product_id the ID of the product.
+	 *  @return array
+	 */
+	private static function get_product_mydata_receipt_info( $product_id ) {
+
+		$meta = get_post_meta( $product_id );
+
+		if ( ! empty( $meta['mydata_category'] ) && ! empty( $meta['mydata_classification_type'] ) ) {
+
+			return array(
+				'mydata_category'            => $meta['mydata_category_receipt'],
+				'mydata_classification_type' => $meta['mydata_classification_type_receipt'],
+			);
+
+		}
+
+		$categories = get_the_terms( $product_id, 'product_cat' );
+
+		if ( ! empty( $categories ) && is_array( $categories ) ) {
+
+			foreach ( $categories as $cat ) {
+
+				$mydata_category            = get_term_meta( $cat->term_id, 'mydata_category_receipt', true );
+				$mydata_classification_type = get_term_meta( $cat->term_id, 'mydata_classification_type_receipt', true );
 
 				if ( ! empty( $mydata_category ) && ! empty( $mydata_classification_type ) ) {
 
@@ -1186,8 +1273,8 @@ class OxygenOrder {
 		}
 
 		return array(
-			'mydata_category'            => get_option( 'mydata_category' ),
-			'mydata_classification_type' => get_option( 'mydata_classification_type' ),
+			'mydata_category'            => get_option( 'mydata_category_receipt' ),
+			'mydata_classification_type' => get_option( 'mydata_classification_type_receipt' ),
 		);
 
 	}

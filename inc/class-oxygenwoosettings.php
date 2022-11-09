@@ -182,7 +182,7 @@ class OxygenWooSettings {
 		$oxygen_document_types      = self::document_types();
 		$oxygen_document_type_names = self::document_type_names();
 
-		$available_payment_methods = WC()->payment_gateways->get_available_payment_gateways();
+		$available_payment_methods = WC()->payment_gateways->payment_gateways();
 
 		$settings                  = array();
 		$settings['section_title'] = array(
@@ -219,15 +219,27 @@ class OxygenWooSettings {
 			$settings['oxygen_status']['desc'] = __( '<span class="alert success">You are on LIVE mode</span>', 'oxygen' );
 
 		}
-		$settings['mydata_category']            = array(
+		$settings['mydata_category']                    = array(
 			'name'    => __( 'Default myData Category', 'oxygen' ),
 			'id'      => 'mydata_category',
 			'type'    => 'select',
 			'options' => self::mydata_classification_categories(),
 		);
-		$settings['mydata_classification_type'] = array(
+		$settings['mydata_classification_type']         = array(
 			'name'    => __( 'Default myData Classification Type', 'oxygen' ),
 			'id'      => 'mydata_classification_type',
+			'type'    => 'select',
+			'options' => self::mydata_classification_types(),
+		);
+		$settings['mydata_category_receipt']            = array(
+			'name'    => __( 'Default myData Category Receipt', 'oxygen' ),
+			'id'      => 'mydata_category_receipt',
+			'type'    => 'select',
+			'options' => self::mydata_classification_categories(),
+		);
+		$settings['mydata_classification_type_receipt'] = array(
+			'name'    => __( 'Default myData Classification Type Receipt', 'oxygen' ),
+			'id'      => 'mydata_classification_type_receipt',
 			'type'    => 'select',
 			'options' => self::mydata_classification_types(),
 		);
@@ -565,7 +577,7 @@ class OxygenWooSettings {
 	public static function get_user_meta_keys() {
 		$cache     = get_transient( 'oxygen_user_meta_keys' );
 		$meta_keys = $cache ? $cache : self::generate_user_meta_keys();
-		return $meta_keys;
+		return array_combine( $meta_keys, $meta_keys );
 	}
 
 	/**
@@ -606,7 +618,7 @@ class OxygenWooSettings {
 						'value'       => get_post_meta( $post->ID, 'mydata_category', true ),
 						'label'       => __( 'Product myData Category', 'oxygen' ),
 						'desc_tip'    => true,
-						'description' => __( 'This will override the category value', 'oxygen' ),
+						'description' => __( 'This will override the category classification value', 'oxygen' ),
 						'options'     => array( '0' => '' ) + self::mydata_classification_categories(),
 					)
 				);
@@ -620,6 +632,32 @@ class OxygenWooSettings {
 						'label'       => __( 'Product myData Classification Type', 'oxygen' ),
 						'desc_tip'    => true,
 						'description' => __( 'This will override the category value', 'oxygen' ),
+						'options'     => array( '0' => '' ) + self::mydata_classification_types(),
+					)
+				);
+
+				?>
+				<?php
+				woocommerce_wp_select(
+					array(
+						'id'          => 'mydata_category_receipt',
+						'value'       => get_post_meta( $post->ID, 'mydata_category_receipt', true ),
+						'label'       => __( 'Product myData Category Receipt', 'oxygen' ),
+						'desc_tip'    => true,
+						'description' => __( 'This will override the category receipt classification value', 'oxygen' ),
+						'options'     => array( '0' => '' ) + self::mydata_classification_categories(),
+					)
+				);
+
+				?>
+				<?php
+				woocommerce_wp_select(
+					array(
+						'id'          => 'mydata_classification_type_receipt',
+						'value'       => get_post_meta( $post->ID, 'mydata_classification_type_receipt', true ),
+						'label'       => __( 'Product myData Classification Type Receipt', 'oxygen' ),
+						'desc_tip'    => true,
+						'description' => __( 'This will override the category receipt value', 'oxygen' ),
 						'options'     => array( '0' => '' ) + self::mydata_classification_types(),
 					)
 				);
@@ -669,6 +707,36 @@ class OxygenWooSettings {
 
 			</select>
 		</div>
+		<div class="form-field">
+			<label for="mydata_category_receipt"><?php esc_html_e( 'myData Category Receipt', 'oxygen' ); ?></label>
+			<select name="mydata_category_receipt">';
+
+		<?php
+			$mydata_classification_categories = self::mydata_classification_categories();
+		foreach ( $mydata_classification_categories as $key => $classification ) {
+			?>
+			<option value="<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $classification ); ?></option>
+			<?php
+		}
+		?>
+			</select>
+		</div>
+
+		<div class="form-field">
+			<label for="mydata_classification_type_receipt"><?php esc_html_e( 'myData Type Receipt', 'oxygen' ); ?></label>
+			<select name="mydata_classification_type_receipt">
+
+		<?php
+			$mydata_classification_types = self::mydata_classification_types();
+		foreach ( $mydata_classification_types as $key => $type ) {
+			?>
+			<option value="<?php echo esc_attr( $key ); ?>"><?php echo esc_attr( $type ); ?></option>
+			<?php
+		}
+		?>
+
+			</select>
+		</div>
 		<?php
 			wp_nonce_field( 'oxygen_term_nonce', 'oxygen_nonce' );
 	}
@@ -682,8 +750,10 @@ class OxygenWooSettings {
 	 */
 	public static function edit_term_fields( $term, $taxonomy ) {
 
-		$mydata_category            = get_term_meta( $term->term_id, 'mydata_category', true );
-		$mydata_classification_type = get_term_meta( $term->term_id, 'mydata_classification_type', true );
+		$mydata_category                    = get_term_meta( $term->term_id, 'mydata_category', true );
+		$mydata_classification_type         = get_term_meta( $term->term_id, 'mydata_classification_type', true );
+		$mydata_category_receipt            = get_term_meta( $term->term_id, 'mydata_category_receipt', true );
+		$mydata_classification_type_receipt = get_term_meta( $term->term_id, 'mydata_classification_type_receipt', true );
 		?>
 		<tr class="form-field">
 			<th>
@@ -713,6 +783,41 @@ class OxygenWooSettings {
 			foreach ( $mydata_classification_types as $key => $type ) {
 				?>
 			<option value="<?php echo esc_attr( $key ); ?>" <?php echo selected( esc_attr( $mydata_classification_type ), esc_attr( $key ) ); ?>><?php echo esc_attr( $type ); ?></option>
+				<?php
+			}
+			?>
+				</select>
+				<?php wp_nonce_field( 'oxygen_term_nonce', 'oxygen_nonce' ); ?>
+			</td>
+		</tr>
+		<tr class="form-field">
+			<th>
+				<label for="mydata_category_receipt"><?php esc_html_e( 'myData Category Receipt', 'oxygen' ); ?></label>
+			</th>
+			<td>
+				<select name="mydata_category_receipt">';
+		<?php
+			$mydata_classification_categories = self::mydata_classification_categories();
+		foreach ( $mydata_classification_categories as $key => $classification ) {
+			?>
+			<option value="<?php echo esc_attr( $key ); ?>" <?php echo selected( esc_attr( $mydata_category_receipt ), esc_attr( $key ) ); ?>><?php echo esc_attr( $classification ); ?></option>;
+			<?php
+		}
+		?>
+			</select>
+			</td>
+		</tr>
+		<tr class="form-field">
+			<th>
+				<label for="mydata_classification_type_receipt"><?php esc_html_e( 'myData Type Receipt' ); ?></label>
+			</th>
+			<td>
+			<select name="mydata_classification_type_receipt">';
+			<?php
+			$mydata_classification_types = self::mydata_classification_types();
+			foreach ( $mydata_classification_types as $key => $type ) {
+				?>
+			<option value="<?php echo esc_attr( $key ); ?>" <?php echo selected( esc_attr( $mydata_classification_type_receipt ), esc_attr( $key ) ); ?>><?php echo esc_attr( $type ); ?></option>
 				<?php
 			}
 			?>
@@ -760,6 +865,20 @@ class OxygenWooSettings {
 				$term_id,
 				'mydata_classification_type',
 				sanitize_text_field( wp_unslash( $_POST['mydata_classification_type'] ) )
+			);
+		}
+		if ( isset( $_POST['mydata_category_receipt'] ) ) {
+			update_term_meta(
+				$term_id,
+				'mydata_category_receipt',
+				sanitize_text_field( wp_unslash( $_POST['mydata_category_receipt'] ) )
+			);
+		}
+		if ( isset( $_POST['mydata_classification_type_receipt'] ) ) {
+			update_term_meta(
+				$term_id,
+				'mydata_classification_type_receipt',
+				sanitize_text_field( wp_unslash( $_POST['mydata_classification_type_receipt'] ) )
 			);
 		}
 
@@ -812,6 +931,30 @@ class OxygenWooSettings {
 			} else {
 
 				update_post_meta( $product_id, 'mydata_classification_type', sanitize_text_field( wp_unslash( $_POST['mydata_classification_type'] ) ) );
+			}
+		}
+
+		if ( isset( $_POST['mydata_category_receipt'] ) ) {
+
+			if ( '0' === $_POST['mydata_category_receipt'] ) {
+
+				delete_post_meta( $product_id, 'mydata_category_receipt' );
+
+			} else {
+
+				update_post_meta( $product_id, 'mydata_category_receipt', sanitize_text_field( wp_unslash( $_POST['mydata_category_receipt'] ) ) );
+			}
+		}
+
+		if ( isset( $_POST['mydata_classification_type_receipt'] ) ) {
+
+			if ( '0' === $_POST['mydata_classification_type_receipt'] ) {
+
+				delete_post_meta( $product_id, 'mydata_classification_type_receipt' );
+
+			} else {
+
+				update_post_meta( $product_id, 'mydata_classification_type_receipt', sanitize_text_field( wp_unslash( $_POST['mydata_classification_type_receipt'] ) ) );
 			}
 		}
 
@@ -872,6 +1015,23 @@ class OxygenWooSettings {
 	}
 
 	/**
+	 *  Oxygen API myData Document Types
+	 *
+	 *  @return array
+	 */
+	public static function mydata_document_types() {
+
+		return array(
+			'tpy'    => '2.1',
+			'tpda'   => '1.1',
+			'apy'    => '11.2',
+			'alp'    => '11.1',
+			'notice' => 'notice',
+		);
+
+	}
+
+	/**
 	 *  Oxygen API Document Types Names
 	 *
 	 *  @return array
@@ -895,12 +1055,14 @@ class OxygenWooSettings {
 	 */
 	public static function api_checks() {
 
-		$oxygen_document_types      = self::document_types();
-		$oxygen_document_type_names = self::document_type_names();
-		$oxygen_taxes               = get_option( 'oxygen_taxes' );
-		$oxygen_payment_methods     = get_option( 'oxygen_payment_methods' );
-		$mydata_category            = get_option( 'mydata_category' );
-		$mydata_classification_type = get_option( 'mydata_classification_type' );
+		$oxygen_document_types              = self::document_types();
+		$oxygen_document_type_names         = self::document_type_names();
+		$oxygen_taxes                       = get_option( 'oxygen_taxes' );
+		$oxygen_payment_methods             = get_option( 'oxygen_payment_methods' );
+		$mydata_category                    = get_option( 'mydata_category' );
+		$mydata_classification_type         = get_option( 'mydata_classification_type' );
+		$mydata_category_receipt            = get_option( 'mydata_category_receipt' );
+		$mydata_classification_type_receipt = get_option( 'mydata_classification_type_receipt' );
 
 		$errors = array();
 
@@ -937,6 +1099,18 @@ class OxygenWooSettings {
 		if ( empty( $mydata_classification_type ) ) {
 
 			$errors[] = esc_attr__( 'The default myData classification type has not been setup', 'oxygen' );
+
+		}
+
+		if ( empty( $mydata_category_receipt ) ) {
+
+			$errors[] = esc_attr__( 'The default myData category receipt has not been setup', 'oxygen' );
+
+		}
+
+		if ( empty( $mydata_classification_type_receipt ) ) {
+
+			$errors[] = esc_attr__( 'The default myData classification receipt type has not been setup', 'oxygen' );
 
 		}
 

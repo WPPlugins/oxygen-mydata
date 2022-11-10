@@ -1,0 +1,93 @@
+=== Oxygen MyData for WooCommerce ===
+Author: oxygensuite
+Author URI: https://www.pelatologio.gr/
+Plugin URI: https://wordpress.org/plugins/oxygen-mydata/
+Contributors: oxygensuite, spyrosvl
+Tags: oxygen, mydata, invoices, woocommerce invoices, invoices Greece
+Requires at least: 5.5
+Tested up to: 6.1
+WC requires at least: 4.7
+WC tested up to: 7.1.0
+Version: 1.0.4
+Stable tag: 1.0.4
+License: GPLv2
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Automate your WooCommerce store and accounting by syncing orders and more between WooCommerce and Oxygen Suite.
+
+== Description ==
+
+The WooCommerce Oxygen Suite extension allows you to automatically create your customers in WooCommerce as Clients in Oxygen Suite, and to create invoices (or draft invoices) for orders. View or download all invoices as PDFs and manage your order status easily.  
+
+By having all your data entered into Oxygen Suite automatically upon order, you save hours of manual entry every day, your customers will have immediate access to download PDF invoices, and you can even send invoices automatically.
+
+**An account with https://www.pelatologio.gr/ is required.**
+
+== Installation ==
+
+1. Choose to add a new plugin, then click upload
+2. Upload the oxygen-mydata zip
+3. Activate the plugin through the 'Plugins' menu in WordPress
+4. Setup the plugin via WooCommerce -> Settings -> Oxygen
+
+== Frequently Asked Questions ==
+
+= Will it auto create an invoice on specific order status =
+
+Yes! This can be set on the settings page
+
+= Will the customers be able to view/download the invoice on their account page =
+
+Yes! A download link will be displayed once the invoice has been created.
+
+= Where do I find the API key =
+
+Get one from https://www.pelatologio.gr/
+
+= Will it work with my existing user meta data =
+
+You can match your existing users' metadata with the data required by myData. However the plugin can create those checkout fields for you.
+
+== Screenshots ==
+
+1. Oxygen settings 1.
+2. Oxygen settings 2.
+3. Oxygen settings 3.
+4. Oxygen settings in Greek 1.
+5. Oxygen settings in Greek 2.
+6. Oxygen settings in Greek 3.
+7. Oxygen metabox on order edit screen.
+8. My account page invoice view action.
+
+== Changelog ==
+
+= 1.0.4 =
+* Fixed classification assignment
+* Added the option to issue multiple notices
+
+= 1.0.3 =
+* Fixed 3rd party user fields selection values
+* Added receipt default types and categories
+* Added support for coupons
+* Added support for not activated payment methods setup
+* Added support for WooCommerce 7.0.0
+
+= 1.0.2 =
+* Minor code fixes
+* Created additional messages and alerts
+
+= 1.0.1 =
+* Fixed wrong API key error
+* Fixed live API URL
+* Fixed default myData values
+* UI improvements
+* Added notice functionality
+* Fixed duplicate client creation in the Oxygen platform
+
+= 1.0.0 =
+* Initial plugin release.
+
+== Upgrade Notice ==
+
+= 1.0.0 =
+* Initial plugin release.

@@ -56,6 +56,13 @@ class OxygenApi {
 	 */
 	public static $oxygen_status = '';
 
+	/**
+	 * API request headers
+	 *
+	 * @var array
+	 */
+	public static $api_headers = '';
+
 
 	/**
 	 * Singleton init Function.
@@ -79,6 +86,13 @@ class OxygenApi {
 
 			self::$api_url = 'https://sandbox-api.oxygen.gr/v1';
 		}
+		
+		self::$api_headers = array(
+			'Authorization'    => 'Bearer ' . self::$api_key,
+			'Accept'           => 'application/json',
+			'X-Plugin-Version' => OXYGEN_PLUGIN_VERSION,
+			'X-Plugin-Type'    => 'woocommerce',
+		);
 
 		return self::$instance;
 	}
@@ -121,10 +135,7 @@ class OxygenApi {
 		$url  = self::$api_url . '/contacts';
 		$args = array(
 			'page'    => $page,
-			'headers' => array(
-				'Authorization' => 'Bearer ' . self::$api_key,
-				'Accept'        => 'application/json',
-			),
+			'headers' => self::$api_headers,
 		);
 
 		$contacts = wp_remote_get( $url, $args );
@@ -149,10 +160,7 @@ class OxygenApi {
 		$url  = self::$api_url . '/contacts/' . $contact_id;
 		$args = array(
 			'code'    => $contact_id,
-			'headers' => array(
-				'Authorization' => 'Bearer ' . self::$api_key,
-				'Accept'        => 'application/json',
-			),
+			'headers' => self::$api_headers,
 		);
 
 		$result = wp_remote_get( $url, $args );
@@ -176,10 +184,7 @@ class OxygenApi {
 
 		$url  = self::$api_url . '/contacts?vat=' . $vatnum;
 		$args = array(
-			'headers' => array(
-				'Authorization' => 'Bearer ' . self::$api_key,
-				'Accept'        => 'application/json',
-			),
+			'headers' => self::$api_headers,
 		);
 
 		$result = wp_remote_request( $url, $args );
@@ -206,10 +211,7 @@ class OxygenApi {
 		$url  = self::$api_url . '/taxes';
 		$args = array(
 			'page'    => $page,
-			'headers' => array(
-				'Authorization' => 'Bearer ' . self::$api_key,
-				'Accept'        => 'application/json',
-			),
+			'headers' => self::$api_headers,
 		);
 
 		$taxes = wp_remote_get( $url, $args );
@@ -234,10 +236,7 @@ class OxygenApi {
 		$url  = self::$api_url . '/taxes/' . $tax_id;
 		$args = array(
 			'tax_id'  => $tax_id,
-			'headers' => array(
-				'Authorization' => 'Bearer ' . self::$api_key,
-				'Accept'        => 'application/json',
-			),
+			'headers' => self::$api_headers,
 		);
 
 		$result = wp_remote_get( $url, $args );
@@ -262,10 +261,7 @@ class OxygenApi {
 		$url  = self::$api_url . '/contacts';
 		$args = array(
 			'body'    => $contact_args,
-			'headers' => array(
-				'Authorization' => 'Bearer ' . self::$api_key,
-				'Accept'        => 'application/json',
-			),
+			'headers' => self::$api_headers,
 		);
 
 		$result = wp_remote_post( $url, $args );
@@ -295,10 +291,7 @@ class OxygenApi {
 		$url  = self::$api_url . '/invoices';
 		$args = array(
 			'body'    => $invoice_args,
-			'headers' => array(
-				'Authorization' => 'Bearer ' . self::$api_key,
-				'Accept'        => 'application/json',
-			),
+			'headers' => self::$api_headers,
 		);
 
 		$result = wp_remote_post( $url, $args );
@@ -328,10 +321,7 @@ class OxygenApi {
 		$url  = self::$api_url . '/notices';
 		$args = array(
 			'body'    => $invoice_args,
-			'headers' => array(
-				'Authorization' => 'Bearer ' . self::$api_key,
-				'Accept'        => 'application/json',
-			),
+			'headers' => self::$api_headers,
 		);
 
 		$result = wp_remote_post( $url, $args );
@@ -361,10 +351,7 @@ class OxygenApi {
 		$url  = self::$api_url . '/invoices';
 		$args = array(
 			'page'    => $page,
-			'headers' => array(
-				'Authorization' => 'Bearer ' . self::$api_key,
-				'Accept'        => 'application/json',
-			),
+			'headers' => self::$api_headers,
 		);
 
 		$result = wp_remote_get( $url, $args );
@@ -444,10 +431,7 @@ class OxygenApi {
 
 		$url  = self::$api_url . '/numbering-sequences';
 		$args = array(
-			'headers' => array(
-				'Authorization' => 'Bearer ' . self::$api_key,
-				'Accept'        => 'application/json',
-			),
+			'headers' => self::$api_headers,
 		);
 
 		$result = wp_remote_get( $url, $args );
@@ -498,10 +482,7 @@ class OxygenApi {
 
 		$url  = self::$api_url . '/payment-methods';
 		$args = array(
-			'headers' => array(
-				'Authorization' => 'Bearer ' . self::$api_key,
-				'Accept'        => 'application/json',
-			),
+			'headers' => self::$api_headers,
 		);
 
 		$result = wp_remote_get( $url, $args );
@@ -553,10 +534,7 @@ class OxygenApi {
 		$url  = self::$api_url . '/numbering-sequences';
 		$args = array(
 			'body'    => array(),
-			'headers' => array(
-				'Authorization' => 'Bearer ' . self::$api_key,
-				'Accept'        => 'application/json',
-			),
+			'headers' => self::$api_headers,
 		);
 
 		$request = wp_remote_get( $url, $args );

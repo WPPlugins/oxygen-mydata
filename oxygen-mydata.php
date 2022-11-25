@@ -7,9 +7,9 @@
  * Author URI: https://pelatologio.gr/
  * Text Domain: oxygen
  * Domain Path: /languages/
- * Version: 1.0.4
+ * Version: 1.0.5
  * Requires at least: 5.5
- * Tested up to: 6.1
+ * Tested up to: 6.1.1
  * WC requires at least: 4.7
  * WC tested up to: 7.1.0
  * License: GPL2
@@ -31,7 +31,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'OXYGEN_PLUGIN_VERSION', '1.0.4' );
+define( 'OXYGEN_PLUGIN_VERSION', '1.0.5' );
 define( 'OXYGEN_PLUGIN_FILE', __FILE__ );
 define( 'OXYGEN_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'OXYGEN_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );

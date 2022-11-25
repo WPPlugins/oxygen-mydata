@@ -317,7 +317,7 @@ class OxygenOrder {
 
 				$_GET['notetype'] = 'notice';
 
-				self::create_invoice( $order->get_id(), $order, 'notice' );
+				self::create_invoice( $order->get_id(), $order );
 
 			} else {
 
@@ -383,6 +383,10 @@ class OxygenOrder {
 
 		$notetype = sanitize_text_field( wp_unslash( $_GET['notetype'] ) );
 
+		if ( 'notice' === $_GET['notetype'] ) {
+			$doc_key = 'notice';
+		}
+
 		if ( isset( $_GET['oxygen'] ) && 'notice' !== $notetype && empty( $doc_key ) ) {
 
 			WC_Admin_Notices::add_custom_notice( 'oxygen_payment_note_missing', '<p>' . __( 'Payment Note Type has not been defined', 'oxygen' ) . '</p>' );
@@ -437,6 +441,16 @@ class OxygenOrder {
 		$customer           = get_user_by( 'email', $order->get_billing_email() );
 		if ( ! empty( $customer ) ) {
 			$oxygen_customer_id = get_user_meta( $customer->ID, 'oxygen_id', true );
+
+			// make sure that the customer exists on the API.
+			if ( ! empty( $oxygen_customer_id ) ) {
+
+				$oxygen_contact = OxygenApi::get_contact( $oxygen_customer_id );
+
+				if ( empty( $oxygen_contact ) || ( is_array( $oxygen_contact ) && ! isset( $oxygen_contact['id'] ) ) ) {
+					$oxygen_customer_id = false;
+				}
+			}
 		}
 
 		// if there is not a custom OR there is a customer in the WP DB AND the customer ID is missing, search user by VAT# .
@@ -676,17 +690,30 @@ class OxygenOrder {
 				);
 			}
 
-			$args['items'][] = array(
-				'description'                    => $item->get_name(),
-				'quantity'                       => $item->get_quantity(),
-				'unit_net_value'                 => round( ( $item->get_total() / $item->get_quantity() ), 2 ),
-				'tax_id'                         => $oxygen_taxes[ $rate_id ],
-				'vat_amount'                     => $item->get_total_tax(),
-				'net_amount'                     => $item->get_total(),
-				'mydata_classification_category' => ( is_array( $get_product_mydata_info[ 'mydata_category' . $class_cat_subfix ] ) ? $get_product_mydata_info[ 'mydata_category' . $class_cat_subfix ][0] : $get_product_mydata_info[ 'mydata_category' . $class_cat_subfix ] ),
-				'mydata_classification_type'     => ( is_array( $get_product_mydata_info[ 'mydata_classification_type' . $class_cat_subfix ] ) ? $get_product_mydata_info[ 'mydata_classification_type' . $class_cat_subfix ][0] : $get_product_mydata_info[ 'mydata_classification_type' . $class_cat_subfix ] ),
-			);
+			if ( $item->get_total() < 0 ) {
+				$args['items'][] = array(
+					'description'                    => $item->get_name(),
+					'quantity'                       => $item->get_quantity(),
+					'unit_net_value'                 => round( ( $item->get_total() / $item->get_quantity() ), 2 ),
+					'tax_id'                         => $oxygen_taxes[ $rate_id ],
+					'vat_amount'                     => $item->get_total_tax(),
+					'net_amount'                     => $item->get_total(),
+					'mydata_classification_category' => ( is_array( $get_product_mydata_info[ 'mydata_category' . $class_cat_subfix ] ) ? $get_product_mydata_info[ 'mydata_category' . $class_cat_subfix ][0] : $get_product_mydata_info[ 'mydata_category' . $class_cat_subfix ] ),
+					'mydata_classification_type'     => ( is_array( $get_product_mydata_info[ 'mydata_classification_type' . $class_cat_subfix ] ) ? $get_product_mydata_info[ 'mydata_classification_type' . $class_cat_subfix ][0] : $get_product_mydata_info[ 'mydata_classification_type' . $class_cat_subfix ] ),
+				);
+			} else {
 
+				$args['items'][] = array(
+					'description'                    => $item->get_name(),
+					'quantity'                       => $item->get_quantity(),
+					'unit_net_value'                 => round( ( $item->get_total() / $item->get_quantity() ), 2 ),
+					'tax_id'                         => $oxygen_taxes[ $rate_id ],
+					'vat_amount'                     => $item->get_total_tax(),
+					'net_amount'                     => $item->get_total(),
+					'mydata_classification_category' => 'category1_5',
+					'mydata_classification_type'     => 'E3_562',
+				);
+			}
 		}
 
 		$log = array( '----------------- ' . $notetype . ' args log -----------------', $args, $order_id );

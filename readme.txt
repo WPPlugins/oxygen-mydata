@@ -8,8 +8,8 @@ Requires at least: 5.5
 Tested up to: 6.1.1
 WC requires at least: 4.7
 WC tested up to: 7.1.0
-Version: 1.0.5
-Stable tag: 1.0.5
+Version: 1.0.6
+Stable tag: 1.0.6
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,6 +60,9 @@ You can match your existing users' metadata with the data required by myData. Ho
 8. My account page invoice view action.
 
 == Changelog ==
+
+= 1.0.6 =
+* Fixed coding typo
 
 = 1.0.5 =
 * Fixed sequence number for notices

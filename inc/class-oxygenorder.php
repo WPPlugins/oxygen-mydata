@@ -844,13 +844,13 @@ class OxygenOrder {
 			$billing_vat = get_post_meta( $order_id, '_billing_vat', true );
 		}
 		if ( empty( $billing_job ) ) {
-			$billing_vat = get_post_meta( $order_id, '_billing_job', true );
+			$billing_job = get_post_meta( $order_id, '_billing_job', true );
 		}
 		if ( empty( $billing_tax_office ) ) {
-			$billing_vat = get_post_meta( $order_id, '_billing_tax_office', true );
+			$billing_tax_office = get_post_meta( $order_id, '_billing_tax_office', true );
 		}
 		if ( empty( $billing_invoice ) ) {
-			$billing_vat = get_post_meta( $order_id, 'billing_invoice', true );
+			$billing_invoice = get_post_meta( $order_id, 'billing_invoice', true );
 		}
 
 		if ( ! empty( $billing_vat ) && ! empty( $billing_job ) && ! empty( $billing_invoice ) ) {

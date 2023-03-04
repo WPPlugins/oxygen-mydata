@@ -314,6 +314,28 @@ class OxygenWooSettings {
 			'desc'    => __( 'Order status to autocreate the invoice', 'oxygen' ),
 		);
 
+		$settings['oxygen_language'] = array(
+			'name'    => __( 'Invoice/Receipt Language', 'oxygen' ),
+			'id'      => 'oxygen_language',
+			'type'    => 'select',
+			'options' => array(
+				'EL' => __( 'Greek', 'oxygen' ),
+				'EN' => __( 'English', 'oxygen' ),
+			),
+			'desc'    => __( 'Select the language of your invoices or receipts.', 'oxygen' ),
+		);
+
+		$settings['oxygen_is_paid'] = array(
+			'name'    => __( 'Invoice/Receipt Paid Status', 'oxygen' ),
+			'id'      => 'oxygen_is_paid',
+			'type'    => 'select',
+			'options' => array(
+				'yes' => __( 'Paid', 'oxygen' ),
+				'no' => __( 'Unpaid', 'oxygen' ),
+			),
+			'desc'    => __( 'Select the default payment status (paid or not paid).', 'oxygen' ),
+		);
+
 		$settings['oxygen_num_sequences_header'] = array(
 			'name' => '',
 			'id'   => 'oxygen_num_sequences_header',
@@ -563,7 +585,6 @@ class OxygenWooSettings {
 			SELECT DISTINCT($wpdb->usermeta.meta_key) 
 			FROM $wpdb->usermeta 
 			WHERE $wpdb->usermeta.meta_key != '' 
-			AND $wpdb->usermeta.meta_key NOT RegExp '(^[_0-9].+$)' 
 			AND $wpdb->usermeta.meta_key NOT RegExp '(^[0-9]+$)'
 		";
 		$meta_keys = $wpdb->get_col( $query ); // phpcs:ignore unprepared SQL OK.

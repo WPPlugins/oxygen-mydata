@@ -65,8 +65,9 @@ class OxygenOrder {
 
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_box' ) );
 		add_action( 'admin_init', array( $this, 'oxygen_actions' ) );
-		add_action( 'save_post_shop_order', array( $this, 'save_order' ), 10, 3 );
+		add_action( 'save_post_shop_order', array( $this, 'save_order' ), 20, 3 );
 		add_action( 'woocommerce_new_order', array( $this, 'on_order_create' ), 10, 1 );
+		add_action( 'woocommerce_thankyou', array( $this, 'on_order_thankyou' ), 10, 1 );
 
 		if ( 'yes' === get_option( 'oxygen_self_fields' ) ) {
 
@@ -83,10 +84,6 @@ class OxygenOrder {
 			add_filter( 'woocommerce_my_account_my_orders_actions', array( $this, 'my_account_my_orders_actions' ), 9999, 2 );
 
 		}
-
-		$oxygen_order_status = str_replace( 'wc-', '', OxygenWooSettings::get_option( 'oxygen_order_status' ) );
-
-		add_action( 'woocommerce_order_status_' . $oxygen_order_status, array( $this, 'create_invoice' ), 10, 2 );
 
 		// add extra order list column(s).
 		add_filter( 'manage_edit-shop_order_columns', array( $this, 'shop_order_column' ), 20 );
@@ -340,28 +337,40 @@ class OxygenOrder {
 	 */
 	public static function create_invoice( $order_id, $order ) {
 
-		if ( isset( $_REQUEST['_wpnonce'] ) ) {
-			$nonce = sanitize_key( $_REQUEST['_wpnonce'] );
-		} else {
-			return;
+		// if we are NOT on the thankyou page.
+		if ( ! ( is_checkout() && is_wc_endpoint_url( 'order-received' ) ) ) {
+
+			if ( isset( $_REQUEST['_wpnonce'] ) ) {
+				$nonce = sanitize_key( $_REQUEST['_wpnonce'] );
+			} else {
+				return;
+			}
+
+			$verify              = wp_verify_nonce( $nonce, 'oxygen-' . $post_id . '-nonce' );
+			$verify_oxygen_nonce = wp_verify_nonce( $nonce, 'oxygen-nonce' );
+
+			if ( ! $verify && 0 === $post_id ) {
+
+				WC_Admin_Notices::add_custom_notice( 'oxygen', '<p>Could not verify request</p>' );
+				WC_Admin_Notices::output_custom_notices();
+
+				WC_Admin_Notices::remove_notice( 'oxygen' );
+
+				return;
+			}
 		}
 
-		$post_id = 0;
+		$log = array( '----------------- create_invoice ' . gmdate( 'Y-m-d H:i:s' ) . ' -----------------', array() );
+		OxygenWooSettings::debug( $log );
+
+		$post_id = $order_id;
 
 		if ( isset( $_REQUEST['post'] ) ) {
 			$post_id = intval( $_REQUEST['post'] );
 		}
 
-		$verify = wp_verify_nonce( $nonce, 'oxygen-' . $post_id . '-nonce' );
-
-		if ( ! $verify ) {
-
-			WC_Admin_Notices::add_custom_notice( 'oxygen', '<p>Could not verify request</p>' );
-			WC_Admin_Notices::output_custom_notices();
-
-			WC_Admin_Notices::remove_notice( 'oxygen' );
-
-			return;
+		if ( 0 === $post_id && isset( $_REQUEST['post_ID'] ) ) {
+			$post_id = intval( $_REQUEST['post_ID'] );
 		}
 
 		$doc_key = false;
@@ -563,8 +572,9 @@ class OxygenOrder {
 					'numbering_sequence_id' => OxygenWooSettings::get_option( 'oxygen_num_sequence' . $doc_key ),
 					'issue_date'            => wp_date( 'Y-m-d' ),
 					'expire_date'           => wp_date( 'Y-m-d', strtotime( '+1 month' ) ),
-					'language'              => 'GR',
 					'contact_id'            => $oxygen_customer_id,
+					'is_paid'               => ( OxygenWooSettings::get_option( 'oxygen_is_paid' ) == 'yes' ? true : false ),
+					'language'              => ( OxygenWooSettings::get_option( 'oxygen_language' ) == 'EN' ? 'EN' : 'EL' ),
 				)
 			);
 
@@ -575,10 +585,11 @@ class OxygenOrder {
 					'numbering_sequence_id' => OxygenWooSettings::get_option( 'oxygen_num_sequence' . $doc_key ),
 					'issue_date'            => wp_date( 'Y-m-d' ),
 					'document_type'         => $document_types[ $doc_key ], // p or rp if physical product exists.
-					'language'              => 'GR',
 					'mydata_document_type'  => $mydata_types[ $doc_key ],
 					'payment_method_id'     => $payment_methods[ $order->get_payment_method() ],
 					'contact_id'            => $oxygen_customer_id,
+					'is_paid'               => ( OxygenWooSettings::get_option( 'oxygen_is_paid' ) == 'yes' ? true : false ),
+					'language'              => ( OxygenWooSettings::get_option( 'oxygen_language' ) == 'EN' ? 'EN' : 'EL' ),
 				)
 			);
 		}
@@ -608,7 +619,10 @@ class OxygenOrder {
 				$get_product_mydata_info = self::get_product_mydata_info( $item->get_product_id() );
 			}
 
+			$item_product = wc_get_product( $item->get_product_id() );
+
 			$args['items'][] = array(
+				'code'                           => $item_product->get_sku(),
 				'description'                    => $item->get_name(),
 				'quantity'                       => $item->get_quantity(),
 				'unit_net_value'                 => round( ( $item->get_total() / $item->get_quantity() ), 2 ),
@@ -618,7 +632,6 @@ class OxygenOrder {
 				'mydata_classification_category' => ( is_array( $get_product_mydata_info[ 'mydata_category' . $class_cat_subfix ] ) ? $get_product_mydata_info[ 'mydata_category' . $class_cat_subfix ][0] : $get_product_mydata_info[ 'mydata_category' . $class_cat_subfix ] ),
 				'mydata_classification_type'     => ( is_array( $get_product_mydata_info[ 'mydata_classification_type' . $class_cat_subfix ] ) ? $get_product_mydata_info[ 'mydata_classification_type' . $class_cat_subfix ][0] : $get_product_mydata_info[ 'mydata_classification_type' . $class_cat_subfix ] ),
 			);
-
 		}
 
 		$items = $order->get_items( array( 'shipping' ) );
@@ -803,8 +816,11 @@ class OxygenOrder {
 			OxygenWooSettings::debug( $log );
 		}
 
-		wp_safe_redirect( get_admin_url() . 'post.php?post=' . $order_id . '&action=edit' );
-		die;
+		if ( is_admin() && current_user_can( 'manage_woocommerce' ) ) {
+
+			wp_safe_redirect( get_admin_url() . 'post.php?post=' . $order_id . '&action=edit' );
+			die;
+		}
 	}
 
 	/**
@@ -1195,6 +1211,33 @@ class OxygenOrder {
 
 			update_post_meta( $order_id, '_oxygen_payment_note_type', $oxygen_default_invoice_doctype );
 		}
+
+	}
+
+	/**
+	 *  On order thankyou actions
+	 *
+	 *  @param int $order_id the ID of the order.
+	 *  @return void
+	 */
+	public function on_order_thankyou( $order_id ) {
+
+		$order = wc_get_order( $order_id );
+
+		$oxygen_order_status = str_replace( 'wc-', '', OxygenWooSettings::get_option( 'oxygen_order_status' ) );
+		$_oxygen_invoice     = get_post_meta( $order_id, '_oxygen_invoice', true );
+
+		if ( empty( $_oxygen_invoice ) ) {
+
+			if ( $order->get_status() === $oxygen_order_status ) {
+
+				$_GET['notetype']                  = 'invoice';
+				$_GET['_oxygen_payment_note_type'] = get_post_meta( $order_id, '_oxygen_payment_note_type', true );
+
+				self::create_invoice( $order_id, $order );
+			}
+		}
+
 	}
 
 	/**
@@ -1225,6 +1268,21 @@ class OxygenOrder {
 		if ( isset( $_POST['_oxygen_payment_note_type'] ) ) {
 
 			update_post_meta( $post_id, '_oxygen_payment_note_type', sanitize_text_field( wp_unslash( $_POST['_oxygen_payment_note_type'] ) ) );
+		}
+
+		$oxygen_order_status = str_replace( 'wc-', '', OxygenWooSettings::get_option( 'oxygen_order_status' ) );
+		$_oxygen_invoice     = get_post_meta( $post_id, '_oxygen_invoice', true );
+		$order               = wc_get_order( $post_id );
+
+		if ( empty( $_oxygen_invoice ) && isset( $_POST ) && isset( $_POST['order_status'] ) ) {
+
+			if ( sanitize_text_field( wp_unslash( $_POST['order_status'] ) ) === 'wc-' . $oxygen_order_status ) {
+
+				$_GET['notetype']                  = 'invoice';
+				$_GET['_oxygen_payment_note_type'] = get_post_meta( $post_id, '_oxygen_payment_note_type', true );
+
+				add_action( 'woocommerce_order_status_' . $oxygen_order_status, array( $this, 'create_invoice' ), 10, 2 );
+			}
 		}
 
 	}

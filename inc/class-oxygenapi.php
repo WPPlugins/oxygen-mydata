@@ -86,7 +86,7 @@ class OxygenApi {
 
 			self::$api_url = 'https://sandbox-api.oxygen.gr/v1';
 		}
-		
+
 		self::$api_headers = array(
 			'Authorization'    => 'Bearer ' . self::$api_key,
 			'Accept'           => 'application/json',

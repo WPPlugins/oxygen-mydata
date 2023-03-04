@@ -7,11 +7,11 @@
  * Author URI: https://pelatologio.gr/
  * Text Domain: oxygen
  * Domain Path: /languages/
- * Version: 1.0.6
+ * Version: 1.0.7
  * Requires at least: 5.5
  * Tested up to: 6.1.1
  * WC requires at least: 4.7
- * WC tested up to: 7.1.0
+ * WC tested up to: 7.4.1
  * License: GPL2
  *
  * Oxygen MyData for WooCommerce is distributed in the hope that it will be useful,
@@ -22,7 +22,7 @@
  * along with Oxygen myData for WooCommerce. If not, see  https://www.gnu.org/licenses/gpl-2.0.html
  *
  * @package Oxygen
- * @version 1.0.6
+ * @version 1.0.7
  * @since  1.0.0
  */
 
@@ -31,7 +31,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'OXYGEN_PLUGIN_VERSION', '1.0.6' );
+define( 'OXYGEN_PLUGIN_VERSION', '1.0.7' );
 define( 'OXYGEN_PLUGIN_FILE', __FILE__ );
 define( 'OXYGEN_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'OXYGEN_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );

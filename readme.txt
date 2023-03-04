@@ -8,8 +8,8 @@ Requires at least: 5.5
 Tested up to: 6.1.1
 WC requires at least: 4.7
 WC tested up to: 7.1.0
-Version: 1.0.6
-Stable tag: 1.0.6
+Version: 1.0.5
+Stable tag: 1.0.5
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,6 +60,12 @@ You can match your existing users' metadata with the data required by myData. Ho
 8. My account page invoice view action.
 
 == Changelog ==
+
+= 1.0.7 =
+* Fixed invoice/notice auto creation
+* Fixed language settings not saving
+* Added default payment status for invoices and notices
+* Added language support for invoices and notices
 
 = 1.0.6 =
 * Fixed coding typo

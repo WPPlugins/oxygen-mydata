@@ -627,8 +627,8 @@ class OxygenOrder {
 				'quantity'                       => $item->get_quantity(),
 				'unit_net_value'                 => round( ( $item->get_total() / $item->get_quantity() ), 2 ),
 				'tax_id'                         => $oxygen_taxes[ $rate_id ],
-				'vat_amount'                     => $item->get_total_tax(),
-				'net_amount'                     => $item->get_total(),
+				'vat_amount'                     => round( $item->get_total_tax(), 2 ),
+				'net_amount'                     => round( $item->get_total(), 2 ),
 				'mydata_classification_category' => ( is_array( $get_product_mydata_info[ 'mydata_category' . $class_cat_subfix ] ) ? $get_product_mydata_info[ 'mydata_category' . $class_cat_subfix ][0] : $get_product_mydata_info[ 'mydata_category' . $class_cat_subfix ] ),
 				'mydata_classification_type'     => ( is_array( $get_product_mydata_info[ 'mydata_classification_type' . $class_cat_subfix ] ) ? $get_product_mydata_info[ 'mydata_classification_type' . $class_cat_subfix ][0] : $get_product_mydata_info[ 'mydata_classification_type' . $class_cat_subfix ] ),
 			);
@@ -662,8 +662,8 @@ class OxygenOrder {
 				'quantity'                       => $item->get_quantity(),
 				'unit_net_value'                 => round( ( $item->get_total() / $item->get_quantity() ), 2 ),
 				'tax_id'                         => $oxygen_taxes[ $rate_id ],
-				'vat_amount'                     => $item->get_total_tax(),
-				'net_amount'                     => $item->get_total(),
+				'vat_amount'                     => round( $item->get_total_tax(), 2 ),
+				'net_amount'                     => round( $item->get_total(), 2 ),
 				'mydata_classification_category' => 'category1_5',
 				'mydata_classification_type'     => 'E3_562',
 			);
@@ -709,8 +709,8 @@ class OxygenOrder {
 					'quantity'                       => $item->get_quantity(),
 					'unit_net_value'                 => round( ( $item->get_total() / $item->get_quantity() ), 2 ),
 					'tax_id'                         => $oxygen_taxes[ $rate_id ],
-					'vat_amount'                     => $item->get_total_tax(),
-					'net_amount'                     => $item->get_total(),
+					'vat_amount'                     => round( $item->get_total_tax(), 2 ),
+					'net_amount'                     => round( $item->get_total(), 2 ),
 					'mydata_classification_category' => ( is_array( $get_product_mydata_info[ 'mydata_category' . $class_cat_subfix ] ) ? $get_product_mydata_info[ 'mydata_category' . $class_cat_subfix ][0] : $get_product_mydata_info[ 'mydata_category' . $class_cat_subfix ] ),
 					'mydata_classification_type'     => ( is_array( $get_product_mydata_info[ 'mydata_classification_type' . $class_cat_subfix ] ) ? $get_product_mydata_info[ 'mydata_classification_type' . $class_cat_subfix ][0] : $get_product_mydata_info[ 'mydata_classification_type' . $class_cat_subfix ] ),
 				);
@@ -721,8 +721,8 @@ class OxygenOrder {
 					'quantity'                       => $item->get_quantity(),
 					'unit_net_value'                 => round( ( $item->get_total() / $item->get_quantity() ), 2 ),
 					'tax_id'                         => $oxygen_taxes[ $rate_id ],
-					'vat_amount'                     => $item->get_total_tax(),
-					'net_amount'                     => $item->get_total(),
+					'vat_amount'                     => round( $item->get_total_tax(), 2 ),
+					'net_amount'                     => round( $item->get_total(), 2 ),
 					'mydata_classification_category' => 'category1_5',
 					'mydata_classification_type'     => 'E3_562',
 				);
@@ -879,6 +879,20 @@ class OxygenOrder {
 			);
 			return $info;
 
+		} else {
+
+			$info = array(
+				'billing_vat'        => $billing_vat,
+				'billing_job'        => $billing_job,
+				'billing_tax_office' => $billing_tax_office,
+				'billing_invoice'    => $billing_invoice,
+			);
+
+			if ( empty( $billing_vat ) || empty( $billing_job ) || empty( $billing_tax_office ) || empty( $billing_invoice ) ) {
+
+				$log = array( '----------------- Missing VAT info -----------------', $info );
+				OxygenWooSettings::debug( $log );
+			}
 		}
 
 		return false;

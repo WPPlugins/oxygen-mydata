@@ -525,6 +525,46 @@ class OxygenApi {
 	}
 
 	/**
+	 *  Oxygen API create payment.
+	 *
+	 *  @param array $payment_info API payment details value.
+	 *  @return HTTP response | payment iFrame
+	 */
+	public static function create_payment( $payment_info ) {
+
+		$url  = self::$api_url . '/oxygen-payments';
+		$args = array(
+			'body'    => $payment_info,
+			'headers' => self::$api_headers,
+		);
+
+		$result = wp_remote_post( $url, $args );
+
+		if ( is_a( $result, 'WP_Error' ) ) {
+
+			return $result;
+		}
+
+		if ( is_array( $result ) && isset( $result['response'] ) && isset( $result['response']['code'] ) && ! ( 200 === $result['response']['code'] || 201 === $result['response']['code'] ) ) {
+
+			$message = json_decode( $result['body'], true );
+
+			if ( isset( $message['message'] ) ) {
+
+				return $result['response']['code'] . "\n" . $message['message'];
+			}
+
+			return $result['body'];
+		}
+
+		if ( isset( $result['body'] ) ) {
+			return json_decode( $result['body'], true );
+		}
+
+		return $result;
+	}
+
+	/**
 	 *  Oxygen API ping and API key validation request.
 	 *
 	 *  @return array|WP_Error|false The response or WP_Error on failure.

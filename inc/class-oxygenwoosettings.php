@@ -702,7 +702,8 @@ class OxygenWooSettings {
 		?>
 		<div class="form-field">
 			<label for="mydata_category"><?php esc_html_e( 'myData Category', 'oxygen' ); ?></label>
-			<select name="mydata_category">';
+			<select name="mydata_category">
+				<option value=""></option>
 
 		<?php
 			$mydata_classification_categories = self::mydata_classification_categories();
@@ -718,6 +719,7 @@ class OxygenWooSettings {
 		<div class="form-field">
 			<label for="mydata_classification_type"><?php esc_html_e( 'myData Type', 'oxygen' ); ?></label>
 			<select name="mydata_classification_type">
+				<option value=""></option>
 
 		<?php
 			$mydata_classification_types = self::mydata_classification_types();
@@ -732,7 +734,8 @@ class OxygenWooSettings {
 		</div>
 		<div class="form-field">
 			<label for="mydata_category_receipt"><?php esc_html_e( 'myData Category Receipt', 'oxygen' ); ?></label>
-			<select name="mydata_category_receipt">';
+			<select name="mydata_category_receipt">
+				<option value=""></option>
 
 		<?php
 			$mydata_classification_categories = self::mydata_classification_categories();
@@ -748,6 +751,7 @@ class OxygenWooSettings {
 		<div class="form-field">
 			<label for="mydata_classification_type_receipt"><?php esc_html_e( 'myData Type Receipt', 'oxygen' ); ?></label>
 			<select name="mydata_classification_type_receipt">
+				<option value=""></option>
 
 		<?php
 			$mydata_classification_types = self::mydata_classification_types();
@@ -783,7 +787,8 @@ class OxygenWooSettings {
 				<label for="mydata_category"><?php esc_html_e( 'myData Category', 'oxygen' ); ?></label>
 			</th>
 			<td>
-				<select name="mydata_category">';
+			<select name="mydata_category">
+				<option value=""></option>
 		<?php
 			$mydata_classification_categories = self::mydata_classification_categories();
 		foreach ( $mydata_classification_categories as $key => $classification ) {
@@ -800,7 +805,8 @@ class OxygenWooSettings {
 				<label for="mydata_classification_type"><?php esc_html_e( 'myData Type' ); ?></label>
 			</th>
 			<td>
-			<select name="mydata_classification_type">';
+			<select name="mydata_classification_type">
+				<option value=""></option>
 			<?php
 			$mydata_classification_types = self::mydata_classification_types();
 			foreach ( $mydata_classification_types as $key => $type ) {
@@ -818,7 +824,8 @@ class OxygenWooSettings {
 				<label for="mydata_category_receipt"><?php esc_html_e( 'myData Category Receipt', 'oxygen' ); ?></label>
 			</th>
 			<td>
-				<select name="mydata_category_receipt">';
+				<select name="mydata_category_receipt">
+				<option value=""></option>
 		<?php
 			$mydata_classification_categories = self::mydata_classification_categories();
 		foreach ( $mydata_classification_categories as $key => $classification ) {
@@ -835,7 +842,8 @@ class OxygenWooSettings {
 				<label for="mydata_classification_type_receipt"><?php esc_html_e( 'myData Type Receipt' ); ?></label>
 			</th>
 			<td>
-			<select name="mydata_classification_type_receipt">';
+			<select name="mydata_classification_type_receipt">
+				<option value=""></option>
 			<?php
 			$mydata_classification_types = self::mydata_classification_types();
 			foreach ( $mydata_classification_types as $key => $type ) {
@@ -876,33 +884,41 @@ class OxygenWooSettings {
 			return $term_id;
 		}
 
-		if ( isset( $_POST['mydata_category'] ) ) {
+		if ( isset( $_POST['mydata_category'] ) && ! empty( $_POST['mydata_category'] ) ) {
 			update_term_meta(
 				$term_id,
 				'mydata_category',
 				sanitize_text_field( wp_unslash( $_POST['mydata_category'] ) )
 			);
+		} else {
+			delete_term_meta( $term_id, 'mydata_category' );
 		}
-		if ( isset( $_POST['mydata_classification_type'] ) ) {
+		if ( isset( $_POST['mydata_classification_type'] ) && ! empty( $_POST['mydata_classification_type'] ) ) {
 			update_term_meta(
 				$term_id,
 				'mydata_classification_type',
 				sanitize_text_field( wp_unslash( $_POST['mydata_classification_type'] ) )
 			);
+		} else {
+			delete_term_meta( $term_id, 'mydata_classification_type' );
 		}
-		if ( isset( $_POST['mydata_category_receipt'] ) ) {
+		if ( isset( $_POST['mydata_category_receipt'] ) && ! empty( $_POST['mydata_category_receipt'] ) ) {
 			update_term_meta(
 				$term_id,
 				'mydata_category_receipt',
 				sanitize_text_field( wp_unslash( $_POST['mydata_category_receipt'] ) )
 			);
+		} else {
+			delete_term_meta( $term_id, 'mydata_category_receipt' );
 		}
-		if ( isset( $_POST['mydata_classification_type_receipt'] ) ) {
+		if ( isset( $_POST['mydata_classification_type_receipt'] ) && ! empty( $_POST['mydata_classification_type_receipt'] ) ) {
 			update_term_meta(
 				$term_id,
 				'mydata_classification_type_receipt',
 				sanitize_text_field( wp_unslash( $_POST['mydata_classification_type_receipt'] ) )
 			);
+		} else {
+			delete_term_meta( $term_id, 'mydata_classification_type_receipt' );
 		}
 
 	}

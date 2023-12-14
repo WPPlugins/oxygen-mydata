@@ -474,6 +474,56 @@ class OxygenApi {
 	}
 
 	/**
+	 *  Oxygen API logos request.
+	 *
+	 *  @return array|faslse|WP_Error The response false or or WP_Error on failure.
+	 */
+	public static function get_logos() {
+
+		$url  = self::$api_url . '/logos';
+		$args = array(
+			'headers' => self::$api_headers,
+		);
+
+		$response = wp_remote_get( $url, $args );
+
+		if ( isset( $response['response'] ) && isset( $response['response']['code'] ) && 200 !== $response['response']['code'] ) {
+
+			return $response['response'];
+		}
+
+		$body = json_decode( wp_remote_retrieve_body( $response ), true );
+
+		return ( isset( $body['data'] ) ? $body['data'] : false );
+
+	}
+
+	/**
+	 *  Oxygen API single logo by logo id.
+	 *
+	 *  @param string $id Oxygen API logo ID string.
+	 *  @return array The API response.
+	 */
+	public static function get_logo( $id ) {
+
+		$url  = self::$api_url . '/logos/' . $id;
+		$args = array(
+			'logo_id' => $id,
+			'headers' => self::$api_headers,
+		);
+
+		$result = wp_remote_get( $url, $args );
+
+		if ( isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
+
+			return $result['response'];
+		}
+
+		return json_decode( $result['body'], true );
+
+	}
+
+	/**
 	 *  Oxygen API payment methods request.
 	 *
 	 *  @return array|WP_Error The response or WP_Error on failure.

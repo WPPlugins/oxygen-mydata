@@ -1,0 +1,62 @@
+/* OXYGEN JS */
+
+jQuery( document ).ready( function( $ ) {
+	
+	if ( $( 'input#billing_invoice' ).length > 0 ) {
+		
+		check_invoice_checkbox();
+		
+		$( 'input#billing_invoice' ).on( 'change', function() {
+			
+			check_invoice_checkbox();
+			
+		});
+	}
+	
+	function check_invoice_checkbox() {
+		
+		if ( $( 'input#billing_invoice' ).is(':checked') ) {
+			
+			maybe_display_vat_fields( true );
+			
+		} else {
+			
+			maybe_display_vat_fields( false );
+		}
+		
+	}
+	
+	function maybe_display_vat_fields( $show ) {
+		
+		if ( $show == true ) {
+		
+			if ( $( '#billing_vat_field' ).length > 0 ) {
+			
+				$( '#billing_vat_field' ).show();
+			}
+			if ( $( '#billing_job_field' ).length > 0 ) {
+			
+				$( '#billing_job_field' ).show();
+			}	
+			if ( $( '#billing_tax_office_field' ).length > 0 ) {
+			
+				$( '#billing_tax_office_field' ).show();
+			}
+		} else {
+			
+			if ( $( '#billing_vat_field' ).length > 0 ) {
+			
+				$( '#billing_vat_field' ).hide();
+			}
+			if ( $( '#billing_job_field' ).length > 0 ) {
+			
+				$( '#billing_job_field' ).hide();
+			}	
+			if ( $( '#billing_tax_office_field' ).length > 0 ) {
+			
+				$( '#billing_tax_office_field' ).hide();
+			}
+		}
+	}
+	
+});

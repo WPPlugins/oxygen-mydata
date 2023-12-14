@@ -69,6 +69,20 @@ class Oxygen {
 		add_action( 'init', array( $this, 'load_text_domain' ), 100 );
 		add_filter( 'plugin_action_links_' . OXYGEN_PLUGIN_BASENAME, array( $this, 'add_plugin_page_settings_link' ) );
 
+		add_action( 'wp_enqueue_scripts', array( $this, 'oxygen_load_scripts' ) );
+
+	}
+
+	/**
+	 * Enqueue Oxygen JS
+	 */
+	public function oxygen_load_scripts() {
+
+		$args = array(
+			'in_footer' => true,
+		);
+
+		wp_enqueue_script( 'oxygen_js', OXYGEN_PLUGIN_URL . '/js/oxygen.js', array(), '1.0.0', $args );
 	}
 
 	/**

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "Project-Id-Version: Oxygen MyData for WooCommerce\n"
-"POT-Creation-Date: 2023-08-02 21:55+0300\n"
+"POT-Creation-Date: 2023-11-13 12:26+0200\n"
 "PO-Revision-Date: 2022-07-29 01:36+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -21,171 +21,188 @@ msgstr ""
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 
-#: inc/class-oxygen.php:91
+#: inc/class-oxygen.php:98
 msgid "Settings"
 msgstr ""
 
 #. Author of the plugin/theme
-#: inc/class-oxygenorder.php:99 inc/class-oxygenorder.php:1159
+#: inc/class-oxygenorder.php:100 inc/class-oxygenorder.php:1170
 #: inc/class-oxygenwoosettings.php:83
 msgid "Oxygen"
 msgstr ""
 
-#: inc/class-oxygenorder.php:118
+#: inc/class-oxygenorder.php:119
 msgid "Oxygen setup"
 msgstr ""
 
-#: inc/class-oxygenorder.php:138 inc/class-oxygenorder.php:1184
-#: inc/class-oxygenorder.php:1421
+#: inc/class-oxygenorder.php:139 inc/class-oxygenorder.php:1196
+#: inc/class-oxygenorder.php:1479
 msgid "View Invoice"
 msgstr ""
 
-#: inc/class-oxygenorder.php:139 inc/class-oxygenorder.php:1185
-#: inc/class-oxygenorder.php:1422
+#: inc/class-oxygenorder.php:140 inc/class-oxygenorder.php:1197
+#: inc/class-oxygenorder.php:1480
 msgid "PDF Download"
 msgstr ""
 
-#: inc/class-oxygenorder.php:140
+#: inc/class-oxygenorder.php:141
 msgid "Oxygen invoice:"
 msgstr ""
 
-#: inc/class-oxygenorder.php:151
+#: inc/class-oxygenorder.php:152
 msgid "Payment Note Type"
 msgstr ""
 
-#: inc/class-oxygenorder.php:165
+#: inc/class-oxygenorder.php:166
 msgid "Create Invoice"
 msgstr ""
 
-#: inc/class-oxygenorder.php:170 inc/class-oxygenorder.php:1195
-#: inc/class-oxygenorder.php:1431
+#: inc/class-oxygenorder.php:171 inc/class-oxygenorder.php:1208
+#: inc/class-oxygenorder.php:1489
 msgid "View Notice"
 msgstr ""
 
-#: inc/class-oxygenorder.php:174
+#: inc/class-oxygenorder.php:175
 msgid "Create Notice"
 msgstr ""
 
 #. translators: %s: URL to Oxygen platform
-#: inc/class-oxygenorder.php:264
+#: inc/class-oxygenorder.php:265
 #, php-format
 msgid ""
 "<p>The Oxygen API key is missing. <a href=\"%s\">Click here to add one</a>.</"
 "p>"
 msgstr ""
 
-#: inc/class-oxygenorder.php:321
+#: inc/class-oxygenorder.php:322
 msgid "Invalid Oxygen action"
 msgstr ""
 
-#: inc/class-oxygenorder.php:325 inc/class-oxygenorder.php:401
+#: inc/class-oxygenorder.php:326 inc/class-oxygenorder.php:402
 msgid "Payment Note Type has not been defined"
 msgstr ""
 
-#: inc/class-oxygenorder.php:387
+#: inc/class-oxygenorder.php:388
 msgid "Invalid Payment Note Type"
 msgstr ""
 
-#: inc/class-oxygenorder.php:444
+#: inc/class-oxygenorder.php:445
 msgid "Payment method not found"
 msgstr ""
 
-#: inc/class-oxygenorder.php:482
+#: inc/class-oxygenorder.php:483
 msgid "Invoice details are missing or incomplete"
 msgstr ""
 
-#: inc/class-oxygenorder.php:562
+#: inc/class-oxygenorder.php:563
 msgid "Could not create contact"
 msgstr ""
 
-#: inc/class-oxygenorder.php:661
+#: inc/class-oxygenorder.php:580 inc/class-oxygenorder.php:597
+#, php-format
+msgid "Order No %s"
+msgstr ""
+
+#: inc/class-oxygenorder.php:669
 msgid "Shipping: "
 msgstr ""
 
-#: inc/class-oxygenorder.php:756
+#: inc/class-oxygenorder.php:766
 msgid "Notice Created"
 msgstr ""
 
-#: inc/class-oxygenorder.php:778
+#: inc/class-oxygenorder.php:789
 msgid "Invoice Created"
 msgstr ""
 
-#: inc/class-oxygenorder.php:782
+#: inc/class-oxygenorder.php:793
 msgid "Could not save PDF invoice file in "
 msgstr ""
 
-#: inc/class-oxygenorder.php:809
+#: inc/class-oxygenorder.php:820
 msgid "Could not create notice"
 msgstr ""
 
-#: inc/class-oxygenorder.php:812
+#: inc/class-oxygenorder.php:823
 msgid "Could not create invoice"
 msgstr ""
 
-#: inc/class-oxygenorder.php:911 inc/class-oxygenorder.php:953
-#: inc/class-oxygenorder.php:1046 inc/class-oxygenorder.php:1070
-#: inc/class-oxygenorder.php:1121
+#: inc/class-oxygenorder.php:922 inc/class-oxygenorder.php:964
+#: inc/class-oxygenorder.php:1057 inc/class-oxygenorder.php:1081
+#: inc/class-oxygenorder.php:1132
 msgid "VAT #"
 msgstr ""
 
-#: inc/class-oxygenorder.php:912
+#: inc/class-oxygenorder.php:923
 msgid "ex. EL1234567890"
 msgstr ""
 
-#: inc/class-oxygenorder.php:917 inc/class-oxygenorder.php:963
-#: inc/class-oxygenorder.php:1049 inc/class-oxygenorder.php:1074
-#: inc/class-oxygenorder.php:1126
+#: inc/class-oxygenorder.php:928 inc/class-oxygenorder.php:974
+#: inc/class-oxygenorder.php:1060 inc/class-oxygenorder.php:1085
+#: inc/class-oxygenorder.php:1137
 msgid "Job Description Field"
 msgstr ""
 
-#: inc/class-oxygenorder.php:918
+#: inc/class-oxygenorder.php:929
 msgid "ex. Accountant"
 msgstr ""
 
-#: inc/class-oxygenorder.php:923 inc/class-oxygenorder.php:972
-#: inc/class-oxygenorder.php:1131
+#: inc/class-oxygenorder.php:934 inc/class-oxygenorder.php:983
+#: inc/class-oxygenorder.php:1142
 msgid "Tax Office"
 msgstr ""
 
-#: inc/class-oxygenorder.php:924
+#: inc/class-oxygenorder.php:935
 msgid "ex. D"
 msgstr ""
 
-#: inc/class-oxygenorder.php:929
+#: inc/class-oxygenorder.php:940
 msgid "I need an invoice"
 msgstr ""
 
-#: inc/class-oxygenorder.php:954
+#: inc/class-oxygenorder.php:965
 msgctxt "placeholder"
 msgid "VAT #"
 msgstr ""
 
-#: inc/class-oxygenorder.php:964
+#: inc/class-oxygenorder.php:975
 msgctxt "placeholder"
 msgid "Job Description Field"
 msgstr ""
 
-#: inc/class-oxygenorder.php:973
+#: inc/class-oxygenorder.php:984
 msgctxt "placeholder"
 msgid "Tax Office"
 msgstr ""
 
-#: inc/class-oxygenorder.php:982 inc/class-oxygenorder.php:1055
-#: inc/class-oxygenorder.php:1082 inc/class-oxygenorder.php:1136
+#: inc/class-oxygenorder.php:993 inc/class-oxygenorder.php:1066
+#: inc/class-oxygenorder.php:1093 inc/class-oxygenorder.php:1147
 msgid "Issue invoice"
 msgstr ""
 
-#: inc/class-oxygenorder.php:983
+#: inc/class-oxygenorder.php:994
 msgctxt "placeholder"
 msgid "Issue invoice"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1052 inc/class-oxygenorder.php:1078
+#: inc/class-oxygenorder.php:1063 inc/class-oxygenorder.php:1089
 msgid "Tax office"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1085
+#: inc/class-oxygenorder.php:1096
 msgid "1 is on, 0 is off"
+msgstr ""
+
+#: inc/class-oxygenorder.php:1199
+msgid "Receipt"
+msgstr ""
+
+#: inc/class-oxygenorder.php:1199
+msgid "Invoice"
+msgstr ""
+
+#: inc/class-oxygenorder.php:1209 inc/class-oxygenwoosettings.php:286
+msgid "Notice"
 msgstr ""
 
 #: inc/class-oxygenwoosettings.php:103
@@ -196,260 +213,290 @@ msgstr ""
 msgid "Connected to Oxygen"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:189
+#: inc/class-oxygenwoosettings.php:192
 msgid "Oxygen Settings"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:191
+#: inc/class-oxygenwoosettings.php:194
 msgid "The following options are used to configure the Oxygen Pelatologio"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:196
+#: inc/class-oxygenwoosettings.php:199
 msgid "Oxygen API Key"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:197
+#: inc/class-oxygenwoosettings.php:200
 msgid "API key provided by Oxygen Pelatologio"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:200
+#: inc/class-oxygenwoosettings.php:203
 msgid ""
 "API key provided by <a href=\"https://www.pelatologio.gr/\" target=\"_blank"
 "\" title=\"Oxygen Pelatologio\">Oxygen Pelatologio</a>"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:204
+#: inc/class-oxygenwoosettings.php:207
 msgid "Enviroment"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:208
+#: inc/class-oxygenwoosettings.php:211
 msgid "Live"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:209
+#: inc/class-oxygenwoosettings.php:212
 msgid "Sandbox"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:215
+#: inc/class-oxygenwoosettings.php:218
 msgid "<span class=\"alert danger\">You are on SANDBOX mode</span>"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:219
+#: inc/class-oxygenwoosettings.php:222
 msgid "<span class=\"alert success\">You are on LIVE mode</span>"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:223
+#: inc/class-oxygenwoosettings.php:226
 msgid "Default myData Category"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:229
+#: inc/class-oxygenwoosettings.php:232
 msgid "Default myData Classification Type"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:235
+#: inc/class-oxygenwoosettings.php:238
 msgid "Default myData Category Receipt"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:241
+#: inc/class-oxygenwoosettings.php:244
 msgid "Default myData Classification Type Receipt"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:256
+#: inc/class-oxygenwoosettings.php:259
 msgid "Customer VAT/TIN number Key"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:262
+#: inc/class-oxygenwoosettings.php:265
 msgid "Customer Job Description Field Key"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:268
+#: inc/class-oxygenwoosettings.php:271
 msgid "Customer Tax Office Field Key"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:274
-msgid "Issue an invoice when this field is checked"
+#: inc/class-oxygenwoosettings.php:277
+msgid "Auto-issue an invoice or notice when this field is checked"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:280
+#: inc/class-oxygenwoosettings.php:283
+msgid "Default document type"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:286
+msgid "Invoice / Receipt"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:289
+msgid "Documents logo"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:296
 msgid "Create the checkout fields for me"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:281
+#: inc/class-oxygenwoosettings.php:297
 msgid ""
 "The Oxygen plugin will create the fields for the customer VAT/TIN number and "
 "Job Description Field for you"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:290
+#: inc/class-oxygenwoosettings.php:306
 msgid "Default Document Type"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:294
+#: inc/class-oxygenwoosettings.php:310
 msgid "Default Receipt Document Type"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:298
+#: inc/class-oxygenwoosettings.php:314
 msgid "Type of receipt document to create when the below order status is met"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:302
+#: inc/class-oxygenwoosettings.php:318
 msgid "Default Invoice Document Type"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:306
+#: inc/class-oxygenwoosettings.php:322
 msgid "Type of invoice document to create when the below order status is met"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:310
-msgid "Default Order Status"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:313
-msgid "Do not autocreate"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:314
-msgid "Order status to autocreate the invoice"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:318
-msgid "Invoice/Receipt Language"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:322
-msgid "Greek"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:323
-msgid "English"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:325
-msgid "Select the language of your invoices or receipts."
+#: inc/class-oxygenwoosettings.php:326
+msgid "Document shipping code"
 msgstr ""
 
 #: inc/class-oxygenwoosettings.php:329
-msgid "Invoice/Receipt Paid Status"
+msgid ""
+"Please user latin letters and numbers only. Do NOT use spaces and special "
+"characters."
 msgstr ""
 
 #: inc/class-oxygenwoosettings.php:333
-msgid "Paid"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:334
-msgid "Unpaid"
+msgid "Default Order Status"
 msgstr ""
 
 #: inc/class-oxygenwoosettings.php:336
-msgid "Select the default payment status (paid or not paid)."
+msgid "Do not autocreate"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:343
-msgid "Numbering Sequences (Series)"
+#: inc/class-oxygenwoosettings.php:337
+msgid "Order status to autocreate the invoice"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:341
+msgid "Attach Invoice/Receipt on order email for the above order status"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:344
+msgid "The document will be auto attached on the order email to the customer"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:348
+msgid "Invoice/Receipt Language"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:352
+msgid "Greek"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:353
+msgid "English"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:355
+msgid "Select the language of your invoices or receipts."
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:359
+msgid "Invoice/Receipt Paid Status"
 msgstr ""
 
 #: inc/class-oxygenwoosettings.php:363
+msgid "Paid"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:364
+msgid "Unpaid"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:366
+msgid "Select the default payment status (paid or not paid)."
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:373
+msgid "Numbering Sequences (Series)"
+msgstr ""
+
+#: inc/class-oxygenwoosettings.php:393
 msgid "Taxes Configuration"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:384
+#: inc/class-oxygenwoosettings.php:414
 msgid "Payment Methods"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:405
+#: inc/class-oxygenwoosettings.php:435
 msgid "Developer Settings"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:409
+#: inc/class-oxygenwoosettings.php:439
 msgid "Enable oxygen debug"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:416
+#: inc/class-oxygenwoosettings.php:446
 msgid "This will add WooCommerce logs for Oxygen plugin actions"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:533
+#: inc/class-oxygenwoosettings.php:563
 msgid "Inactive"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:616
+#: inc/class-oxygenwoosettings.php:693
 msgctxt "Oxygen product settings"
 msgid "Oxygen options"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:642
+#: inc/class-oxygenwoosettings.php:719
 msgid "Product myData Category"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:644
+#: inc/class-oxygenwoosettings.php:721
 msgid "This will override the category classification value"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:655
+#: inc/class-oxygenwoosettings.php:732
 msgid "Product myData Classification Type"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:657
+#: inc/class-oxygenwoosettings.php:734
 msgid "This will override the category value"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:668
+#: inc/class-oxygenwoosettings.php:745
 msgid "Product myData Category Receipt"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:670
+#: inc/class-oxygenwoosettings.php:747
 msgid "This will override the category receipt classification value"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:681
+#: inc/class-oxygenwoosettings.php:758
 msgid "Product myData Classification Type Receipt"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:683
+#: inc/class-oxygenwoosettings.php:760
 msgid "This will override the category receipt value"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:704 inc/class-oxygenwoosettings.php:787
+#: inc/class-oxygenwoosettings.php:781 inc/class-oxygenwoosettings.php:864
 msgid "myData Category"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:720 inc/class-oxygenwoosettings.php:805
+#: inc/class-oxygenwoosettings.php:797 inc/class-oxygenwoosettings.php:882
 msgid "myData Type"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:736 inc/class-oxygenwoosettings.php:824
+#: inc/class-oxygenwoosettings.php:813 inc/class-oxygenwoosettings.php:901
 msgid "myData Category Receipt"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:752 inc/class-oxygenwoosettings.php:842
+#: inc/class-oxygenwoosettings.php:829 inc/class-oxygenwoosettings.php:919
 msgid "myData Type Receipt"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:1114
+#: inc/class-oxygenwoosettings.php:1191
 msgid "The numbering sequences values are empty"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:1122
+#: inc/class-oxygenwoosettings.php:1199
 msgid "The taxes configuration has not been setup"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:1128
+#: inc/class-oxygenwoosettings.php:1205
 msgid "The payment methods have not been setup"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:1134
+#: inc/class-oxygenwoosettings.php:1211
 msgid "The default myData category has not been setup"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:1140
+#: inc/class-oxygenwoosettings.php:1217
 msgid "The default myData classification type has not been setup"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:1146
+#: inc/class-oxygenwoosettings.php:1223
 msgid "The default myData category receipt has not been setup"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:1152
+#: inc/class-oxygenwoosettings.php:1229
 msgid "The default myData classification receipt type has not been setup"
 msgstr ""
 

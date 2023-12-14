@@ -178,6 +178,8 @@ class OxygenWooSettings {
 		$oxygen_payments  = self::oxygen_payment_methods();
 		$oxygen_sequences = self::oxygen_sequences_options();
 		$user_meta_keys   = self::get_user_meta_keys();
+		$get_logos        = self::get_logos();
+		$default_logo_id  = self::get_default_logo_id();
 
 		$oxygen_document_types      = self::document_types();
 		$oxygen_document_type_names = self::document_type_names();
@@ -271,12 +273,31 @@ class OxygenWooSettings {
 			'options' => array( '0' => '' ) + $user_meta_keys,
 		);
 		$settings['oxygen_issue_invoice_metakey'] = array(
-			'name'    => __( 'Issue an invoice when this field is checked', 'oxygen' ),
+			'name'    => __( 'Auto-issue an invoice or notice when this field is checked', 'oxygen' ),
 			'id'      => 'oxygen_issue_invoice_metakey',
 			'type'    => 'select',
 			'options' => array( '0' => '' ) + $user_meta_keys,
 		);
-		$settings['oxygen_self_fields']           = array(
+		$settings['oxygen_default_document_type'] = array(
+			'name'    => __( 'Default document type', 'oxygen' ),
+			'id'      => 'oxygen_default_document_type',
+			'type'    => 'select',
+			'options' => array(
+				'0'       => '',
+				'invoice' => __( 'Invoice / Receipt', 'oxygen' ),
+				'notice'  => __( 'Notice', 'oxygen' ),
+			),
+		);
+
+		$settings['oxygen_logo'] = array(
+			'name'    => __( 'Documents logo', 'oxygen' ),
+			'id'      => 'pxygen_logo',
+			'type'    => 'select',
+			'options' => $get_logos,
+			'default' => $default_logo_id,
+		);
+
+		$settings['oxygen_self_fields'] = array(
 			'name'     => __( 'Create the checkout fields for me', 'oxygen' ),
 			'desc_tip' => __( 'The Oxygen plugin will create the fields for the customer VAT/TIN number and Job Description Field for you', 'oxygen' ),
 			'id'       => 'oxygen_self_fields',
@@ -306,12 +327,26 @@ class OxygenWooSettings {
 			'desc'    => __( 'Type of invoice document to create when the below order status is met', 'oxygen' ),
 		);
 
+		$settings['oxygen_shipping_code'] = array(
+			'name' => __( 'Document shipping code', 'oxygen' ),
+			'id'   => 'oxygen_shipping_code',
+			'type' => 'text',
+			'desc' => __( 'Please use latin letters and numbers only. Do NOT use spaces and special characters.', 'oxygen' ),
+		);
+
 		$settings['oxygen_order_status'] = array(
 			'name'    => __( 'Default Order Status', 'oxygen' ),
 			'id'      => 'oxygen_order_status',
 			'type'    => 'select',
 			'options' => array( '0' => __( 'Do not autocreate', 'oxygen' ) ) + wc_get_order_statuses(),
 			'desc'    => __( 'Order status to autocreate the invoice', 'oxygen' ),
+		);
+
+		$settings['oxygen_order_attachment'] = array(
+			'name' => __( 'Attach Invoice/Receipt on order email for the above order status', 'oxygen' ),
+			'id'   => 'oxygen_order_attachment',
+			'type' => 'checkbox',
+			'desc' => __( 'The document will be auto attached on the order email to the customer', 'oxygen' ),
 		);
 
 		$settings['oxygen_language'] = array(
@@ -331,7 +366,7 @@ class OxygenWooSettings {
 			'type'    => 'select',
 			'options' => array(
 				'yes' => __( 'Paid', 'oxygen' ),
-				'no' => __( 'Unpaid', 'oxygen' ),
+				'no'  => __( 'Unpaid', 'oxygen' ),
 			),
 			'desc'    => __( 'Select the default payment status (paid or not paid).', 'oxygen' ),
 		);
@@ -571,6 +606,53 @@ class OxygenWooSettings {
 
 		return array( '0' => '' ) + $oxygen_payment_methods;
 
+	}
+
+	/**
+	 *  Get Oxygen remote logos array.
+	 *
+	 *  @return array of logos data fetched by Oxygen API
+	 */
+	public static function get_logos() {
+
+		$logos          = OxygenApi::get_logos();
+		$logos_settings = array();
+
+		if ( empty( $logos ) ) {
+			return false;
+		}
+
+		if ( is_array( $logos ) ) {
+
+			foreach ( $logos as $logo ) {
+
+				$logos_settings[ $logo['id'] ] = $logo['title'];
+			}
+		}
+
+		return array( '0' => '' ) + $logos_settings;
+	}
+
+	/**
+	 *  Get Oxygen default logo id.
+	 *
+	 *  @return string | false the default logo id or false if not set
+	 */
+	public static function get_default_logo_id() {
+
+		$logos = OxygenApi::get_logos();
+
+		if ( empty( $logos ) || ! is_array( $logos ) ) {
+			return false;
+		}
+
+		$default = array_search( true, array_column( $logos, 'is_default' ) );
+
+		if ( false === $default ) {
+			return false;
+		}
+
+		return $logos[ $default ]['id'];
 	}
 
 	/**

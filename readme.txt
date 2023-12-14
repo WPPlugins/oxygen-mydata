@@ -5,11 +5,11 @@ Plugin URI: https://wordpress.org/plugins/oxygen-mydata/
 Contributors: oxygensuite, spyrosvl
 Tags: oxygen, mydata, invoices, woocommerce invoices, invoices Greece
 Requires at least: 5.5
-Tested up to: 6.2.2
+Tested up to: 6.4.1
 WC requires at least: 4.7
-WC tested up to: 7.9.0
-Version: 1.0.8
-Stable tag: 1.0.8
+WC tested up to: 8.4.0
+Version: 1.0.9
+Stable tag: 1.0.9
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,6 +60,16 @@ You can match your existing users' metadata with the data required by myData. Ho
 8. My account page invoice view action.
 
 == Changelog ==
+
+= 1.0.9 =
+* Added shipping code option
+* Added the option to choose Default Invoice Document Type on order status
+* Added order number on the infobox API field
+* Added color labels on admin column for documents
+* Added document attachment on WooCommerce emails
+* Added logo image option on documents
+* Better vat info fields handling on checkout
+* Updated translation files
 
 = 1.0.8 =
 * Added empty plugin values on WooCommerce terms entry

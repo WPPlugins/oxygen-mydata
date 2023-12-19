@@ -626,7 +626,9 @@ class OxygenWooSettings {
 
 			foreach ( $logos as $logo ) {
 
-				$logos_settings[ $logo['id'] ] = $logo['title'];
+				if ( is_array( $logo ) && isset( $logo['id'] ) ) {
+					$logos_settings[ $logo['id'] ] = $logo['title'];
+				}
 			}
 		}
 

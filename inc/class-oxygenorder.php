@@ -245,6 +245,12 @@ class OxygenOrder {
 
 						e.preventDefault();
 
+						if ( $(this).hasClass( 'disabled' ) ) {
+							return false;
+						}
+
+						$( '.create_invoice,.create_notice' ).addClass( 'disabled' );
+
 						window.location.href = $( this ).attr( 'href' )+'&_oxygen_payment_note_type='+$type;
 
 						return false;
@@ -370,6 +376,16 @@ class OxygenOrder {
 	 */
 	public function create_invoice( $order_id, $order ) {
 
+		$_oxygen_invoice = $order->get_meta( '_oxygen_invoice', true );
+
+		// abort duplicate invoice.
+		if ( ! empty( $_oxygen_invoice ) ) {
+
+			$order->add_order_note( 'Duplicate oxygen document aborted' );
+
+			return false;
+		}
+
 		// if we are NOT on the thankyou page.
 		if ( ! ( is_checkout() && is_wc_endpoint_url( 'order-received' ) ) ) {
 
@@ -414,6 +430,7 @@ class OxygenOrder {
 
 		$oxygen_default_receipt_doctype = get_option( 'oxygen_default_receipt_doctype' );
 		$oxygen_default_invoice_doctype = get_option( 'oxygen_default_invoice_doctype' );
+		$oxygen_default_document_type   = OxygenWooSettings::get_option( 'oxygen_default_document_type' );
 
 		if ( ! isset( $_GET['notetype'] ) ) {
 
@@ -600,6 +617,8 @@ class OxygenOrder {
 
 		if ( 'notice' === $notetype ) {
 
+			$doc_key = 'notice';
+
 			$args = array_filter(
 				array(
 					'numbering_sequence_id' => OxygenWooSettings::get_option( 'oxygen_num_sequence' . $doc_key ),
@@ -661,7 +680,7 @@ class OxygenOrder {
 			$item_product = wc_get_product( $item->get_product_id() );
 
 			$args['items'][] = array(
-				'code'                           => $item_product->get_sku(),
+				'code'                           => ( ! empty( $item_product ) ? $item_product->get_sku() : '' ),
 				'description'                    => $item->get_name(),
 				'quantity'                       => $item->get_quantity(),
 				'unit_net_value'                 => round( ( $item->get_total() / $item->get_quantity() ), 2 ),

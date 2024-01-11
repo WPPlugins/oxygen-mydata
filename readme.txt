@@ -7,9 +7,9 @@ Tags: oxygen, mydata, invoices, woocommerce invoices, invoices Greece
 Requires at least: 5.5
 Tested up to: 6.4.2
 WC requires at least: 4.7
-WC tested up to: 8.4.0
-Version: 1.0.10
-Stable tag: 1.0.10
+WC tested up to: 8.5.0
+Version: 1.0.11
+Stable tag: 1.0.11
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,6 +60,10 @@ You can match your existing users' metadata with the data required by myData. Ho
 8. My account page invoice view action.
 
 == Changelog ==
+
+= 1.0.11 =
+* Fixed duplicate documents on button double click
+* Fixed notice auto creation error
 
 = 1.0.10 =
 * Fixed minor logical PHP error with custom logos

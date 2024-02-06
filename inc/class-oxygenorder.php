@@ -208,8 +208,8 @@ class OxygenOrder {
 					</p>
 			</div>
 			<script>
-			jQuery( document ).ready( function($) {		
-
+			jQuery( document ).ready( function($) {			
+				
 				if ( $('#_oxygen_payment_note_type').length > 0 ) {
 
 					var $type = $('#_oxygen_payment_note_type').val();
@@ -332,6 +332,11 @@ class OxygenOrder {
 			return;
 		}
 
+		// Disable WP Obj Caching ...
+		wp_using_ext_object_cache( false );
+		wp_cache_flush();
+		wp_cache_init();
+
 		$order = wc_get_order( $post_id );
 		if ( ! $order ) {
 			return;
@@ -376,6 +381,10 @@ class OxygenOrder {
 	 */
 	public function create_invoice( $order_id, $order ) {
 
+		// Disable WP Obj Caching ...
+		wp_using_ext_object_cache( false );
+		wp_cache_flush();
+		wp_cache_init();
 		$_oxygen_invoice = $order->get_meta( '_oxygen_invoice', true );
 
 		// abort duplicate invoice.
@@ -399,6 +408,9 @@ class OxygenOrder {
 			$verify_oxygen_nonce = wp_verify_nonce( $nonce, 'oxygen-nonce' );
 
 			if ( ! $verify && 0 === $order_id ) {
+
+				$log = array( '----------------- Invalid Payment Note Type ' . gmdate( 'Y-m-d H:i:s' ) . ' -----------------', array( $order_id, __( 'Could not verify request', 'oxygen' ) ) );
+				OxygenWooSettings::debug( $log );
 
 				WC_Admin_Notices::add_custom_notice( 'oxygen', '<p>Could not verify request</p>' );
 				WC_Admin_Notices::output_custom_notices();
@@ -434,6 +446,9 @@ class OxygenOrder {
 
 		if ( ! isset( $_GET['notetype'] ) ) {
 
+			$log = array( '----------------- Invalid Payment Note Type ' . gmdate( 'Y-m-d H:i:s' ) . ' -----------------', array( $order_id, __( 'Invalid Payment Note Type', 'oxygen' ) ) );
+			OxygenWooSettings::debug( $log );
+
 			WC_Admin_Notices::add_custom_notice( 'oxygen_payment_note_missing', '<p>' . __( 'Invalid Payment Note Type', 'oxygen' ) . '</p>' );
 
 			return false;
@@ -447,6 +462,9 @@ class OxygenOrder {
 		}
 
 		if ( isset( $_GET['oxygen'] ) && 'notice' !== $notetype && empty( $doc_key ) ) {
+
+			$log = array( '----------------- Invalid Payment Note Type ' . gmdate( 'Y-m-d H:i:s' ) . ' -----------------', array( $order_id, __( 'Payment Note Type has not been defined', 'oxygen' ) ) );
+			OxygenWooSettings::debug( $log );
 
 			WC_Admin_Notices::add_custom_notice( 'oxygen_payment_note_missing', '<p>' . __( 'Payment Note Type has not been defined', 'oxygen' ) . '</p>' );
 
@@ -491,6 +509,9 @@ class OxygenOrder {
 
 		if ( ! isset( $payment_methods[ $order->get_payment_method() ] ) ) {
 
+			$log = array( '----------------- Invalid Payment Note Type ' . gmdate( 'Y-m-d H:i:s' ) . ' -----------------', array( $order_id, __( 'Payment method not found', 'oxygen' ) ) );
+			OxygenWooSettings::debug( $log );
+
 			WC_Admin_Notices::add_custom_notice( 'oxygen_payment_method_missing', '<p>' . __( 'Payment method not found', 'oxygen' ) . '</p>' );
 
 			return false;
@@ -528,6 +549,9 @@ class OxygenOrder {
 
 		if ( 'notice' !== $notetype ) {
 			if ( ( 'tpda' === $doc_key || 'tpy' === $doc_key ) && false === $get_billing_vat_info ) {
+
+				$log = array( '----------------- Invalid Payment Note Type ' . gmdate( 'Y-m-d H:i:s' ) . ' -----------------', array( $order_id, __( 'Invoice details are missing or incomplete', 'oxygen' ) ) );
+				OxygenWooSettings::debug( $log );
 
 				WC_Admin_Notices::add_custom_notice( 'oxygen_invoice_info_missing', '<p>' . __( 'Invoice details are missing or incomplete', 'oxygen' ) . '</p>' );
 
@@ -1183,6 +1207,11 @@ class OxygenOrder {
 		$customer_data['billing_tax_office'] = sanitize_text_field( get_user_meta( $user_id, 'billing_tax_office', true ) );
 		$customer_data['billing_invoice']    = sanitize_text_field( get_user_meta( $user_id, 'billing_invoice', true ) );
 
+		$customer_data['billing']['vat']        = $customer_data['billing_vat'];
+		$customer_data['billing']['job']        = $customer_data['billing_job'];
+		$customer_data['billing']['tax_office'] = $customer_data['billing_tax_office'];
+		$customer_data['billing']['invoice']    = ( empty( $customer_data['billing_invoice'] ) ? 0 : $customer_data['billing_invoice'] );
+
 		return $customer_data;
 	}
 
@@ -1211,6 +1240,7 @@ class OxygenOrder {
 		$fields['billing']['fields']['billing_invoice'] = array(
 			'label'       => __( 'Issue invoice', 'oxygen' ),
 			'description' => '',
+			'class'       => '',
 			'type'        => 'checkbox',
 		);
 
@@ -1329,6 +1359,11 @@ class OxygenOrder {
 	 */
 	public function on_order_thankyou( $order_id ) {
 
+		// Disable WP Obj Caching ...
+		wp_using_ext_object_cache( false );
+		wp_cache_flush();
+		wp_cache_init();
+
 		$order = wc_get_order( $order_id );
 
 		$oxygen_order_status = str_replace( 'wc-', '', OxygenWooSettings::get_option( 'oxygen_order_status' ) );
@@ -1372,6 +1407,11 @@ class OxygenOrder {
 		if ( ! wp_verify_nonce( sanitize_key( $_POST['oxygen_nonce'] ), 'oxygen-' . $post_id . '-nonce', 'oxygen_nonce' ) ) {
 			return;
 		}
+
+		// Disable WP Obj Caching ...
+		wp_using_ext_object_cache( false );
+		wp_cache_flush();
+		wp_cache_init();
 
 		$order = wc_get_order( $post_id );
 

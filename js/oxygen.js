@@ -4,6 +4,27 @@ jQuery( document ).ready( function( $ ) {
 	
 	if ( $( 'input#billing_invoice' ).length > 0 ) {
 		
+		var required_html = $( 'abbr.required' ).first();
+		
+		console.log( required_html );
+		
+		if ( $( '#billing_vat_field' ).length > 0 ) {
+			$( '#billing_vat_field label span' ).remove();
+			$( '#billing_vat_field label' ).append( required_html.clone() );
+		}
+		if ( $( '#billing_job_field' ).length > 0 ) {
+			$( '#billing_job_field label span' ).remove();
+			$( '#billing_job_field label' ).append( required_html.clone() );
+		}
+		if ( $( '#billing_tax_office_field' ).length > 0 ) {
+			$( '#billing_tax_office_field label span' ).remove();
+			$( '#billing_tax_office_field label' ).append( required_html.clone() );
+		}
+		
+	}
+	
+	if ( $( 'input#billing_invoice' ).length > 0 ) {
+		
 		check_invoice_checkbox();
 		
 		$( 'input#billing_invoice' ).on( 'change', function() {

@@ -7,9 +7,9 @@ Tags: oxygen, mydata, invoices, woocommerce invoices, invoices Greece
 Requires at least: 5.5
 Tested up to: 6.4.3
 WC requires at least: 4.7
-WC tested up to: 8.5.2
-Version: 1.0.12
-Stable tag: 1.0.12
+WC tested up to: 8.7.0
+Version: 1.0.13
+Stable tag: 1.0.13
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,6 +60,17 @@ You can match your existing users' metadata with the data required by myData. Ho
 8. My account page invoice view action.
 
 == Changelog ==
+
+= 1.0.13 =
+* Added API user look up by email
+* Added invocie request check by various values
+* Added actions to trigger document creation on bulk order status change
+* Updated Greek translation
+* Fixed switching the essential checkout fields to required when invoice is selected
+* Fixed E_ERROR on API PDF look up by invoice ID
+* Fixed wrongly create invoices when VAT ID is set but invoice is not requested
+* Fixed document not created when email to customer is not enabled
+* Removed not longer needed shutdown WP tweak
 
 = 1.0.12 =
 * Fixed WordPress caching issue

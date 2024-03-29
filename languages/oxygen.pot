@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "Project-Id-Version: Oxygen MyData for WooCommerce\n"
-"POT-Creation-Date: 2023-12-19 01:55+0200\n"
+"POT-Creation-Date: 2024-03-29 05:16+0200\n"
 "PO-Revision-Date: 2022-07-29 01:36+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -26,191 +26,208 @@ msgid "Settings"
 msgstr ""
 
 #. Author of the plugin/theme
-#: inc/class-oxygenorder.php:108 inc/class-oxygenorder.php:1216
+#: inc/class-oxygenorder.php:188 inc/class-oxygenorder.php:1394
 #: inc/class-oxygenwoosettings.php:83
 msgid "Oxygen"
 msgstr ""
 
-#: inc/class-oxygenorder.php:135
+#: inc/class-oxygenorder.php:215
 msgid "Oxygen setup"
 msgstr ""
 
-#: inc/class-oxygenorder.php:159
+#: inc/class-oxygenorder.php:239
 msgid "View Receipt"
 msgstr ""
 
-#: inc/class-oxygenorder.php:161 inc/class-oxygenorder.php:1245
-#: inc/class-oxygenorder.php:1545
+#: inc/class-oxygenorder.php:241 inc/class-oxygenorder.php:1423
+#: inc/class-oxygenorder.php:1732
 msgid "View Invoice"
 msgstr ""
 
-#: inc/class-oxygenorder.php:165 inc/class-oxygenorder.php:1246
-#: inc/class-oxygenorder.php:1546
+#: inc/class-oxygenorder.php:245 inc/class-oxygenorder.php:1424
+#: inc/class-oxygenorder.php:1733
 msgid "PDF Download"
 msgstr ""
 
-#: inc/class-oxygenorder.php:169
+#: inc/class-oxygenorder.php:249
 msgid "Oxygen Receipt"
 msgstr ""
 
-#: inc/class-oxygenorder.php:171
+#: inc/class-oxygenorder.php:251
 msgid "Oxygen invoice:"
 msgstr ""
 
-#: inc/class-oxygenorder.php:184
+#: inc/class-oxygenorder.php:264
 msgid "Payment Note Type"
 msgstr ""
 
-#: inc/class-oxygenorder.php:198
+#: inc/class-oxygenorder.php:278
 msgid "Create Invoice"
 msgstr ""
 
-#: inc/class-oxygenorder.php:203 inc/class-oxygenorder.php:1263
-#: inc/class-oxygenorder.php:1555
+#: inc/class-oxygenorder.php:283 inc/class-oxygenorder.php:1441
+#: inc/class-oxygenorder.php:1742
 msgid "View Notice"
 msgstr ""
 
-#: inc/class-oxygenorder.php:207
+#: inc/class-oxygenorder.php:287
 msgid "Create Notice"
 msgstr ""
 
 #. translators: %s: URL to Oxygen platform
-#: inc/class-oxygenorder.php:297
+#: inc/class-oxygenorder.php:383
 #, php-format
 msgid ""
 "<p>The Oxygen API key is missing. <a href=\"%s\">Click here to add one</a>.</"
 "p>"
 msgstr ""
 
-#: inc/class-oxygenorder.php:354
+#: inc/class-oxygenorder.php:445
 msgid "Invalid Oxygen action"
 msgstr ""
 
-#: inc/class-oxygenorder.php:358 inc/class-oxygenorder.php:434
+#: inc/class-oxygenorder.php:449 inc/class-oxygenorder.php:546
+#: inc/class-oxygenorder.php:549
 msgid "Payment Note Type has not been defined"
 msgstr ""
 
-#: inc/class-oxygenorder.php:420
+#: inc/class-oxygenorder.php:492
+msgid "Could not verify request"
+msgstr ""
+
+#: inc/class-oxygenorder.php:529 inc/class-oxygenorder.php:532
 msgid "Invalid Payment Note Type"
 msgstr ""
 
-#: inc/class-oxygenorder.php:477
+#: inc/class-oxygenorder.php:606 inc/class-oxygenorder.php:609
 msgid "Payment method not found"
 msgstr ""
 
-#: inc/class-oxygenorder.php:515
+#: inc/class-oxygenorder.php:657 inc/class-oxygenorder.php:660
 msgid "Invoice details are missing or incomplete"
 msgstr ""
 
-#: inc/class-oxygenorder.php:595
+#: inc/class-oxygenorder.php:740
 msgid "Could not create contact"
 msgstr ""
 
 #. translators: %s: order ID string
-#: inc/class-oxygenorder.php:613 inc/class-oxygenorder.php:631
+#: inc/class-oxygenorder.php:760 inc/class-oxygenorder.php:778
 #, php-format
 msgid "Order No %s"
 msgstr ""
 
-#: inc/class-oxygenorder.php:703
+#: inc/class-oxygenorder.php:850
 msgid "Shipping: "
 msgstr ""
 
-#: inc/class-oxygenorder.php:800
+#: inc/class-oxygenorder.php:954
 msgid "Notice Created"
 msgstr ""
 
-#: inc/class-oxygenorder.php:823
+#: inc/class-oxygenorder.php:977
 msgid "Invoice Created"
 msgstr ""
 
-#: inc/class-oxygenorder.php:827
+#: inc/class-oxygenorder.php:981
 msgid "Could not save PDF invoice file in "
 msgstr ""
 
-#: inc/class-oxygenorder.php:859
+#: inc/class-oxygenorder.php:1013
 msgid "Could not create notice"
 msgstr ""
 
-#: inc/class-oxygenorder.php:862
+#: inc/class-oxygenorder.php:1016
 msgid "Could not create invoice"
 msgstr ""
 
-#: inc/class-oxygenorder.php:968 inc/class-oxygenorder.php:1010
-#: inc/class-oxygenorder.php:1103 inc/class-oxygenorder.php:1127
-#: inc/class-oxygenorder.php:1178
+#: inc/class-oxygenorder.php:1122 inc/class-oxygenorder.php:1182
+#: inc/class-oxygenorder.php:1275 inc/class-oxygenorder.php:1299
+#: inc/class-oxygenorder.php:1355
 msgid "VAT #"
 msgstr ""
 
-#: inc/class-oxygenorder.php:969
+#: inc/class-oxygenorder.php:1123
 msgid "ex. EL1234567890"
 msgstr ""
 
-#: inc/class-oxygenorder.php:974 inc/class-oxygenorder.php:1020
-#: inc/class-oxygenorder.php:1106 inc/class-oxygenorder.php:1131
-#: inc/class-oxygenorder.php:1183
+#: inc/class-oxygenorder.php:1128 inc/class-oxygenorder.php:1192
+#: inc/class-oxygenorder.php:1278 inc/class-oxygenorder.php:1303
+#: inc/class-oxygenorder.php:1360
 msgid "Job Description Field"
 msgstr ""
 
-#: inc/class-oxygenorder.php:975
+#: inc/class-oxygenorder.php:1129
 msgid "ex. Accountant"
 msgstr ""
 
-#: inc/class-oxygenorder.php:980 inc/class-oxygenorder.php:1029
-#: inc/class-oxygenorder.php:1188
+#: inc/class-oxygenorder.php:1134 inc/class-oxygenorder.php:1201
+#: inc/class-oxygenorder.php:1365
 msgid "Tax Office"
 msgstr ""
 
-#: inc/class-oxygenorder.php:981
+#: inc/class-oxygenorder.php:1135
 msgid "ex. D"
 msgstr ""
 
-#: inc/class-oxygenorder.php:986
+#: inc/class-oxygenorder.php:1140
 msgid "I need an invoice"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1011
+#: inc/class-oxygenorder.php:1155
+msgid "Please fill VAT ID"
+msgstr ""
+
+#: inc/class-oxygenorder.php:1158
+msgid "Please fill billing job"
+msgstr ""
+
+#: inc/class-oxygenorder.php:1161
+msgid "Please fill billing tax office"
+msgstr ""
+
+#: inc/class-oxygenorder.php:1183
 msgctxt "placeholder"
 msgid "VAT #"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1021
+#: inc/class-oxygenorder.php:1193
 msgctxt "placeholder"
 msgid "Job Description Field"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1030
+#: inc/class-oxygenorder.php:1202
 msgctxt "placeholder"
 msgid "Tax Office"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1039 inc/class-oxygenorder.php:1112
-#: inc/class-oxygenorder.php:1139 inc/class-oxygenorder.php:1193
+#: inc/class-oxygenorder.php:1211 inc/class-oxygenorder.php:1284
+#: inc/class-oxygenorder.php:1311 inc/class-oxygenorder.php:1370
 msgid "Issue invoice"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1040
+#: inc/class-oxygenorder.php:1212
 msgctxt "placeholder"
 msgid "Issue invoice"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1109 inc/class-oxygenorder.php:1135
+#: inc/class-oxygenorder.php:1281 inc/class-oxygenorder.php:1307
 msgid "Tax office"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1142
+#: inc/class-oxygenorder.php:1314
 msgid "1 is on, 0 is off"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1250
+#: inc/class-oxygenorder.php:1428
 msgid "Receipt"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1252
+#: inc/class-oxygenorder.php:1430
 msgid "Invoice"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1264 inc/class-oxygenwoosettings.php:288
+#: inc/class-oxygenorder.php:1442 inc/class-oxygenwoosettings.php:288
 msgid "Notice"
 msgstr ""
 

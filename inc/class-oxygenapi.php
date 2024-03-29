@@ -140,7 +140,7 @@ class OxygenApi {
 
 		$contacts = wp_remote_get( $url, $args );
 
-		if ( isset( $contacts['response'] ) && isset( $contacts['response']['code'] ) && 200 !== $contacts['response']['code'] ) {
+		if ( is_array( $contacts ) && isset( $contacts['response'] ) && isset( $contacts['response']['code'] ) && 200 !== $contacts['response']['code'] ) {
 
 			return $contacts['response'];
 		}
@@ -165,7 +165,7 @@ class OxygenApi {
 
 		$result = wp_remote_get( $url, $args );
 
-		if ( isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
+		if ( is_array( $result ) && isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
 
 			return $result['response'];
 		}
@@ -189,7 +189,33 @@ class OxygenApi {
 
 		$result = wp_remote_request( $url, $args );
 
-		if ( isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
+		if ( is_array( $result ) && isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
+
+			return $result['response'];
+		}
+
+		$body = wp_remote_retrieve_body( $result );
+
+		return json_decode( $body, true );
+
+	}
+
+	/**
+	 *  Oxygen API single contact request by email.
+	 *
+	 *  @param string $email Oxygen API email string.
+	 *  @return array The API response.
+	 */
+	public static function get_contact_by_email( $email ) {
+
+		$url  = self::$api_url . '/contacts?email=' . $email;
+		$args = array(
+			'headers' => self::$api_headers,
+		);
+
+		$result = wp_remote_request( $url, $args );
+
+		if ( is_array( $result ) && isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
 
 			return $result['response'];
 		}
@@ -241,7 +267,7 @@ class OxygenApi {
 
 		$result = wp_remote_get( $url, $args );
 
-		if ( isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
+		if ( is_array( $result ) && isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
 
 			return $result['response'];
 		}
@@ -356,7 +382,7 @@ class OxygenApi {
 
 		$result = wp_remote_get( $url, $args );
 
-		if ( isset( $result['response'] ) && isset( $result['response']['code'] ) && ! ( 200 === $result['response']['code'] || 201 === $result['response']['code'] ) ) {
+		if ( is_array( $result ) && isset( $result['response'] ) && isset( $result['response']['code'] ) && ! ( 200 === $result['response']['code'] || 201 === $result['response']['code'] ) ) {
 
 			return $result['response'];
 		}
@@ -384,7 +410,7 @@ class OxygenApi {
 
 		$result = wp_remote_get( $url, $args );
 
-		if ( isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
+		if ( is_array( $result ) && isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
 
 			return $result['response'];
 		}
@@ -413,7 +439,7 @@ class OxygenApi {
 
 		$result = wp_remote_get( $url, $args );
 
-		if ( isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
+		if ( is_array( $result ) && isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
 
 			return $result['response'];
 		}
@@ -464,7 +490,7 @@ class OxygenApi {
 
 		$result = wp_remote_get( $url, $args );
 
-		if ( isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
+		if ( is_array( $result ) && isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
 
 			return $result['response'];
 		}
@@ -487,7 +513,7 @@ class OxygenApi {
 
 		$response = wp_remote_get( $url, $args );
 
-		if ( isset( $response['response'] ) && isset( $response['response']['code'] ) && 200 !== $response['response']['code'] ) {
+		if ( is_array( $result ) && isset( $response['response'] ) && isset( $response['response']['code'] ) && 200 !== $response['response']['code'] ) {
 
 			return $response['response'];
 		}
@@ -514,7 +540,7 @@ class OxygenApi {
 
 		$result = wp_remote_get( $url, $args );
 
-		if ( isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
+		if ( is_array( $result ) && isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
 
 			return $result['response'];
 		}
@@ -565,7 +591,7 @@ class OxygenApi {
 
 		$result = wp_remote_get( $url, $args );
 
-		if ( isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
+		if ( is_array( $result ) && isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
 
 			return $result['response'];
 		}

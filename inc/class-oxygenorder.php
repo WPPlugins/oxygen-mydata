@@ -66,7 +66,7 @@ class OxygenOrder {
 
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_box' ) );
 		add_action( 'admin_init', array( $this, 'oxygen_actions' ) );
-		add_action( 'save_post_shop_order', array( $this, 'save_order' ), 20, 3 );
+		add_action( 'woocommerce_after_order_object_save', array( $this, 'save_order' ), 20, 1 );
 		add_filter( 'woocommerce_email_attachments', array( $this, 'oxygen_attach_pdf_to_emails' ), 10, 4 );
 		add_action( 'woocommerce_new_order', array( $this, 'on_order_create' ), 10, 1 );
 		add_action( 'woocommerce_thankyou', array( $this, 'on_order_thankyou' ), 10, 1 );
@@ -75,6 +75,7 @@ class OxygenOrder {
 
 			// Add VAT fields in billing address display.
 			add_filter( 'woocommerce_checkout_fields', array( $this, 'override_checkout_fields' ) );
+			add_filter( 'woocommerce_checkout_process', array( $this, 'validate_checkout_fields' ) );
 			add_filter( 'woocommerce_address_to_edit', array( $this, 'oxygen_address_to_edit' ), 10, 2 );
 			add_filter( 'woocommerce_order_formatted_billing_address', array( $this, 'oxygen_order_formatted_billing_address' ), 10, 2 );
 			add_filter( 'woocommerce_my_account_my_address_formatted_address', array( $this, 'oxygen_my_account_my_address_formatted_address' ), 10, 3 );
@@ -92,6 +93,85 @@ class OxygenOrder {
 		add_filter( 'woocommerce_shop_order_list_table_columns', array( $this, 'shop_order_column' ), 20 ); // hpos.
 		add_action( 'manage_shop_order_posts_custom_column', array( $this, 'orders_list_column_content' ), 20, 2 );
 		add_action( 'woocommerce_shop_order_list_table_custom_column', array( $this, 'orders_list_column_content' ), 20, 2 ); // hpos.
+
+		$oxygen_order_status = str_replace( 'wc-', '', OxygenWooSettings::get_option( 'oxygen_order_status' ) );
+
+		if ( current_user_can( 'manage_woocommerce' ) && is_ajax()
+			&& isset( $_REQUEST['action'] ) && 'woocommerce_mark_order_status' === $_REQUEST['action'] // phpcs:ignore
+			&& isset( $_REQUEST['status'] ) && $_REQUEST['status'] === $oxygen_order_status // phpcs:ignore
+			&& isset( $_REQUEST['order_id'] ) && intval( $_REQUEST['order_id'] ) > 0 // phpcs:ignore
+		) {
+
+			add_action( 'init', array( $this, 'run_on_woocommerce_mark_order_status' ) );
+
+		}
+
+		add_action( 'woocommerce_order_status_changed', array( $this, 'run_on_woocommerce_bulk_order_status' ), 10, 4 );
+
+	}
+
+	/**
+	 *  Runs on WooCommerce on bulk action "woocommerce_order_status_changed".
+	 *
+	 *  @param integer $id order id.
+	 *  @param string  $from_status order from status.
+	 *  @param string  $new_status order to status.
+	 *  @param object  $order WC_Order.
+	 *
+	 *  @return void
+	 */
+	public function run_on_woocommerce_bulk_order_status( $id, $from_status, $new_status, $order ) {
+
+		if ( $order ) {
+
+			$oxygen_order_status = str_replace( 'wc-', '', OxygenWooSettings::get_option( 'oxygen_order_status' ) );
+
+			// status mismatch.
+			if ( $oxygen_order_status !== $new_status ) {
+
+				return;
+			}
+
+			$oxygen_default_document_type      = OxygenWooSettings::get_option( 'oxygen_default_document_type' );
+			$_GET['notetype']                  = ( ! empty( $oxygen_default_document_type ) ? $oxygen_default_document_type : 'invoice' ); // default to invoice.
+			$_GET['_oxygen_payment_note_type'] = $order->get_meta( '_oxygen_payment_note_type', true );
+
+			$this->create_invoice( $order->get_id(), $order );
+
+		} else {
+
+			$log = array( '----------------- Invalid Order on bulk edit ' . gmdate( 'Y-m-d H:i:s' ) . ' -----------------', $order );
+			OxygenWooSettings::debug( $log );
+		}
+	}
+
+	/**
+	 *  Runs on WooCommerce action "woocommerce_mark_order_status".
+	 *
+	 *  @return void
+	 */
+	public function run_on_woocommerce_mark_order_status() {
+
+		$order = null;
+
+		if ( isset( $_REQUEST['order_id'] ) ) { // phpcs:ignore
+
+			$order = wc_get_order( intval( $_REQUEST['order_id'] ) ); // phpcs:ignore
+		}
+
+		if ( ! empty( $order ) ) {
+
+			$oxygen_default_document_type      = OxygenWooSettings::get_option( 'oxygen_default_document_type' );
+			$_GET['notetype']                  = ( ! empty( $oxygen_default_document_type ) ? $oxygen_default_document_type : 'invoice' ); // default to invoice.
+			$_GET['_oxygen_payment_note_type'] = $order->get_meta( '_oxygen_payment_note_type', true );
+
+			$this->create_invoice( $order->get_id(), $order );
+
+		} else {
+
+			$log = array( '----------------- Invalid Order ' . gmdate( 'Y-m-d H:i:s' ) . ' -----------------', $order );
+			OxygenWooSettings::debug( $log );
+		}
 	}
 
 	/**
@@ -209,7 +289,7 @@ class OxygenOrder {
 			</div>
 			<script>
 			jQuery( document ).ready( function($) {			
-				
+
 				if ( $('#_oxygen_payment_note_type').length > 0 ) {
 
 					var $type = $('#_oxygen_payment_note_type').val();
@@ -264,7 +344,7 @@ class OxygenOrder {
 			<?php
 		}
 
-		if ( ! isset( $_GET['oxygen'] ) || ! isset( $_GET['_wpnonce'] ) ) {
+		if ( ! isset( $_GET['oxygen'] ) || ! isset( $_GET['_wpnonce'] ) ) { // phpcs:ignore
 
 			WC_Admin_Notices::remove_notice( 'oxygen_payment_note_missing' );
 			WC_Admin_Notices::remove_notice( 'oxygen_invalid_action' );
@@ -409,7 +489,7 @@ class OxygenOrder {
 
 			if ( ! $verify && 0 === $order_id ) {
 
-				$log = array( '----------------- Invalid Payment Note Type ' . gmdate( 'Y-m-d H:i:s' ) . ' -----------------', array( $order_id, __( 'Could not verify request', 'oxygen' ) ) );
+				$log = array( '----------------- Could not verify request ' . gmdate( 'Y-m-d H:i:s' ) . ' -----------------', array( $order_id, __( 'Could not verify request', 'oxygen' ) ) );
 				OxygenWooSettings::debug( $log );
 
 				WC_Admin_Notices::add_custom_notice( 'oxygen', '<p>Could not verify request</p>' );
@@ -477,8 +557,22 @@ class OxygenOrder {
 		if ( ! isset( $_GET['oxygen'] ) ) {
 
 			// set the default document type.
+			// is it selected to create an invoice.
 
-			if ( false !== $get_billing_vat_info && ! empty( $order->get_billing_company() ) && ! empty( $oxygen_default_invoice_doctype ) ) {
+			$should_create_invoice = false;
+
+			if ( isset( $get_billing_vat_info['billing_invoice'] ) && ! empty( $get_billing_vat_info['billing_invoice'] ) ) {
+
+				if ( false !== $get_billing_vat_info['billing_invoice'] ) {
+
+					if ( 'y' === strtolower( $get_billing_vat_info['billing_invoice'] ) || 1 === $get_billing_vat_info['billing_invoice'] || '1' === $get_billing_vat_info['billing_invoice'] || 'yes' === strtolower( $get_billing_vat_info['billing_invoice'] ) ) {
+
+						$should_create_invoice = true;
+					}
+				}
+			}
+
+			if ( false !== $get_billing_vat_info && true === $should_create_invoice && ! empty( $order->get_billing_company() ) && ! empty( $oxygen_default_invoice_doctype ) ) {
 
 				$order->update_meta_data( '_oxygen_payment_note_type', $oxygen_default_invoice_doctype );
 				$doc_key = $oxygen_default_invoice_doctype;
@@ -533,7 +627,7 @@ class OxygenOrder {
 			}
 		}
 
-		// if there is not a custom OR there is a customer in the WP DB AND the customer ID is missing, search user by VAT# .
+		// if there is not a custom OR there is a customer in the WP DB AND the customer ID is missing, search user by VAT# or email.
 		if ( empty( $customer ) || ( ! empty( $customer ) && ! $oxygen_customer_id ) ) {
 
 			if ( isset( $get_billing_vat_info['billing_vat'] ) ) {
@@ -541,6 +635,16 @@ class OxygenOrder {
 				$oxygen_contact = OxygenApi::get_contact_by_vat( $get_billing_vat_info['billing_vat'] );
 
 				if ( isset( $oxygen_contact['data'] ) && isset( $oxygen_contact['data'][0]['id'] ) ) {
+
+					$oxygen_customer_id = $oxygen_contact['data'][0]['id'];
+				}
+			}
+
+			if ( empty( $oxygen_customer_id ) && ( isset( $get_billing_vat_info['billing_vat'] ) && empty( $get_billing_vat_info['billing_vat'] ) ) ) {
+
+				$oxygen_contact = OxygenApi::get_contact_by_email( $order->get_billing_email() );
+
+				if ( is_array( $oxygen_contact ) && isset( $oxygen_contact['data'] ) && isset( $oxygen_contact['data'][0]['id'] ) ) {
 
 					$oxygen_customer_id = $oxygen_contact['data'][0]['id'];
 				}
@@ -829,6 +933,13 @@ class OxygenOrder {
 
 		}
 
+		if ( ! array( $result ) ) {
+
+			$log = array( '----------------- results not array -----------------', $result, $order_id );
+			OxygenWooSettings::debug( $log );
+
+		}
+
 		if ( is_array( $result ) && isset( $result['body'] ) ) {
 			$add_invoice = json_decode( $result['body'], true );
 		} else {
@@ -872,10 +983,10 @@ class OxygenOrder {
 				}
 			}
 
-			remove_action( 'save_post_shop_order', array( $this, 'save_order' ), 20 );
+			remove_action( 'woocommerce_after_order_object_save', array( $this, 'save_order' ), 20 );
 			$order->save_meta_data();
 			$order->save();
-			add_action( 'save_post_shop_order', array( $this, 'save_order' ), 20, 3 );
+			add_action( 'woocommerce_after_order_object_save', array( $this, 'save_order' ), 20, 1 );
 
 			if ( ! isset( $_GET['oxygen'] ) ) {
 				return;
@@ -909,10 +1020,10 @@ class OxygenOrder {
 			OxygenWooSettings::debug( $log );
 		}
 
-		remove_action( 'save_post_shop_order', array( $this, 'save_order' ), 20 );
+		remove_action( 'woocommerce_after_order_object_save', array( $this, 'save_order' ), 20 );
 		$order->save_meta_data();
 		$order->save();
-		add_action( 'save_post_shop_order', array( $this, 'save_order' ), 20, 3 );
+		add_action( 'woocommerce_after_order_object_save', array( $this, 'save_order' ), 20, 1 );
 
 		if ( is_admin() && current_user_can( 'manage_woocommerce' ) ) {
 
@@ -1031,6 +1142,24 @@ class OxygenOrder {
 			'priority' => 159,
 		);
 		return $fields;
+
+	}
+	/**
+	 *  Validate customer billing address extra fields.
+	 *
+	 *  @return void
+	 */
+	public function validate_checkout_fields() {
+
+		if ( isset( $_POST['billing_invoice'] ) && isset( $_POST['billing_vat'] ) && empty( $_POST['billing_vat'] ) ) { // phpcs:ignore
+			wc_add_notice( __( 'Please fill VAT ID', 'oxygen' ), 'error' );
+		}
+		if ( isset( $_POST['billing_invoice'] ) && isset( $_POST['billing_job'] ) && empty( $_POST['billing_job'] ) ) { // phpcs:ignore
+			wc_add_notice( __( 'Please fill billing job', 'oxygen' ), 'error' );
+		}
+		if ( isset( $_POST['billing_invoice'] ) && isset( $_POST['billing_tax_office'] ) && empty( $_POST['billing_tax_office'] ) ) { // phpcs:ignore
+			wc_add_notice( __( 'Please fill billing tax office', 'oxygen' ), 'error' );
+		}
 
 	}
 
@@ -1344,10 +1473,10 @@ class OxygenOrder {
 			$order->update_meta_data( '_oxygen_payment_note_type', $oxygen_default_invoice_doctype );
 		}
 
-		remove_action( 'save_post_shop_order', array( $this, 'save_order' ), 20 );
+		remove_action( 'woocommerce_after_order_object_save', array( $this, 'save_order' ), 20 );
 		$order->save_meta_data();
 		$order->save();
-		add_action( 'save_post_shop_order', array( $this, 'save_order' ), 20, 3 );
+		add_action( 'woocommerce_after_order_object_save', array( $this, 'save_order' ), 20, 1 );
 
 	}
 
@@ -1386,12 +1515,10 @@ class OxygenOrder {
 	/**
 	 *  On order save actions
 	 *
-	 *  @param int    $post_id the ID of the order.
-	 *  @param object $post WP_Post.
-	 *  @param bool   $update update or new.
+	 *  @param object $order WC_Order.
 	 *  @return void
 	 */
-	public function save_order( $post_id, $post, $update ) {
+	public function save_order( $order ) {
 
 		if ( ! is_admin() ) {
 			return;
@@ -1404,6 +1531,9 @@ class OxygenOrder {
 		if ( ! isset( $_POST['oxygen_nonce'] ) ) {
 			return;
 		}
+
+		$post_id = $order->get_id();
+
 		if ( ! wp_verify_nonce( sanitize_key( $_POST['oxygen_nonce'] ), 'oxygen-' . $post_id . '-nonce', 'oxygen_nonce' ) ) {
 			return;
 		}
@@ -1412,8 +1542,6 @@ class OxygenOrder {
 		wp_using_ext_object_cache( false );
 		wp_cache_flush();
 		wp_cache_init();
-
-		$order = wc_get_order( $post_id );
 
 		if ( isset( $_POST['_oxygen_payment_note_type'] ) ) {
 
@@ -1434,10 +1562,10 @@ class OxygenOrder {
 			}
 		}
 
-		remove_action( 'save_post_shop_order', array( $this, 'save_order' ), 20 );
+		remove_action( 'woocommerce_after_order_object_save', array( $this, 'save_order' ), 20 );
 		$order->save_meta_data();
 		$order->save();
-		add_action( 'save_post_shop_order', array( $this, 'save_order' ), 20, 3 );
+		add_action( 'woocommerce_after_order_object_save', array( $this, 'save_order' ), 20, 1 );
 
 	}
 

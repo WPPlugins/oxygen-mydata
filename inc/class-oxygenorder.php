@@ -1044,6 +1044,7 @@ class OxygenOrder {
 		$billing_job        = false;
 		$billing_tax_office = false;
 		$billing_invoice    = false;
+		$billing_company    = false;
 
 		$order = wc_get_order( $order_id );
 
@@ -1053,6 +1054,7 @@ class OxygenOrder {
 			$billing_job        = $order->get_meta( '_billing_job', true );
 			$billing_tax_office = $order->get_meta( '_billing_tax_office', true );
 			$billing_invoice    = $order->get_meta( '_billing_invoice', true );
+			$billing_company    = $order->get_billing_company();
 
 		} else {
 
@@ -1065,6 +1067,7 @@ class OxygenOrder {
 			$billing_job        = $order->get_meta( $oxygen_working_field_metakey, true );
 			$billing_tax_office = $order->get_meta( $oxygen_tax_office, true );
 			$billing_invoice    = $order->get_meta( $oxygen_issue_invoice_metakey, true );
+			$billing_company    = $order->get_billing_company();
 		}
 
 		if ( empty( $billing_vat ) ) {
@@ -1080,13 +1083,14 @@ class OxygenOrder {
 			$billing_invoice = $order->get_meta( 'billing_invoice', true );
 		}
 
-		if ( ! empty( $billing_vat ) && ! empty( $billing_job ) && ! empty( $billing_invoice ) ) {
+		if ( ! empty( $billing_vat ) && ! empty( $billing_job ) && ! empty( $billing_invoice ) && ! empty( $billing_company ) ) {
 
 			$info = array(
 				'billing_vat'        => $billing_vat,
 				'billing_job'        => $billing_job,
 				'billing_tax_office' => $billing_tax_office,
 				'billing_invoice'    => $billing_invoice,
+				'billing_company'    => $billing_company,
 			);
 			return $info;
 
@@ -1097,9 +1101,10 @@ class OxygenOrder {
 				'billing_job'        => $billing_job,
 				'billing_tax_office' => $billing_tax_office,
 				'billing_invoice'    => $billing_invoice,
+				'billing_company'    => $billing_company,
 			);
 
-			if ( empty( $billing_vat ) || empty( $billing_job ) || empty( $billing_tax_office ) || empty( $billing_invoice ) ) {
+			if ( empty( $billing_vat ) || empty( $billing_job ) || empty( $billing_tax_office ) || empty( $billing_invoice ) || empty( $billing_company ) ) {
 
 				$log = array( '----------------- Missing VAT info -----------------', $info );
 				OxygenWooSettings::debug( $log );
@@ -1159,6 +1164,9 @@ class OxygenOrder {
 		}
 		if ( isset( $_POST['billing_invoice'] ) && isset( $_POST['billing_tax_office'] ) && empty( $_POST['billing_tax_office'] ) ) { // phpcs:ignore
 			wc_add_notice( __( 'Please fill billing tax office', 'oxygen' ), 'error' );
+		}
+		if ( isset( $_POST['billing_invoice'] ) && isset( $_POST['billing_company'] ) && empty( $_POST['billing_company'] ) ) { // phpcs:ignore
+			wc_add_notice( __( 'Please fill the billing company name', 'oxygen' ), 'error' );
 		}
 
 	}

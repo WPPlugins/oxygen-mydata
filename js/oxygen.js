@@ -5,8 +5,9 @@ jQuery( document ).ready( function( $ ) {
 	if ( $( 'input#billing_invoice' ).length > 0 ) {
 		
 		var required_html = $( 'abbr.required' ).first();
+		var optional_html = $( 'span.optional' ).first();
 		
-		console.log( required_html );
+		// console.log( required_html );
 		
 		if ( $( '#billing_vat_field' ).length > 0 ) {
 			$( '#billing_vat_field label span' ).remove();
@@ -19,8 +20,7 @@ jQuery( document ).ready( function( $ ) {
 		if ( $( '#billing_tax_office_field' ).length > 0 ) {
 			$( '#billing_tax_office_field label span' ).remove();
 			$( '#billing_tax_office_field label' ).append( required_html.clone() );
-		}
-		
+		}		
 	}
 	
 	if ( $( 'input#billing_invoice' ).length > 0 ) {
@@ -63,6 +63,10 @@ jQuery( document ).ready( function( $ ) {
 			
 				$( '#billing_tax_office_field' ).show();
 			}
+			if ( $( '#billing_company_field' ).length > 0 ) {
+				$( '#billing_company_field label span' ).remove();
+				$( '#billing_company_field label' ).append( required_html.clone() );
+			}
 		} else {
 			
 			if ( $( '#billing_vat_field' ).length > 0 ) {
@@ -76,6 +80,10 @@ jQuery( document ).ready( function( $ ) {
 			if ( $( '#billing_tax_office_field' ).length > 0 ) {
 			
 				$( '#billing_tax_office_field' ).hide();
+			}
+			if ( $( '#billing_company_field' ).length > 0 ) {
+				$( '#billing_company_field label abbr' ).remove();
+				$( '#billing_company_field label' ).append( optional_html.clone() );
 			}
 		}
 	}

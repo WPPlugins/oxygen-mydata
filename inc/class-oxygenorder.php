@@ -501,8 +501,8 @@ class OxygenOrder {
 			}
 		}
 
-		$log = array( '----------------- create_invoice ' . gmdate( 'Y-m-d H:i:s' ) . ' -----------------', array() );
-		OxygenWooSettings::debug( $log );
+		$log = array( '----------------- creating_invoice ' . gmdate( 'Y-m-d H:i:s' ) . ' -----------------', array() );
+		OxygenWooSettings::debug( $log, 'info' );
 
 		$post_id = $order_id;
 
@@ -921,7 +921,7 @@ class OxygenOrder {
 		}
 
 		$log = array( '----------------- ' . $notetype . ' args log -----------------', $args, $order_id );
-		OxygenWooSettings::debug( $log );
+		OxygenWooSettings::debug( $log, 'debug' );
 
 		if ( 'notice' === $notetype ) {
 
@@ -931,6 +931,8 @@ class OxygenOrder {
 
 			$result = OxygenApi::add_invoice( $args );
 
+			$log = array( '----------------- Oxygen invoice created for order ' . $order_id . ' -----------------', $result, $order_id );
+			OxygenWooSettings::debug( $log, 'info' );
 		}
 
 		if ( ! array( $result ) ) {

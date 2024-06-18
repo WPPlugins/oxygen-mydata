@@ -1250,11 +1250,12 @@ class OxygenWooSettings {
 	/**
 	 *  Oxygen Debug
 	 *
-	 *  @param array $log Array of strings to log.
+	 *  @param array  $log Array of strings to log.
+	 *  @param string $type String of log type.
 	 *
 	 *  @return void
 	 */
-	public static function debug( $log = array() ) {
+	public static function debug( $log = array(), $type = 'error' ) {
 
 		if ( 1 === intval( self::$debug ) && function_exists( 'wc_get_logger' ) && ( is_array( $log ) && ! empty( $log ) ) ) {
 
@@ -1262,10 +1263,41 @@ class OxygenWooSettings {
 
 			foreach ( $log as $l ) {
 
-				$logger->error( print_r( $l, true ), array( 'source' => 'oxygen' ) );
+				$log_string = print_r( $l, true );
+
+				if ( 'info' === $type ) {
+
+					$logger->info( $log_string, array( 'source' => 'oxygen' ) );
+
+				} elseif ( 'alert' === $type ) {
+
+					$logger->alert( $log_string, array( 'source' => 'oxygen' ) );
+
+				} elseif ( 'notice' === $type ) {
+
+					$logger->notice( $log_string, array( 'source' => 'oxygen' ) );
+
+				} elseif ( 'debug' === $type ) {
+
+					$logger->debug( $log_string, array( 'source' => 'oxygen' ) );
+
+				} elseif ( 'emergency' === $type ) {
+
+					$logger->emergency( $log_string, array( 'source' => 'oxygen' ) );
+
+				} elseif ( 'critical' === $type ) {
+
+					$logger->critical( $log_string, array( 'source' => 'oxygen' ) );
+
+				} elseif ( 'warning' === $type ) {
+
+					$logger->warning( $log_string, array( 'source' => 'oxygen' ) );
+
+				} else {
+
+					$logger->error( $log_string, array( 'source' => 'oxygen' ) );
+				}
 			}
 		}
 	}
-
-
 }

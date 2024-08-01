@@ -513,7 +513,7 @@ class OxygenApi {
 
 		$response = wp_remote_get( $url, $args );
 
-		if ( is_array( $result ) && isset( $response['response'] ) && isset( $response['response']['code'] ) && 200 !== $response['response']['code'] ) {
+		if ( is_array( $response ) && isset( $response['response'] ) && isset( $response['response']['code'] ) && 200 !== $response['response']['code'] ) {
 
 			return $response['response'];
 		}

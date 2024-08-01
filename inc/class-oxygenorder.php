@@ -970,7 +970,11 @@ class OxygenOrder {
 
 				$oxygen_pdf = OxygenApi::get_invoice_pdf( $add_invoice['id'] );
 
-				$file_put = file_put_contents( $pdf_path, $oxygen_pdf['body'] );
+				$file_put = false;
+
+				if ( is_array( $oxygen_pdf ) && isset( $oxygen_pdf['body'] ) ) {
+					$file_put = file_put_contents( $pdf_path, $oxygen_pdf['body'] );
+				}
 
 				if ( $file_put ) {
 
@@ -1148,6 +1152,9 @@ class OxygenOrder {
 			'id'       => 'billing_invoice',
 			'priority' => 159,
 		);
+
+		$fields['billing']['billing_company']['priority'] = 163;
+
 		return $fields;
 
 	}

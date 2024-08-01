@@ -67,6 +67,11 @@ jQuery( document ).ready( function( $ ) {
 				$( '#billing_company_field label span' ).remove();
 				$( '#billing_company_field label' ).append( required_html.clone() );
 			}
+			
+			setTimeout( function() {
+				$( '#billing_company_field' ).fadeIn();
+			}, 200 );
+			
 		} else {
 			
 			if ( $( '#billing_vat_field' ).length > 0 ) {
@@ -85,6 +90,9 @@ jQuery( document ).ready( function( $ ) {
 				$( '#billing_company_field label abbr' ).remove();
 				$( '#billing_company_field label' ).append( optional_html.clone() );
 			}
+			setTimeout( function() {
+				$( '#billing_company_field' ).fadeOut();
+			}, 200 );
 		}
 	}
 	

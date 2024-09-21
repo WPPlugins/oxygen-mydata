@@ -805,7 +805,15 @@ class OxygenOrder {
 				$get_product_mydata_info = self::get_product_mydata_info( $item->get_product_id() );
 			}
 
-			$item_product = wc_get_product( $item->get_product_id() );
+			$product_variation_id = $item['variation_id'];
+
+			// $item_product = $order->get_product_from_item( $item );
+			if ( $product_variation_id ) {
+
+				$item_product = wc_get_product( $product_variation_id );
+			} else {
+				$item_product = wc_get_product( $item->get_product_id() );
+			}
 
 			$args['items'][] = array(
 				'code'                           => ( ! empty( $item_product ) ? $item_product->get_sku() : '' ),
@@ -1597,6 +1605,10 @@ class OxygenOrder {
 	 *  @return array of attachments absolute path.
 	 */
 	public function oxygen_attach_pdf_to_emails( $attachments, $email_id, $order, $email ) {
+
+		if ( ! is_a( $order, 'WC_Order' ) || ! isset( $email_id ) ) {
+			return $attachments;
+		}
 
 		$order_id = $order->get_id();
 

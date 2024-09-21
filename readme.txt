@@ -61,6 +61,10 @@ You can match your existing users' metadata with the data required by myData. Ho
 
 == Changelog ==
 
+= 1.0.17 =
+* Minor PHP related bug fixes
+* Fixed variation SKU data
+
 = 1.0.16 =
 * Minor PHP related bug fixes
 

@@ -2,22 +2,21 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Oxygen MyData for WooCommerce\n"
 "POT-Creation-Date: 2024-03-29 05:16+0200\n"
-"PO-Revision-Date: 2024-03-29 05:17+0200\n"
+"PO-Revision-Date: 2024-10-03 13:23+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: el\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.4\n"
-"X-Poedit-Basepath: ..\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.5\n"
+"X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: oxygen-mydata.php\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
-"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
-"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;"
+"esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 
@@ -26,8 +25,7 @@ msgid "Settings"
 msgstr "Ρυθμίσεις"
 
 #. Author of the plugin/theme
-#: inc/class-oxygenorder.php:188 inc/class-oxygenorder.php:1394
-#: inc/class-oxygenwoosettings.php:83
+#: inc/class-oxygenorder.php:188 inc/class-oxygenorder.php:1394 inc/class-oxygenwoosettings.php:83
 msgid "Oxygen"
 msgstr "Oxygen"
 
@@ -39,13 +37,11 @@ msgstr "Ρυθμίσεις Oxygen"
 msgid "View Receipt"
 msgstr "Προβολή απόδειξης"
 
-#: inc/class-oxygenorder.php:241 inc/class-oxygenorder.php:1423
-#: inc/class-oxygenorder.php:1732
+#: inc/class-oxygenorder.php:241 inc/class-oxygenorder.php:1423 inc/class-oxygenorder.php:1732
 msgid "View Invoice"
 msgstr "Προβολή Τιμολογίου"
 
-#: inc/class-oxygenorder.php:245 inc/class-oxygenorder.php:1424
-#: inc/class-oxygenorder.php:1733
+#: inc/class-oxygenorder.php:245 inc/class-oxygenorder.php:1424 inc/class-oxygenorder.php:1733
 msgid "PDF Download"
 msgstr "Λήψη PDF"
 
@@ -65,8 +61,7 @@ msgstr "Τύπος Εγγράφου"
 msgid "Create Invoice"
 msgstr "Δημιουργία τιμολογίου"
 
-#: inc/class-oxygenorder.php:283 inc/class-oxygenorder.php:1441
-#: inc/class-oxygenorder.php:1742
+#: inc/class-oxygenorder.php:283 inc/class-oxygenorder.php:1441 inc/class-oxygenorder.php:1742
 msgid "View Notice"
 msgstr "Προβολή ειδοποίησης"
 
@@ -77,19 +72,14 @@ msgstr "Δημιουργία ειδοποίησης"
 #. translators: %s: URL to Oxygen platform
 #: inc/class-oxygenorder.php:383
 #, php-format
-msgid ""
-"<p>The Oxygen API key is missing. <a href=\"%s\">Click here to add one</a>.</"
-"p>"
-msgstr ""
-"<p>Το κλειδί API του Oxygen δεν υπάρχει. <a href=\"%s\">Κάντε κλικ εδώ για "
-"να προσθέσετε ένα</a>.</p>"
+msgid "<p>The Oxygen API key is missing. <a href=\"%s\">Click here to add one</a>.</p>"
+msgstr "<p>Το κλειδί API του Oxygen δεν υπάρχει. <a href=\"%s\">Κάντε κλικ εδώ για να προσθέσετε ένα</a>.</p>"
 
 #: inc/class-oxygenorder.php:445
 msgid "Invalid Oxygen action"
 msgstr "Μη έγκυρη λειτουργία"
 
-#: inc/class-oxygenorder.php:449 inc/class-oxygenorder.php:546
-#: inc/class-oxygenorder.php:549
+#: inc/class-oxygenorder.php:449 inc/class-oxygenorder.php:546 inc/class-oxygenorder.php:549
 msgid "Payment Note Type has not been defined"
 msgstr "Ο τύπος εγγράφου δεν έχει καθοριστεί"
 
@@ -143,9 +133,8 @@ msgstr "Δεν ήταν δυνατή η δημιουργία ειδοποίησ�
 msgid "Could not create invoice"
 msgstr "Δεν ήταν δυνατή η δημιουργία τιμολογίου"
 
-#: inc/class-oxygenorder.php:1122 inc/class-oxygenorder.php:1182
-#: inc/class-oxygenorder.php:1275 inc/class-oxygenorder.php:1299
-#: inc/class-oxygenorder.php:1355
+#: inc/class-oxygenorder.php:1122 inc/class-oxygenorder.php:1182 inc/class-oxygenorder.php:1275
+#: inc/class-oxygenorder.php:1299 inc/class-oxygenorder.php:1355
 msgid "VAT #"
 msgstr "ΑΦΜ"
 
@@ -153,9 +142,8 @@ msgstr "ΑΦΜ"
 msgid "ex. EL1234567890"
 msgstr "π.χ. EL1234567890"
 
-#: inc/class-oxygenorder.php:1128 inc/class-oxygenorder.php:1192
-#: inc/class-oxygenorder.php:1278 inc/class-oxygenorder.php:1303
-#: inc/class-oxygenorder.php:1360
+#: inc/class-oxygenorder.php:1128 inc/class-oxygenorder.php:1192 inc/class-oxygenorder.php:1278
+#: inc/class-oxygenorder.php:1303 inc/class-oxygenorder.php:1360
 msgid "Job Description Field"
 msgstr "Πεδίο Επαγγέλματος"
 
@@ -163,8 +151,7 @@ msgstr "Πεδίο Επαγγέλματος"
 msgid "ex. Accountant"
 msgstr "πχ. Λογιστής"
 
-#: inc/class-oxygenorder.php:1134 inc/class-oxygenorder.php:1201
-#: inc/class-oxygenorder.php:1365
+#: inc/class-oxygenorder.php:1134 inc/class-oxygenorder.php:1201 inc/class-oxygenorder.php:1365
 msgid "Tax Office"
 msgstr "ΔΟΥ"
 
@@ -188,6 +175,10 @@ msgstr "Παρακαλώ συμπληρώστε το αντικείμενο ερ
 msgid "Please fill billing tax office"
 msgstr "Παρακαλώ συμπληρώστε τη ΔΟΥ"
 
+#: inc/class-oxygenorder.php:1161
+msgid "Please fill the billing company name"
+msgstr "Παρακαλώ συμπληρώστε την επωνυμία της εταιρείας"
+
 #: inc/class-oxygenorder.php:1183
 msgctxt "placeholder"
 msgid "VAT #"
@@ -203,8 +194,8 @@ msgctxt "placeholder"
 msgid "Tax Office"
 msgstr "ΔΟΥ"
 
-#: inc/class-oxygenorder.php:1211 inc/class-oxygenorder.php:1284
-#: inc/class-oxygenorder.php:1311 inc/class-oxygenorder.php:1370
+#: inc/class-oxygenorder.php:1211 inc/class-oxygenorder.php:1284 inc/class-oxygenorder.php:1311
+#: inc/class-oxygenorder.php:1370
 msgid "Issue invoice"
 msgstr "Έκδοση τιμολογίου"
 
@@ -247,9 +238,7 @@ msgstr "Ρυθμίσεις Oxygen"
 
 #: inc/class-oxygenwoosettings.php:193
 msgid "The following options are used to configure the Oxygen Pelatologio"
-msgstr ""
-"Οι ακόλουθες επιλογές χρησιμοποιούνται για τη ρύθμιση παραμέτρων του Oxygen "
-"Πελατολόγιο"
+msgstr "Οι ακόλουθες επιλογές χρησιμοποιούνται για τη ρύθμιση παραμέτρων του Oxygen Πελατολόγιο"
 
 #: inc/class-oxygenwoosettings.php:198
 msgid "Oxygen API Key"
@@ -261,11 +250,11 @@ msgstr "Το κλειδί API παρέχεται από το Oxygen Πελατο
 
 #: inc/class-oxygenwoosettings.php:202
 msgid ""
-"API key provided by <a href=\"https://www.pelatologio.gr/\" target=\"_blank"
-"\" title=\"Oxygen Pelatologio\">Oxygen Pelatologio</a>"
+"API key provided by <a href=\"https://www.pelatologio.gr/\" target=\"_blank\" title=\"Oxygen "
+"Pelatologio\">Oxygen Pelatologio</a>"
 msgstr ""
-"To κλειδί API παρέχεται από το <a href=\"https://www.pelatologio.gr/\" "
-"target=\"_blank\" title=\"Oxygen Pelatologio\">Oxygen Pelatologio</a>"
+"To κλειδί API παρέχεται από το <a href=\"https://www.pelatologio.gr/\" target=\"_blank\" title=\"Oxygen "
+"Pelatologio\">Oxygen Pelatologio</a>"
 
 #: inc/class-oxygenwoosettings.php:206
 msgid "Enviroment"
@@ -281,8 +270,7 @@ msgstr "Δοκιμαστικό"
 
 #: inc/class-oxygenwoosettings.php:217
 msgid "<span class=\"alert danger\">You are on SANDBOX mode</span>"
-msgstr ""
-"<span class=\"alert danger\">Βρίσκεστε σε ΔΟΚΙΜΑΣΤΙΚΗ λειτουργία</span>"
+msgstr "<span class=\"alert danger\">Βρίσκεστε σε ΔΟΚΙΜΑΣΤΙΚΗ λειτουργία</span>"
 
 #: inc/class-oxygenwoosettings.php:221
 msgid "<span class=\"alert success\">You are on LIVE mode</span>"
@@ -338,8 +326,7 @@ msgstr "Δημιουργία των πεδίων τιμολόγησης κατά
 
 #: inc/class-oxygenwoosettings.php:302
 msgid ""
-"The Oxygen plugin will create the fields for the customer VAT/TIN number and "
-"Job Description Field for you"
+"The Oxygen plugin will create the fields for the customer VAT/TIN number and Job Description Field for you"
 msgstr "Το πρόσθετο θα δημιουργήσει τα αναγκαία πεδία για την τιμολόγηση"
 
 #: inc/class-oxygenwoosettings.php:311
@@ -352,9 +339,7 @@ msgstr "Προεπιλεγμένος τύπος εγγράφου απόδειξ�
 
 #: inc/class-oxygenwoosettings.php:319
 msgid "Type of receipt document to create when the below order status is met"
-msgstr ""
-"Δημιουργία αυτού του τύπου εγγράφου για την έκδοση απόδειξης κατά την "
-"παρακάτω κατάσταση παραγγελίας"
+msgstr "Δημιουργία αυτού του τύπου εγγράφου για την έκδοση απόδειξης κατά την παρακάτω κατάσταση παραγγελίας"
 
 #: inc/class-oxygenwoosettings.php:323
 msgid "Default Invoice Document Type"
@@ -362,21 +347,15 @@ msgstr "Προεπιλεγμένος τύπος εγγράφου τιμολογ�
 
 #: inc/class-oxygenwoosettings.php:327
 msgid "Type of invoice document to create when the below order status is met"
-msgstr ""
-"Δημιουργία αυτού του τύπου εγγράφου για την έκδοση τιμολογίου κατά την "
-"παρακάτω κατάσταση παραγγελίας"
+msgstr "Δημιουργία αυτού του τύπου εγγράφου για την έκδοση τιμολογίου κατά την παρακάτω κατάσταση παραγγελίας"
 
 #: inc/class-oxygenwoosettings.php:331
 msgid "Document shipping code"
 msgstr "Κωδικός αποστολής εγγράφων"
 
 #: inc/class-oxygenwoosettings.php:334
-msgid ""
-"Please use latin letters and numbers only. Do NOT use spaces and special "
-"characters."
-msgstr ""
-"Επιτρέπονται μόνο λατινικοί χαρακτήρες και αριθμοί. Μην χρησιμοποιείτε κενά "
-"και ειδικούς χαρακτήρες."
+msgid "Please use latin letters and numbers only. Do NOT use spaces and special characters."
+msgstr "Επιτρέπονται μόνο λατινικοί χαρακτήρες και αριθμοί. Μην χρησιμοποιείτε κενά και ειδικούς χαρακτήρες."
 
 #: inc/class-oxygenwoosettings.php:338
 msgid "Default Order Status"
@@ -392,8 +371,7 @@ msgstr "Κατάσταση παραγγελίας για την αυτόματη
 
 #: inc/class-oxygenwoosettings.php:346
 msgid "Attach Invoice/Receipt on order email for the above order status"
-msgstr ""
-"Επισύναψη εγγράφου στα email των παραγγελιών για την παραπάνω κατάσταση"
+msgstr "Επισύναψη εγγράφου στα email των παραγγελιών για την παραπάνω κατάσταση"
 
 #: inc/class-oxygenwoosettings.php:349
 msgid "The document will be auto attached on the order email to the customer"
@@ -532,14 +510,61 @@ msgstr "Η προεπιλεγμένη κατηγορία myData δεν έχει 
 msgid "The default myData classification type has not been setup"
 msgstr "Ο προεπιλεγμένος τύπος ταξινόμησης myData δεν έχει ρυθμιστεί"
 
+#: inc/class-oxygenorder.php:1608
+msgid "The VAT number field is mandatory for issuing an invoice."
+msgstr "Το πεδίο ΑΦΜ είναι υποχρεωτικό για την έκδοση τιμολογίου."
+
+#: inc/class-oxygenorder.php:1612
+msgid "The VAT number is incorrect."
+msgstr "Το ΑΦΜ που έχετε συμπληρώσει δεν είναι σωστό."
+
+#: inc/class-oxygenorder.php:1617
+msgid "The Profession field is mandatory for invoicing."
+msgstr "Το πεδίο Επαγγέλματος είναι υποχρεωτικό για την έκδοση τιμολογίου."
+
+#: inc/class-oxygenorder.php:1621
+msgid "The DOU field is mandatory for issuing an invoice."
+msgstr "Το πεδίο ΔΟΥ είναι υποχρεωτικό για την έκδοση τιμολογίου."
+
 #: inc/class-oxygenwoosettings.php:1230
 msgid "The default myData category receipt has not been setup"
 msgstr "Η προεπιλεγμένη κατηγορία myData για αποδείξεις δεν έχει ρυθμιστεί"
 
 #: inc/class-oxygenwoosettings.php:1236
 msgid "The default myData classification receipt type has not been setup"
-msgstr ""
-"Ο προεπιλεγμένος τύπος ταξινόμησης myData για αποδείξεις δεν έχει ρυθμιστεί"
+msgstr "Ο προεπιλεγμένος τύπος ταξινόμησης myData για αποδείξεις δεν έχει ρυθμιστεί"
+
+#: inc/class-wc-oxygenpayment-gateway.php:96
+msgid "Oxygen Payments are not activated. Sign up here to enable them."
+msgstr "Δεν έχετε ενεργή την υπηρεσία Oxygen Payments. Για να ενεργοποιήσετε το plugin, εγγραφείτε εδώ:"
+
+#: inc/class-wc-oxygenpayment-gateway.php:139
+msgid "Enable or Disable Oxygen Payment Gateway"
+msgstr "Ενεργοποίηση ή απενεργοποίηση της πύλης πληρωμής Oxygen"
+
+#: inc/class-wc-oxygenpayment-gateway.php:145
+msgid "Add a new title for Oxygen Payments (Debit/Credit card)"
+msgstr "Προσθέστε νέο τίτλο για τα Oxygen Payments (Χρεωστική/Πιστωτική κάρτα)"
+
+#: inc/class-wc-oxygenpayment-gateway.php:146
+msgid "Oxygen Payments (Debit/Credit card)"
+msgstr "Oxygen Payments (Χρεωστική/Πιστωτική κάρτα)"
+
+#: inc/class-wc-oxygenpayment-gateway.php:153
+msgid "You will be redirected to a secure payment environment. Please wait until the transaction is completed."
+msgstr "Θα οδηγηθείτε σε ασφαλές περιβάλλον πληρωμής. Παραμείνετε μέχρι να ολοκληρωθεί η συναλλαγή."
+
+#: inc/class-wc-oxygenpayment-gateway.php:155
+msgid "Add a description for the Oxygen Payment Gateway that will be displayed to customers at checkout."
+msgstr "Προσθέστε περιγραφή για την Πύλη Πληρωμών Oxygen που θα δουν οι πελάτες στη σελίδα ολοκλήρωσης αγοράς."
+
+#: inc/class-wc-oxygenpayment-gateway.php:163
+msgid "Instructions on how to pay via Oxygen Payments"
+msgstr "Οδηγίες για το πώς να πληρώσετε μέσω Oxygen Payments"
+
+#: inc/class-wc-oxygenpayment-gateway.php:52
+msgid "Enable Oxygen Payments plugin for processing online card payments."
+msgstr "Ενεργοποίηση Oxygen Payments plugin για την online χρέωση κάρτας."
 
 #. Plugin Name of the plugin/theme
 msgid "Oxygen MyData"
@@ -550,11 +575,8 @@ msgid "https://wordpress.org/plugins/oxygen-mydata/"
 msgstr "https://wordpress.org/plugins/oxygen-mydata/"
 
 #. Description of the plugin/theme
-msgid ""
-"A WordPress plugin to connect WooCommerce with Oxygen Pelatologio and MyData"
-msgstr ""
-"Ένα πρόσθετο για το WordPress για τον συγχρονισμό του Oxygen Πελατολόγιο και "
-"του WooCommerce"
+msgid "A WordPress plugin to connect WooCommerce with Oxygen Pelatologio and MyData"
+msgstr "Ένα πρόσθετο για το WordPress για τον συγχρονισμό του Oxygen Πελατολόγιο και του WooCommerce"
 
 #. Author URI of the plugin/theme
 msgid "https://pelatologio.gr/"

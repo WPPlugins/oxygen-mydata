@@ -85,7 +85,8 @@ class OxygenApi {
 		} else {
 
 			self::$api_url = 'https://sandbox-api.oxygen.gr/v1';
-		}
+
+        }
 
 		self::$api_headers = array(
 			'Authorization'    => 'Bearer ' . self::$api_key,
@@ -580,7 +581,8 @@ class OxygenApi {
 	 */
 	public static function get_payment_method( $payment_method_id ) {
 
-		$url  = self::$api_url . '/payment-methods/' . $sequence_id;
+//		$url  = self::$api_url . '/payment-methods/' . $sequence_id;
+        $url  = self::$api_url . '/payment-methods/' . $payment_method_id;
 		$args = array(
 			'payment_method_id' => $payment_method_id,
 			'headers'           => array(

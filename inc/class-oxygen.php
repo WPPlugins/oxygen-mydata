@@ -66,6 +66,9 @@ class Oxygen {
 		require_once OXYGEN_PLUGIN_DIR . '/inc/class-oxygenapi.php';
 		OxygenApi::init();
 
+        /* this is needed to run oxygen payments*/
+        require_once OXYGEN_PLUGIN_DIR . '/inc/class-wc-oxygenpayment-gateway.php';
+
 		add_action( 'init', array( $this, 'load_text_domain' ), 100 );
 		add_filter( 'plugin_action_links_' . OXYGEN_PLUGIN_BASENAME, array( $this, 'add_plugin_page_settings_link' ) );
 

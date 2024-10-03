@@ -805,15 +805,14 @@ class OxygenOrder {
 				$get_product_mydata_info = self::get_product_mydata_info( $item->get_product_id() );
 			}
 
-			$product_variation_id = $item['variation_id'];
+            $product_variation_id = $item['variation_id'];
 
-			// $item_product = $order->get_product_from_item( $item );
-			if ( $product_variation_id ) {
-
-				$item_product = wc_get_product( $product_variation_id );
-			} else {
-				$item_product = wc_get_product( $item->get_product_id() );
-			}
+            /* fix variation code sku if exist else use parent -- if there isn't variation product sku in app pelatologio everything is null */
+            if ( isset( $product_variation_id ) && !is_array( $product_variation_id ) && !is_object( $product_variation_id ) ) {
+                $item_product = wc_get_product( $product_variation_id );
+            } else {
+                $item_product = wc_get_product( $item->get_product_id() );
+            }
 
 			$args['items'][] = array(
 				'code'                           => ( ! empty( $item_product ) ? $item_product->get_sku() : '' ),
@@ -939,7 +938,7 @@ class OxygenOrder {
 
 			$result = OxygenApi::add_invoice( $args );
 
-			$log = array( '----------------- Oxygen invoice created for order ' . $order_id . ' -----------------', $result, $order_id );
+            $log = array( '----------------- Oxygen invoice created for order ' . $order_id . ' -----------------', $result, $order_id );
 			OxygenWooSettings::debug( $log, 'info' );
 		}
 
@@ -951,9 +950,19 @@ class OxygenOrder {
 		}
 
 		if ( is_array( $result ) && isset( $result['body'] ) ) {
-			$add_invoice = json_decode( $result['body'], true );
+            if ( is_wp_error( $result ) ) {
+                $log = array( '----------------- results wp error from api -----------------', $result, $order_id );
+                OxygenWooSettings::debug( $log );
+            } else {
+                $add_invoice = json_decode($result['body'], true);
+            }
 		} else {
-			$add_invoice = json_decode( $result, true );
+            if ( is_wp_error( $result ) ) {
+                $log = array( '----------------- results wp error from api else -----------------', $result, $order_id );
+                OxygenWooSettings::debug( $log );
+            } else {
+                $add_invoice = json_decode($result, true);
+            }
 		}
 
 		if ( is_array( $add_invoice ) && isset( $add_invoice['id'] ) ) {
@@ -1606,10 +1615,6 @@ class OxygenOrder {
 	 */
 	public function oxygen_attach_pdf_to_emails( $attachments, $email_id, $order, $email ) {
 
-		if ( ! is_a( $order, 'WC_Order' ) || ! isset( $email_id ) ) {
-			return $attachments;
-		}
-
 		$order_id = $order->get_id();
 
 		$oxygen_order_status     = str_replace( 'wc-', '', OxygenWooSettings::get_option( 'oxygen_order_status' ) );
@@ -1791,4 +1796,70 @@ class OxygenOrder {
 		return preg_replace( '/[^A-Za-z0-9\-]/', '', $string ); // Removes special chars.
 	}
 
+}
+
+
+add_action('woocommerce_checkout_process', 'check_invoice_fields');
+
+function check_invoice_fields() {
+
+    $posted_data = WC()->checkout()->get_posted_data();
+
+    if(!empty($posted_data)){
+
+        $billing_country = $posted_data['billing_country'];
+        $billing_invoice = $posted_data['billing_invoice'];
+        $billing_vat = $posted_data['billing_vat'];
+        $billing_job = $posted_data['billing_job'];
+        $billing_tax_office = $posted_data['billing_tax_office'];
+
+        if($billing_invoice === 1 ){ /* an exw epilexei ekdosh timologio */
+            if(strcmp($billing_country, 'GR') === 0){ /* kai eimai ellada tote ola ta pedia einai ypoxrewtika */
+
+                if(empty($billing_vat)){
+                    wc_add_notice(__('The VAT number field is mandatory for issuing an invoice.','oxygen'), 'error');
+                }else{
+                    $result  = checkMod($billing_vat);
+                    if($result === 0) {
+                        wc_add_notice(__('The VAT number is incorrect.','oxygen'), 'error');
+                    }
+                }
+
+                if(empty($billing_job)){
+                    wc_add_notice(__('The Profession field is mandatory for invoicing.','oxygen'), 'error');
+                }
+
+                if(empty($billing_tax_office)){
+                    wc_add_notice(__('The DOU field is mandatory for issuing an invoice.','oxygen'), 'error');
+                }
+            }
+
+        }
+    }
+}
+
+
+/**
+ * Make the actual check
+ *
+ * a. Get the first 8 digits
+ * b. Calculate sum of product digit * 2^(8-digit index[0..8])
+ * c. Calculate sum mod11 mod10
+ * d. Result must be the same as last (9th) digit
+ *
+ * @param $value    string VAT ID
+ *
+ * @return integer
+ */
+function checkMod($value){
+    $digits = str_split(substr($value, 0, -1));
+    $sum    = 0;
+    foreach ($digits as $index => $digit) {
+        $sum += $digit * pow(2, 8 - $index);
+    }
+    //== (int) $value[8]
+    if( $sum % 11 % 10 == (int) $value[8]){
+        return 1;
+    }
+    return 0;
 }

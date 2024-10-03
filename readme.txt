@@ -8,8 +8,8 @@ Requires at least: 5.5
 Tested up to: 6.6.1
 WC requires at least: 4.7
 WC tested up to: 9.1.4
-Version: 1.0.16
-Stable tag: 1.0.16
+Version: 1.0.18
+Stable tag: 1.0.18
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,9 +17,20 @@ Automate your WooCommerce store and accounting by syncing orders and more betwee
 
 == Description ==
 
-The WooCommerce Oxygen Suite extension allows you to automatically create your customers in WooCommerce as Clients in Oxygen Suite, and to create invoices (or draft invoices) for orders. View or download all invoices as PDFs and manage your order status easily.  
+Automatically issue invoices & receipts from your eshop.
 
-By having all your data entered into Oxygen Suite automatically upon order, you save hours of manual entry every day, your customers will have immediate access to download PDF invoices, and you can even send invoices automatically.
+Connecting the eshop (woocommerce) with your Oxygen ERP is now an extremely useful tool for your business. This interface permits the optimization of all operations and saves valuable time.
+
+Oxygen offers a complete solution with the Oxygen WooCommerce plugin, which allows eshops to be connected with Oxygen Pelatologio ERP using an API Key.
+
+With the woocommerce plugin from Oxygen you can:
+
+*Transfer orders from eshop to ERP
+*Automatically create customer contacts from eshop to Oxygen
+*Automatically issue of receipts and invoices in Oxygen without additional ECR (using the myData provider)
+*View and automatically send PDF documents to customers
+*Manage order status
+*NEW: Ability to select Oxygen Checkout for card billing
 
 **An account with https://www.pelatologio.gr/ is required.**
 
@@ -35,6 +46,10 @@ By having all your data entered into Oxygen Suite automatically upon order, you 
 = Will it auto create an invoice on specific order status =
 
 Yes! This can be set on the settings page
+
+= How does Oxygen Checkout works =
+
+During Checkout along with all other payment methods (cash on delivery, bank deposit, etc.), the option “Oxygen Payments (Debit/Credit Card)” appears, a secure payment environment opens and the customer can complete the transaction.
 
 = Will the customers be able to view/download the invoice on their account page =
 
@@ -58,8 +73,19 @@ You can match your existing users' metadata with the data required by myData. Ho
 6. Oxygen settings in Greek 3.
 7. Oxygen metabox on order edit screen.
 8. My account page invoice view action.
+9. Oxygen Payments on Payments Methods Woocommerce
+10.Oxygen Payments on Plugin settings
+11.Oxygen Payments option on Checkout page
+12.Oxygen Payment Modal
+13.Oxygen Payment Modal Android Devices
+14.Oxygen Payment Modal Apple Devices
 
 == Changelog ==
+
+= 1.0.18 =
+* Added Oxygen Payments gateway
+* Fixed bug with variations products sku
+* Increase requests timeout to 15 seconds
 
 = 1.0.17 =
 * Minor PHP related bug fixes

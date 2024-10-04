@@ -3,13 +3,13 @@ Author: oxygensuite
 Author URI: https://www.pelatologio.gr/
 Plugin URI: https://wordpress.org/plugins/oxygen-mydata/
 Contributors: oxygensuite, spyrosvl
-Tags: oxygen, mydata, invoices, woocommerce invoices , oxygen payments, invoices Greece
+Tags: oxygen, mydata, invoices, woocommerce invoices , invoices Greece
 Requires at least: 5.5
 Tested up to: 6.6.2
 WC requires at least: 4.7
 WC tested up to: 9.3.3
-Version: 1.0.19
-Stable tag: 1.0.19
+Version: 1.0.20
+Stable tag: 1.0.20
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -93,6 +93,9 @@ Yes. An Oxygen tech support specialist can be connected through a remote desktop
 14.Oxygen Payment Modal Apple Devices
 
 == Changelog ==
+
+= 1.0.20 =
+* Fixed assets for oxygen payments gateway
 
 = 1.0.19 =
 * Add frequently questions and answers

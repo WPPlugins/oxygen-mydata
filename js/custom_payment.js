@@ -34,7 +34,7 @@ jQuery( document ).ready(
 
 		function makeRequest(code,payment_id) {
 
-			let url            = window.location.origin + '/wp-content/plugins/oxygen-mydata.1.0.19/inc/request-handle-message.php';
+			let url            = window.location.origin + '/wp-content/plugins/oxygen-mydata.1.0.20/inc/request-handle-message.php';
 			let formData       = {"code": code, "payment_id": payment_id};
 			let urlEncodedData = '', urlEncodedDataPairs = [], name;
 			for (name in formData) {

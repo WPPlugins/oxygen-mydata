@@ -6,11 +6,11 @@
  * Author URI: https://pelatologio.gr/
  * Text Domain: oxygen
  * Domain Path: /languages/
- * Version: 1.0.18
+ * Version: 1.0.19
  * Requires at least: 5.5
  * Tested up to: 6.6.2
  * WC requires at least: 4.7
- * WC tested up to: 9.3.2
+ * WC tested up to: 9.3.3
  * License: GPL2
  *
  * Oxygen MyData for WooCommerce is distributed in the hope that it will be useful,

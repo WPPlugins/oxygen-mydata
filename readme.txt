@@ -3,13 +3,13 @@ Author: oxygensuite
 Author URI: https://www.pelatologio.gr/
 Plugin URI: https://wordpress.org/plugins/oxygen-mydata/
 Contributors: oxygensuite, spyrosvl
-Tags: oxygen, mydata, invoices, woocommerce invoices, invoices Greece
+Tags: oxygen, mydata, invoices, woocommerce invoices , oxygen payments, invoices Greece
 Requires at least: 5.5
-Tested up to: 6.6.1
+Tested up to: 6.6.2
 WC requires at least: 4.7
-WC tested up to: 9.1.4
-Version: 1.0.18
-Stable tag: 1.0.18
+WC tested up to: 9.3.3
+Version: 1.0.19
+Stable tag: 1.0.19
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,12 +25,12 @@ Oxygen offers a complete solution with the Oxygen WooCommerce plugin, which allo
 
 With the woocommerce plugin from Oxygen you can:
 
-*Transfer orders from eshop to ERP
-*Automatically create customer contacts from eshop to Oxygen
-*Automatically issue of receipts and invoices in Oxygen without additional ECR (using the myData provider)
-*View and automatically send PDF documents to customers
-*Manage order status
-*NEW: Ability to select Oxygen Checkout for card billing
+-Transfer orders from eshop to ERP
+-Automatically create customer contacts from eshop to Oxygen
+-Automatically issue of receipts and invoices in Oxygen without additional ECR (using the myData provider)
+-View and automatically send PDF documents to customers
+-Manage order status
+-NEW: Ability to select Oxygen Checkout for card billing
 
 **An account with https://www.pelatologio.gr/ is required.**
 
@@ -43,25 +43,37 @@ With the woocommerce plugin from Oxygen you can:
 
 == Frequently Asked Questions ==
 
-= Will it auto create an invoice on specific order status =
+=  Is it possible to have a test account? =
 
-Yes! This can be set on the settings page
+Yes. Contact us to help you in order to log in with a test account in the environment.
 
 = How does Oxygen Checkout works =
 
 During Checkout along with all other payment methods (cash on delivery, bank deposit, etc.), the option “Oxygen Payments (Debit/Credit Card)” appears, a secure payment environment opens and the customer can complete the transaction.
 
-= Will the customers be able to view/download the invoice on their account page =
+= Can I issue receipts through Oxygen Woocommerce Plugin? =
 
-Yes! A download link will be displayed once the invoice has been created.
+Yes. You can issue receipts as Oxygen Pelatologio is a certified e-invoicing Provider from ΑΑDΕ.
 
-= Where do I find the API key =
+= Where can I find the API key? =
 
-Get one from https://www.pelatologio.gr/
+You can have the API Key from https://www.pelatologio.gr/ if you have an active account on the ERP or Cloud Cash Register.
 
-= Will it work with my existing user meta data =
+= Will it work with the data that my clients already have? =
 
-You can match your existing users' metadata with the data required by myData. However the plugin can create those checkout fields for you.
+You can select the fields your customers already have with the data required by myData. The plugin can create these fields to be filled by your customer when completing the order.
+
+= Will it automatically generate an invoice? =
+
+Yes! There is an option on the plugin's settings page.
+
+= Can my customers view and download the invoice or the receipt? =
+
+Yes. A download button will appear in the customer's order list once the invoice or receipt is issued.
+
+= Can a tech support specialist connect remotely for help in case of a problem? =
+
+Yes. An Oxygen tech support specialist can be connected through a remote desktop for 2 hours with your developer with an extra fee.
 
 == Screenshots ==
 
@@ -81,6 +93,10 @@ You can match your existing users' metadata with the data required by myData. Ho
 14.Oxygen Payment Modal Apple Devices
 
 == Changelog ==
+
+= 1.0.19 =
+* Add frequently questions and answers
+* Minor fixes
 
 = 1.0.18 =
 * Added Oxygen Payments gateway

@@ -8,8 +8,8 @@ Requires at least: 5.5
 Tested up to: 6.6.2
 WC requires at least: 4.7
 WC tested up to: 9.3.3
-Version: 1.0.21
-Stable tag: 1.0.21
+Version: 1.0.22
+Stable tag: 1.0.22
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -93,6 +93,10 @@ Yes. An Oxygen tech support specialist can be connected through a remote desktop
 14.Oxygen Payment Modal Apple Devices
 
 == Changelog ==
+
+= 1.0.22 =
+* Fixed debug log oxygen payments
+* Fixed if a payment way is disabled not show in oxygen payments methods
 
 = 1.0.21 =
 * Fixed broken url for oxygen payment

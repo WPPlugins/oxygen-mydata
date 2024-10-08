@@ -423,12 +423,14 @@ class OxygenWooSettings {
 
 			foreach ( $available_payment_methods as $key => $payment_method ) {
 
-				$settings[ 'oxygen_payment_methods[' . $key . ']' ] = array(
-					'name'    => $payment_method->title,
-					'id'      => 'oxygen_payment_methods[' . $key . ']',
-					'type'    => 'select',
-					'options' => $oxygen_payments,
-				);
+                if($payment_method->enabled == 'yes') {
+                    $settings['oxygen_payment_methods[' . $key . ']'] = array(
+                        'name' => $payment_method->title,
+                        'id' => 'oxygen_payment_methods[' . $key . ']',
+                        'type' => 'select',
+                        'options' => $oxygen_payments,
+                    );
+                }
 
 			}
 		}

@@ -79,7 +79,7 @@ function init_oxygen_payment_gateway() {
 
 					if ( is_wp_error( $response ) ) {
 						$error_message = $response->get_error_message();
-						error_log( $error_message );
+                        OxygenWooSettings::debug( 'Something get wrong with api request to pelatologio '.$error_message , 'warning' );
 					} else {
 						$data = $response['http_response'];
 
@@ -95,24 +95,25 @@ function init_oxygen_payment_gateway() {
                                     __('Oxygen Payments', 'text-domain')
                                 ));
 								$this->enabled = 'no';
-								$log           = '----------------- OXYGEN PAYMENT GATEWAY CAN NOT ENABLE--- check settings from pelatologio app---------' . gmdate( 'Y-m-d H:i:s' );
-								error_log( $log );
 
-							} else {
+                                $log = array('----------------- Oxygen payment can not enable ----------------------' . gmdate( 'Y-m-d H:i:s' ));
+                                OxygenWooSettings::debug( $log , 'info');
+
+                            } else {
 
 								$this->enabled = $this->get_option( 'enabled' );
 								if ( 'yes' === $this->enabled ) {
-									$log = '----------------- OXYGEN PAYMENT GATEWAY ENABLED --------------------------' . gmdate( 'Y-m-d H:i:s' );
+									$log = array('----------------- Oxygen payment gateway enabled --------------------------' . gmdate( 'Y-m-d H:i:s' ));
 								} else {
-									$log = '----------------- OXYGEN PAYMENT GATEWAY Disabled --------------------------' . gmdate( 'Y-m-d H:i:s' );
+									$log = array('----------------- Oxygen payment gateway disabled -------------------------' . gmdate( 'Y-m-d H:i:s' ));
 								}
 
                                 add_action( 'admin_notices', 'display_oxygen_payment_notice_once' );
                                 /* adds message for enabled oxygen payments only ONCE */
 
-								error_log( $log );
+                                OxygenWooSettings::debug( $log , 'info');
 
-							}
+                            }
 						}
 					}
 				}
@@ -302,7 +303,7 @@ function init_oxygen_payment_gateway() {
 							);
 
 						} else {
-							wc_add_notice( 'not valid payment link', 'error' );
+							wc_add_notice( 'Not valid payment link', 'error' );
 						}
 					} else {
 						wc_add_notice( 'Please try again.', 'error' );

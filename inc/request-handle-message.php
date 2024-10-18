@@ -28,7 +28,8 @@ if ( isset( $_POST['payment_id'] ) && wp_verify_nonce( $nonce, 'payment_id' ) ) 
 if ( ! empty( $payment_id ) ) {
 
 	$api_key = OxygenWooSettings::get_option( 'oxygen_api_key' );
-	$api_url = return_api_url_by_status();
+    $selected_status  = OxygenWooSettings::get_option( 'oxygen_payment_order_status', 'wc-processing' );
+    $api_url = return_api_url_by_status();
 
 	$endpoint = $api_url . '/oxygen-payments/' . $payment_id;
 
@@ -57,7 +58,11 @@ if ( ! empty( $payment_id ) ) {
 				$order_id = WC()->session->get( 'order_id' );
 				$my_order = wc_get_order( $order_id );
 				$my_order->payment_complete();
-				$my_order->update_status( 'processing' );
+				$my_order->update_status( 'wc-processing' );
+
+                if(!empty($selected_status)){
+                    $my_order->update_status( $selected_status);
+                }
 
 				$thankyou = WC()->session->get( 'thankyou_link' );
 

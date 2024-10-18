@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Oxygen MyData for WooCommerce\n"
 "POT-Creation-Date: 2024-03-29 05:16+0200\n"
-"PO-Revision-Date: 2024-10-03 13:23+0300\n"
+"PO-Revision-Date: 2024-10-10 14:21+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: el\n"
@@ -427,9 +427,21 @@ msgstr "Ρυθμίσεις προγραμματιστή"
 
 #: inc/class-oxygenwoosettings.php:444
 msgid "Enable oxygen debug"
-msgstr "Ενεργοποίηση εντοπισμού σφαλμάτων του Oygen"
+msgstr "Ενεργοποίηση εντοπισμού σφαλμάτων του Oχygen"
 
 #: inc/class-oxygenwoosettings.php:451
+msgid "Default Oxygen Payment order status"
+msgstr "Προεπιλεγμένη κατάσταση παραγγελίας"
+
+#: inc/class-oxygenwoosettings.php:445
+msgid "Oxygen Payments - Order Status"
+msgstr "Oxygen Payments - Κατάσταση παραγγελίας"
+
+#: inc/class-oxygenwoosettings.php:456
+msgid "Order status after the successful payment with Oxygen Payments"
+msgstr "Κατάσταση παραγγελίας μετά από την επιτυχημένη πληρωμή μέσω Oxygen Payments"
+
+#: inc/class-oxygenwoosettings.php:465
 msgid "This will add WooCommerce logs for Oxygen plugin actions"
 msgstr "Ενεργοποιεί αρχεία καταγραφής σφαλμάτων για το πρόσθετο Oxygen"
 

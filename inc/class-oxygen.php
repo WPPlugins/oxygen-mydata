@@ -74,6 +74,9 @@ class Oxygen {
 
 		add_action( 'wp_enqueue_scripts', array( $this, 'oxygen_load_scripts' ) );
 
+        /* this is about checkout and oxygen settings oxygen payments - order status change */
+        add_action( 'admin_enqueue_scripts', array( $this, 'oxygen_load_settings' ) );
+
 	}
 
 	/**
@@ -87,6 +90,13 @@ class Oxygen {
 
 		wp_enqueue_script( 'oxygen_js', OXYGEN_PLUGIN_URL . '/js/oxygen.js', array(), '1.0.0', $args );
 	}
+
+    /**
+     * Enqueue Oxygen Settings JS
+     */
+    public function oxygen_load_settings() {
+        wp_enqueue_script( 'oxygen_settings_js', OXYGEN_PLUGIN_URL . '/js/oxygen_settings.js', array(), '1.0.0', true );
+    }
 
 	/**
 	 * Loads Translations

@@ -70,6 +70,9 @@ class OxygenWooSettings {
 		add_action( 'woocommerce_new_product', array( __CLASS__, 'product_save' ), 10, 1 );
 		add_action( 'woocommerce_update_product', array( __CLASS__, 'product_save' ), 10, 1 );
 
+        add_action('admin_init', array( __CLASS__,'download_oxygen_settings'), 10, 1 );
+        add_action('wp_ajax_download_wc_log', [$this, 'download_wc_log']);
+
 	}
 
 	/**
@@ -435,6 +438,28 @@ class OxygenWooSettings {
 			}
 		}
 
+        /* an ta oxygen payments einai enabled tote emfanise ta parakatw settings */
+        if ( ! empty( $available_payment_methods ) && $available_payment_methods['oxygen_payment']->enabled == 'yes' ) {
+
+            $settings['oxygen_payment_order_status_header'] = array(
+                'name' => '',
+                'id' => 'oxygen_payment_order_status_header',
+                'type' => 'html',
+                'html' => '<h4>' . __('Oxygen Payments - Order Status', 'oxygen') . '</h4>',
+            );
+
+            /* Κατάσταση παραγγελίας μετά την επιτυχημένη πληρωμή μέσω Oxygen Payments --- default -> σε επεξεργασία */
+
+            $settings['oxygen_payment_order_status'] = array(
+                'name' => __('Default Oxygen Payment order status', 'oxygen'),
+                'id' => 'oxygen_payment_order_status',
+                'type' => 'select',
+                'options' => wc_get_order_statuses(),
+                'default' => 'wc-processing',
+                'desc' => __('Order status after the successful payment with Oxygen Payments', 'oxygen'),
+            );
+        }
+
 		$settings['oxygen_dev_header'] = array(
 			'name' => '',
 			'id'   => 'oxygen_dev_header',
@@ -453,10 +478,49 @@ class OxygenWooSettings {
 			'desc'    => __( 'This will add WooCommerce logs for Oxygen plugin actions', 'oxygen' ),
 		);
 
-		$settings['section_end'] = array(
-			'type' => 'sectionend',
-			'id'   => 'wc_oxygen_section_end',
-		);
+        $settings['section_end'] = array(
+            'type' => 'sectionend',
+            'id'   => 'wc_oxygen_section_end',
+        );
+
+        /* button for export plugins settings in json */
+        $download_url = add_query_arg('download_oxygen_settings', 'true', admin_url('admin.php?page=wc-settings&tab=oxygen'));
+
+        // Add the button to the settings array
+        $settings['oxygen_settings_export'] = array(
+            'name' => __( 'Download Oxygen Settings', 'oxygen' ),
+            'type' => 'title',
+            'desc' => '<a href="' . esc_url($download_url) . '" class="button button-primary">' . __( 'Download Oxygen Settings', 'oxygen' ) . '</a>',
+            'id'   => 'oxygen_download_button',
+        );
+        /* end ---button for export plugins settings in json */
+
+        /* button to download oxygen latest log file from wc-logs */
+        $most_recent_file = self::find_most_recent_oxygen_log();
+
+        // Check if a file was found
+        if ($most_recent_file) {
+            // Create the download URL
+            $download_url = add_query_arg('file', basename($most_recent_file), admin_url('admin-ajax.php?action=download_wc_log'));
+
+            // Add a custom button in the settings
+            $settings['oxygen_log_file_export'] = array(
+                'name' => __( 'Download Oxygen Log File', 'oxygen' ),
+                'type' => 'title', // Use title to add custom HTML
+                'desc' => '<a href="' . esc_url($download_url) . '" class="button button-primary">' . __( 'Download Most Recent Oxygen Log', 'oxygen' ) . '</a>',
+                'id'   => 'oxygen_log_download_button',
+            );
+        } else {
+            // If no file is found, display a message
+            $settings['oxygen_log_file_export'] = array(
+                'name' => __( 'Download Oxygen Log File', 'oxygen' ),
+                'type' => 'title',
+                'desc' => '<p>' . __( 'No Oxygen log file found for today.', 'oxygen' ) . '</p>',
+                'id'   => 'oxygen_log_download_button',
+            );
+        }
+        /* button to download oxygen latest log file from wc-logs */
+
 
 		return apply_filters( 'oxygen_tab_settings', $settings );
 	}
@@ -1209,7 +1273,7 @@ class OxygenWooSettings {
 
 		}
 
-		if ( empty( $oxygen_payment_methods ) || ( is_array( $oxygen_payment_methods ) && array_filter( $oxygen_payment_methods ) !== $oxygen_payment_methods ) ) {
+		if ( empty( $oxygen_payment_methods )) {
 
 			$errors[] = esc_attr__( 'The payment methods have not been setup', 'oxygen' );
 
@@ -1302,4 +1366,119 @@ class OxygenWooSettings {
 			}
 		}
 	}
+
+    public static function retrieve_oxygen_settings(): bool|string
+    {
+        // Retrieve the settings
+        $settings = array(
+            'oxygen_api_key'                    => get_option('oxygen_api_key'),
+            'oxygen_status'                     => get_option('oxygen_status'),
+            'mydata_category'                   => get_option('mydata_category'),
+            'mydata_classification_type'        => get_option('mydata_classification_type'),
+            'mydata_category_receipt'           => get_option('mydata_category_receipt'),
+            'mydata_classification_type_receipt'=> get_option('mydata_classification_type_receipt'),
+            'oxygen_vat_metakey'                => get_option('oxygen_vat_metakey'),
+            'oxygen_working_field_metakey'      => get_option('oxygen_working_field_metakey'),
+            'oxygen_tax_office'                 => get_option('oxygen_tax_office'),
+            'oxygen_issue_invoice_metakey'      => get_option('oxygen_issue_invoice_metakey'),
+            'oxygen_default_document_type'      => get_option('oxygen_default_document_type'),
+            'oxygen_logo'                       => get_option('oxygen_logo'),
+            'oxygen_self_fields'                => get_option('oxygen_self_fields'),
+            'oxygen_default_receipt_doctype'    => get_option('oxygen_default_receipt_doctype'),
+            'oxygen_default_invoice_doctype'    => get_option('oxygen_default_invoice_doctype'),
+            'oxygen_shipping_code'              => get_option('oxygen_shipping_code'),
+            'oxygen_order_status'               => get_option('oxygen_order_status'),
+            'oxygen_order_attachment'           => get_option('oxygen_order_attachment'),
+            'oxygen_language'                   => get_option('oxygen_language'),
+            'oxygen_is_paid'                    => get_option('oxygen_is_paid'),
+            'oxygen_debug'                      => get_option('oxygen_debug')
+        );
+
+        // Convert to JSON
+        return json_encode($settings, JSON_PRETTY_PRINT);
+    }
+
+    public static function download_oxygen_settings(): void
+    {
+
+        if (!current_user_can('manage_options')) {
+            return;
+        }
+
+        if (isset($_GET['download_oxygen_settings']) && $_GET['download_oxygen_settings'] == 'true') {
+
+            $settings = self::retrieve_oxygen_settings();
+            // Set headers to force download
+            header('Content-Type: application/json');
+            header('Content-Disposition: attachment; filename="oxygen-settings.json"');
+            header('Content-Length: ' . strlen($settings));
+
+            // Output the settings and exit
+            echo $settings;
+            exit;
+        }
+    }
+
+    public static function find_most_recent_oxygen_log() {
+        // Define the path to WooCommerce log files
+        // Ensure WC_LOG_DIR is defined
+        if ( ! defined( 'WC_LOG_DIR' ) ) {
+            define( 'WC_LOG_DIR', WP_CONTENT_DIR . '/uploads/wc-logs/' );
+        }
+
+        // Define the path to WooCommerce log files
+        $log_dir = WC_LOG_DIR;
+
+        // Define the pattern to match files that start with 'oxygen-'
+        $file_pattern = $log_dir . 'oxygen-*';
+
+        // Get only the files that start with 'oxygen-'
+        $log_files = glob($file_pattern);
+
+        // Initialize a variable to store the most recent file
+        $most_recent_file = null;
+        $most_recent_time = 0;
+
+        // Iterate through the log files and find the most recent match
+        foreach ($log_files as $file) {
+            $file_time = filemtime($file); // Get the last modification time
+            if ($file_time > $most_recent_time) {
+                $most_recent_time = $file_time;
+                $most_recent_file = $file;
+            }
+        }
+
+        // If a file is found, return its URL
+        if ($most_recent_file) {
+            return $most_recent_file;
+        }
+
+        $log = array( '----------------- no oxygen log file found ----------------', $most_recent_file);
+        OxygenWooSettings::debug( $log );
+        return false;
+    }
+
+    public function download_wc_log() {
+        // Check if the file parameter exists
+        if (isset($_GET['file'])) {
+            $file_name = sanitize_file_name($_GET['file']);
+            $file_path = WC_LOG_DIR . $file_name;
+
+            // Verify the file exists
+            if (file_exists($file_path)) {
+                header('Content-Description: File Transfer');
+                header('Content-Type: application/octet-stream');
+                header('Content-Disposition: attachment; filename="' . basename($file_path) . '"');
+                header('Content-Length: ' . filesize($file_path));
+                flush(); // Flush system output buffer
+                readfile($file_path); // Read the file and output its contents
+                exit;
+            } else {
+                wp_die(__('Oxygen log file not found.', 'oxygen'));
+            }
+        } else {
+            wp_die(__('No oxygen log file specified.', 'oxygen'));
+        }
+    }
+
 }

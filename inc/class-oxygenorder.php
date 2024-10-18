@@ -611,45 +611,132 @@ class OxygenOrder {
 			return false;
 		}
 
-		$oxygen_customer_id = false;
-		$customer           = get_user_by( 'email', $order->get_billing_email() );
-		if ( ! empty( $customer ) ) {
-			$oxygen_customer_id = get_user_meta( $customer->ID, 'oxygen_id', true );
+        /* an einai timologio */
+        $oxygen_customer_id = '';
 
-			// make sure that the customer exists on the API.
-			if ( ! empty( $oxygen_customer_id ) ) {
+        if ( 'invoice' === $notetype && ($doc_key === 'tpy' || $doc_key === 'tpda') ) {
 
-				$oxygen_contact = OxygenApi::get_contact( $oxygen_customer_id );
+            OxygenWooSettings::debug( array("------- you asked to create an invoice -------- ") );
+            $get_billing_vat_info = self::get_billing_vat_info( $order_id );
+            OxygenWooSettings::debug( array('get billing vat info --' .json_encode($get_billing_vat_info)));
 
-				if ( empty( $oxygen_contact ) || ( is_array( $oxygen_contact ) && ! isset( $oxygen_contact['id'] ) ) ) {
-					$oxygen_customer_id = false;
-				}
-			}
-		}
+            $checkout_email = $order->get_billing_email();
+            $checkout_vat = $get_billing_vat_info['billing_vat'];
 
-		// if there is not a custom OR there is a customer in the WP DB AND the customer ID is missing, search user by VAT# or email.
-		if ( empty( $customer ) || ( ! empty( $customer ) && ! $oxygen_customer_id ) ) {
+            if( !empty($checkout_vat) && !empty($checkout_email)){
 
-			if ( isset( $get_billing_vat_info['billing_vat'] ) ) {
+                $contact_by_vat = OxygenApi::get_contact_by_vat($checkout_vat);
 
-				$oxygen_contact = OxygenApi::get_contact_by_vat( $get_billing_vat_info['billing_vat'] );
+                if( empty($contact_by_vat['data'])){ /* den yparxei h epafh */
 
-				if ( isset( $oxygen_contact['data'] ) && isset( $oxygen_contact['data'][0]['id'] ) ) {
+                    /* TODO CREATE NEW CONTACT WITH BILLING EMAIL AND VAT AND MAKE THE REST */
+                    $new_contact = self::create_new_contact($order, $get_billing_vat_info);
+                    $oxygen_customer_id = $new_contact['id'];
 
-					$oxygen_customer_id = $oxygen_contact['data'][0]['id'];
-				}
-			}
+                    OxygenWooSettings::debug( array('new customer id is ONE'));
 
-			if ( empty( $oxygen_customer_id ) && ( isset( $get_billing_vat_info['billing_vat'] ) && empty( $get_billing_vat_info['billing_vat'] ) ) ) {
+                }else if($checkout_email !== $contact_by_vat['data'][0]['email'] && $checkout_vat !== $contact_by_vat['data'][0]['vat_number']) {
+                    /* otan to email sto checkout einai allo apo to email tou afm poy xrhsimopoieitai gia th ekdosh na dhmiourgei neo xrhsth */
 
-				$oxygen_contact = OxygenApi::get_contact_by_email( $order->get_billing_email() );
+                    $new_contact = self::create_new_contact($order, $get_billing_vat_info);
+                    $oxygen_customer_id = $new_contact['id'];
 
-				if ( is_array( $oxygen_contact ) && isset( $oxygen_contact['data'] ) && isset( $oxygen_contact['data'][0]['id'] ) ) {
+                    OxygenWooSettings::debug( array('------- email checkout !== email of vat NEW customer id is --------',$checkout_email ,));
 
-					$oxygen_customer_id = $oxygen_contact['data'][0]['id'];
-				}
-			}
-		}
+                }else { /* contact vat data are filled AND checkout email same with vat email */
+
+                    /* TODO MAKE REST WITH THAT CONTACT AND VAT OF CHECKOUT FIELD $checkout_vat */
+                    $oxygen_customer_id =  $contact_by_vat['data'][0]['id'];
+                    OxygenWooSettings::debug( array('------- in else contact vat data are filled -------- ' . $oxygen_customer_id));
+                }
+
+            }
+        }else if('invoice' === $notetype && ($doc_key === 'alp' || $doc_key === 'apy') ){
+
+            OxygenWooSettings::debug(array( "------- you asked to create an ALP OR APY -------- " ));
+            $get_billing_vat_info = self::get_billing_vat_info( $order_id );
+            OxygenWooSettings::debug( array('NOT INVOICE get billing vat info --' .json_encode($get_billing_vat_info) ));
+
+            $checkout_email = $order->get_billing_email();
+
+            if(!empty($checkout_email)){
+
+                $contact_by_email = OxygenApi::get_contact_by_email($checkout_email);
+                if( empty($contact_by_email['data'])){
+
+                    /* TODO CREATE NEW CONTACT WITH BILLING EMAIL AND VAT AND MAKE THE REST */
+                    $new_contact = self::create_new_contact($order, $get_billing_vat_info);
+                    $oxygen_customer_id = $new_contact['id'];
+                    OxygenWooSettings::debug( array("------- NOT INVOICE new customer id is -------- " . $oxygen_customer_id));
+
+                }else {
+
+                    /* TODO MAKE REST WITH THAT CONTACT AND VAT OF CHECKOUT FIELD $checkout_vat */
+                    $oxygen_customer_id =  $contact_by_email['data'][0]['id'];
+                    OxygenWooSettings::debug( array("------- NOT INVOICE in else contact vat data are filled -------- " . $oxygen_customer_id));
+                }
+
+            }
+        }else if('notice' === $notetype){
+
+            OxygenWooSettings::debug( array("------- you asked to create a NOTICE  -------- ") );
+            $get_billing_vat_info = self::get_billing_vat_info( $order_id );
+            OxygenWooSettings::debug( array('NOTICE get billing vat info from order --' .json_encode($get_billing_vat_info)));
+
+            $checkout_email = $order->get_billing_email();
+
+            if(!empty($get_billing_vat_info['billing_invoice'])){
+
+                $checkout_vat = $get_billing_vat_info['billing_vat'];
+                OxygenWooSettings::debug( array('an exw afm sto invoice'));
+
+                if( !empty($checkout_vat) && !empty($checkout_email)){ /* an to checkout vat kai to checkout email einai gemata */
+
+                    OxygenWooSettings::debug( array('an to cehcekout vat einai gemato kai to email psakse thn epafh'));
+
+                    $contact_by_vat = OxygenApi::get_contact_by_vat($checkout_vat); /* psaxnw epafh mesw api me vat */
+                    $contact_by_email = OxygenApi::get_contact_by_email($checkout_email); /* psaxnw epafh mesw api me vat */
+
+                    if( empty($contact_by_vat['data']) && empty($contact_by_email['data'])) {
+
+                        OxygenWooSettings::debug( array('an de vreis tipota kane nea'));
+
+                        /* TODO CREATE NEW CONTACT WITH BILLING EMAIL AND VAT AND MAKE THE REST */
+                        $new_contact = self::create_new_contact($order, $get_billing_vat_info);
+                        $oxygen_customer_id = $new_contact['id'];
+
+                        OxygenWooSettings::debug(array('NOTICE new customer id is ONE'));
+
+                    }else{
+                        if(!empty($contact_by_vat['data'])) {
+
+                            OxygenWooSettings::debug( array('an to vat den einai keno pare thn epafh auth'));
+                            $oxygen_customer_id =  $contact_by_vat['data'][0]['id'];
+                        }else{
+                            $oxygen_customer_id =  $contact_by_email['data'][0]['id'];
+                            OxygenWooSettings::debug( array('an einai to vat keno pare thn epafh me bash to email'));
+
+                        }
+                        OxygenWooSettings::debug( array("------- NOTICE GET CONTACT ID FROM EMAIL OR VAT -------- " . $oxygen_customer_id));
+                    }
+                }
+            }else{
+
+                $contact_by_email = OxygenApi::get_contact_by_email($checkout_email); /* psaxnw epafh mesw api me email */
+                if( empty($contact_by_email['data'])) {
+
+                    /* TODO CREATE NEW CONTACT WITH BILLING EMAIL AND VAT AND MAKE THE REST */
+                    $new_contact = self::create_new_contact($order, $get_billing_vat_info);
+                    $oxygen_customer_id = $new_contact['id'];
+
+                    OxygenWooSettings::debug(array('else NOTICE new customer id is ONE'));
+
+                }else{
+                    $oxygen_customer_id =  $contact_by_email['data'][0]['id'];
+                    OxygenWooSettings::debug( array("------- else NOTICE GET CONTACT ID FROM EMAIL OR VAT -------- " . $oxygen_customer_id));
+                }
+            }
+        }
 
 		if ( 'notice' !== $notetype ) {
 			if ( ( 'tpda' === $doc_key || 'tpy' === $doc_key ) && false === $get_billing_vat_info ) {
@@ -661,85 +748,6 @@ class OxygenOrder {
 
 				return false;
 
-			}
-		}
-
-		$customer_type = 1;
-
-		// get contact arguments.
-		if ( ! $oxygen_customer_id ) {
-
-			$billing_vat        = false;
-			$billing_job        = false;
-			$billing_tax_office = false;
-			$customer_type      = 1;
-
-			if ( $get_billing_vat_info ) {
-
-				$billing_vat        = $get_billing_vat_info['billing_vat'];
-				$billing_job        = $get_billing_vat_info['billing_job'];
-				$billing_tax_office = $get_billing_vat_info['billing_tax_office'];
-				$billing_invoice    = $get_billing_vat_info['billing_invoice'];
-
-				// set customer type to 2 ONLY if all values are set.
-				if ( false !== $billing_vat && ! empty( $order->get_billing_company() ) ) {
-					$customer_type = 2;
-				}
-			}
-
-			$contact_args = array_filter(
-				array(
-					'code'         => '',
-					'type'         => $customer_type,
-					'is_client'    => true,
-					'name'         => $order->get_billing_first_name(),
-					'surname'      => $order->get_billing_last_name(),
-					'company_name' => $order->get_billing_company(),
-					'profession'   => $billing_job,
-					'vat_number'   => $billing_vat,
-					'tax_office'   => $billing_tax_office,
-					'telephone'    => $order->get_billing_phone(),
-					'mobile'       => $order->get_billing_phone(),
-					'email'        => $order->get_billing_email(),
-					'street'       => str_replace( '  ', ' ', preg_replace( '/\d+/', '', $order->get_billing_address_1() ) ) . ( ! empty( $order->get_billing_address_2() ) ? ', ' . $order->get_billing_address_2() : '' ),
-					'number'       => intval( ( preg_replace( '/[^0-9]/', '', $order->get_billing_address_1() ) ? preg_replace( '/[^0-9]/', '', $order->get_billing_address_1() ) : 0 ) ),
-					'city'         => $order->get_billing_city(),
-					'zip_code'     => $order->get_billing_postcode(),
-					'country'      => $order->get_billing_country(),
-				)
-			);
-
-			if ( empty( $billing_vat ) ) {
-				unset( $contact_args['vat_number'] );
-			}
-
-			$log = array( '----------------- NEW CONTACT -----------------', $contact_args );
-			OxygenWooSettings::debug( $log );
-
-			$contact_args['is_supplier'] = false;
-
-			$contact = json_decode( OxygenApi::add_contact( $contact_args ), true );
-
-			if ( is_array( $contact ) && isset( $contact['id'] ) ) {
-
-				if ( $customer ) {
-					update_user_meta( $customer->ID, 'oxygen_id', $contact['id'] );
-				}
-				$oxygen_customer_id = $contact['id'];
-
-			} else {
-
-				$errors = array();
-
-				foreach ( $contact['errors'] as $error ) {
-
-					$errors[] = implode( ',', $error );
-
-				}
-
-				WC_Admin_Notices::add_custom_notice( 'oxygen_contact_error', '<p>' . __( 'Could not create contact', 'oxygen' ) . ' | ' . implode( ',', $errors ) . '</p>' );
-
-				return false;
 			}
 		}
 
@@ -808,15 +816,20 @@ class OxygenOrder {
             $product_variation_id = $item['variation_id'];
 
             /* fix variation code sku if exist else use parent -- if there isn't variation product sku in app pelatologio everything is null */
-            if ( isset( $product_variation_id ) && !is_array( $product_variation_id ) && !is_object( $product_variation_id ) ) {
+            /* ---SOS--- if the SKU !== product_code_pelatologio (maybe wrong), there is any check for now */
+            if ( !empty( $product_variation_id ) && $product_variation_id !== 0) {
                 $item_product = wc_get_product( $product_variation_id );
+                $log = array( '----------------- item with variation id-----------------', json_encode( $item_product ) );
+                OxygenWooSettings::debug( $log, 'debug' );
             } else {
                 $item_product = wc_get_product( $item->get_product_id() );
+                $log = array( '----------------- item without variation -----------------', json_encode( $item_product ));
+                OxygenWooSettings::debug( $log, 'debug' );
             }
 
 			$args['items'][] = array(
-				'code'                           => ( ! empty( $item_product ) ? $item_product->get_sku() : '' ),
-				'description'                    => $item->get_name(),
+				'code'                           => $item_product->get_sku(),
+				'description'                    => strip_tags($item->get_name()), /* strip any HTML tags */
 				'quantity'                       => $item->get_quantity(),
 				'unit_net_value'                 => round( ( $item->get_total() / $item->get_quantity() ), 2 ),
 				'tax_id'                         => $oxygen_taxes[ $rate_id ],
@@ -938,7 +951,7 @@ class OxygenOrder {
 
 			$result = OxygenApi::add_invoice( $args );
 
-            $log = array( '----------------- Oxygen invoice created for order ' . $order_id . ' -----------------', $result, $order_id );
+            $log = array( '----------------- Oxygen invoice creating for order ' . $order_id . ' -----------------', $result, $order_id );
 			OxygenWooSettings::debug( $log, 'info' );
 		}
 
@@ -1071,6 +1084,16 @@ class OxygenOrder {
 
 		$order = wc_get_order( $order_id );
 
+        if ( ! $order_id ) {
+            OxygenWooSettings::debug( 'Invalid order ID' );
+            return false;
+        }else{
+            OxygenWooSettings::debug( array('order id is ' . $order_id) );
+        }
+
+        $log = array( '----------------- billing invoice is -----------------', $order->get_meta( '_billing_invoice', true ));
+        OxygenWooSettings::debug( $log );
+
 		if ( 'yes' === get_option( 'oxygen_self_fields' ) ) {
 
 			$billing_vat        = $order->get_meta( '_billing_vat', true );
@@ -1079,6 +1102,8 @@ class OxygenOrder {
 			$billing_invoice    = $order->get_meta( '_billing_invoice', true );
 			$billing_company    = $order->get_billing_company();
 
+            $log = array( '----------------- SEC billing invoice is -----------------', $billing_invoice);
+            OxygenWooSettings::debug( $log );
 		} else {
 
 			$oxygen_vat_metakey           = get_option( 'oxygen_vat_metakey' );
@@ -1091,6 +1116,9 @@ class OxygenOrder {
 			$billing_tax_office = $order->get_meta( $oxygen_tax_office, true );
 			$billing_invoice    = $order->get_meta( $oxygen_issue_invoice_metakey, true );
 			$billing_company    = $order->get_billing_company();
+
+            $log = array( '----------------- THIRD billing invoice is -----------------', $billing_invoice);
+            OxygenWooSettings::debug( $log );
 		}
 
 		if ( empty( $billing_vat ) ) {
@@ -1106,7 +1134,10 @@ class OxygenOrder {
 			$billing_invoice = $order->get_meta( 'billing_invoice', true );
 		}
 
-		if ( ! empty( $billing_vat ) && ! empty( $billing_job ) && ! empty( $billing_invoice ) && ! empty( $billing_company ) ) {
+        $log = array( '----------------- FOURTH billing invoice is -----------------', $billing_invoice);
+        OxygenWooSettings::debug( $log );
+
+		if ( $billing_invoice == 1 && ! empty( $billing_vat ) && ! empty( $billing_job ) && ! empty( $billing_invoice ) && ! empty( $billing_company ) ) {
 
 			$info = array(
 				'billing_vat'        => $billing_vat,
@@ -1115,27 +1146,121 @@ class OxygenOrder {
 				'billing_invoice'    => $billing_invoice,
 				'billing_company'    => $billing_company,
 			);
+
+            $log = array( '----------------- TPDA OR TPY -----------------', $info );
+            OxygenWooSettings::debug( $log );
+
 			return $info;
 
 		} else {
 
-			$info = array(
-				'billing_vat'        => $billing_vat,
-				'billing_job'        => $billing_job,
-				'billing_tax_office' => $billing_tax_office,
-				'billing_invoice'    => $billing_invoice,
-				'billing_company'    => $billing_company,
-			);
+            if($billing_invoice == 0 || $billing_invoice == ''){
+                $info = array(
+                    'billing_vat'        => '',
+                    'billing_job'        => '',
+                    'billing_tax_office' => '',
+                    'billing_invoice'    => 0,
+                    'billing_company'    => '',
+                );
 
-			if ( empty( $billing_vat ) || empty( $billing_job ) || empty( $billing_tax_office ) || empty( $billing_invoice ) || empty( $billing_company ) ) {
+                $log = array( '----------------- ALP OR APY -----------------', $info );
+                OxygenWooSettings::debug( $log );
 
-				$log = array( '----------------- Missing VAT info -----------------', $info );
-				OxygenWooSettings::debug( $log );
-			}
+                return $info;
+            }else{
+                $info = array(
+                    'billing_vat'        => $billing_vat,
+                    'billing_job'        => $billing_job,
+                    'billing_tax_office' => $billing_tax_office,
+                    'billing_invoice'    => $billing_invoice,
+                    'billing_company'    => $billing_company,
+                );
+
+                if ( empty( $billing_vat ) || empty( $billing_job ) || empty( $billing_tax_office ) || empty( $billing_invoice ) || empty( $billing_company ) ) {
+
+                    $log = array( '----------------- Missing VAT info -----------------', $info );
+                    OxygenWooSettings::debug( $log );
+                }
+            }
 		}
 
 		return false;
 	}
+
+    /**
+     *  Create new contact
+     *
+     *  @param object $order
+     *  @param array|bool $get_billing_vat_info
+     *  @return array|boolean
+     */
+    public static function create_new_contact( object $order , array|bool $get_billing_vat_info): bool|array
+    {
+
+        /* TODO CREATE NEW CONTACT */
+        $billing_invoice = get_post_meta( $order->get_id(), '_billing_invoice', true );
+        $billing_vat        = false;
+        $billing_job        = false;
+        $billing_tax_office = false;
+        $customer_type      = 1;
+
+        if ( $get_billing_vat_info ) {
+
+            $billing_vat        = $get_billing_vat_info['billing_vat'];
+            $billing_job        = $get_billing_vat_info['billing_job'];
+            $billing_tax_office = $get_billing_vat_info['billing_tax_office'];
+            $billing_invoice    = $get_billing_vat_info['billing_invoice'];
+
+            // set customer type to 2 ONLY if all values are set.
+            if ( false !== $billing_vat && ! empty( $order->get_billing_company() ) ) {
+                $customer_type = 2;
+            }
+        }
+
+        $contact_args = array_filter(
+            array(
+                'code'         => '',
+                'type'         => $customer_type,
+                'is_client'    => true,
+                'name'         => $order->get_billing_first_name(),
+                'surname'      => $order->get_billing_last_name(),
+                'company_name' => $billing_invoice === '1' ? $order->get_billing_company() : '',
+                'profession'   => $billing_job,
+                'vat_number'   => $billing_vat,
+                'tax_office'   => $billing_tax_office,
+                'telephone'    => $order->get_billing_phone(),
+                'mobile'       => $order->get_billing_phone(),
+                'email'        => $order->get_billing_email(),
+                'street'       => str_replace( '  ', ' ', preg_replace( '/\d+/', '', $order->get_billing_address_1() ) ) . ( ! empty( $order->get_billing_address_2() ) ? ', ' . $order->get_billing_address_2() : '' ),
+                'number'       => intval( ( preg_replace( '/[^0-9]/', '', $order->get_billing_address_1() ) ? preg_replace( '/[^0-9]/', '', $order->get_billing_address_1() ) : 0 ) ),
+                'city'         => $order->get_billing_city(),
+                'zip_code'     => $order->get_billing_postcode(),
+                'country'      => $order->get_billing_country(),
+            )
+        );
+
+        if ( empty( $billing_vat ) ) {
+            unset( $contact_args['vat_number'] );
+        }
+
+        $log = array( '----------------- NEW CONTACT -----------------', $contact_args );
+        OxygenWooSettings::debug( $log );
+
+        $contact_args['is_supplier'] = false;
+        $contact =  json_decode(OxygenApi::add_contact( $contact_args ) ,true);
+
+        $log = array( '----------------- CONTACT IS -----------------', $contact );
+        OxygenWooSettings::debug( $log );
+
+        if ( !is_array( $contact ) || !isset( $contact['id'] ) ) {
+
+            WC_Admin_Notices::add_custom_notice( 'oxygen_contact_error', '<p>' . __( 'Could not create contact', 'oxygen' ).'</p>' );
+            return false;
+        }
+
+        return $contact;
+
+    }
 
 	/**
 	 *  Create customer billing address extra fields.
@@ -1498,6 +1623,9 @@ class OxygenOrder {
 
 		$get_billing_vat_info = self::get_billing_vat_info( $order_id );
 
+        $log = array( '----------------- on order create -----------------', json_encode($get_billing_vat_info) );
+        OxygenWooSettings::debug( $log );
+
 		if ( false !== $get_billing_vat_info && ! empty( $order->get_billing_company() ) && ! empty( $oxygen_default_invoice_doctype ) ) {
 
 			$order->update_meta_data( '_oxygen_payment_note_type', $oxygen_default_receipt_doctype );
@@ -1836,6 +1964,18 @@ function check_invoice_fields() {
 
         }
     }
+}
+
+/* save check option for invoice or not --- using in oxygen payments */
+add_action('woocommerce_checkout_update_order_meta', 'save_billing_invoice_meta');
+function save_billing_invoice_meta($order_id) {
+    // Check if the billing_invoice field is set
+    if (isset($_POST['billing_invoice'])) {
+        update_post_meta($order_id, '_billing_invoice', '1'); // Save as 'yes' if checked
+    } else {
+        update_post_meta($order_id, '_billing_invoice', '0'); // Save as 'no' if not checked
+    }
+
 }
 
 

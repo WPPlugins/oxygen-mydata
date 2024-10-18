@@ -6,7 +6,7 @@
  * Author URI: https://pelatologio.gr/
  * Text Domain: oxygen
  * Domain Path: /languages/
- * Version: 1.0.22
+ * Version: 1.0.23
  * Requires at least: 5.5
  * Tested up to: 6.6.2
  * WC requires at least: 4.7
@@ -108,17 +108,22 @@ jQuery( document ).ready(
 
 				if ($('#billing_vat_field').length > 0) {
 
+					$('#billing_vat').attr("value",'');
 					$('#billing_vat_field').hide();
 				}
 				if ($('#billing_job_field').length > 0) {
 
+					$('#billing_job').attr("value",'');
 					$('#billing_job_field').hide();
 				}
 				if ($('#billing_tax_office_field').length > 0) {
 
+					$('#billing_tax_office').attr("value",'');
 					$('#billing_tax_office_field').hide();
 				}
 				if ($('#billing_company_field').length > 0) {
+
+					$('#billing_company').attr("value",'');
 					$('#billing_company_field label abbr').remove();
 					$('#billing_company_field label').append(optional_html.clone());
 				}
@@ -128,39 +133,6 @@ jQuery( document ).ready(
 			}
 		}
 
-		// function maybe_display_vat_fields( $show )
-		// {
-		//
-		// 	if ($show == true ) {
-		//
-		// 		if ($( '#billing_vat_field' ).length > 0 ) {
-		//
-		// 				$( '#billing_vat_field' ).show();
-		// 		}
-		// 		if ($( '#billing_job_field' ).length > 0 ) {
-		//
-		// 				$( '#billing_job_field' ).show();
-		// 		}
-		// 		if ($( '#billing_tax_office_field' ).length > 0 ) {
-		//
-		// 					$( '#billing_tax_office_field' ).show();
-		// 		}
-		// 	} else {
-		//
-		// 		if ($( '#billing_vat_field' ).length > 0 ) {
-		//
-		// 			$( '#billing_vat_field' ).hide();
-		// 		}
-		// 		if ($( '#billing_job_field' ).length > 0 ) {
-		//
-		// 			$( '#billing_job_field' ).hide();
-		// 		}
-		// 		if ($( '#billing_tax_office_field' ).length > 0 ) {
-		//
-		// 			$( '#billing_tax_office_field' ).hide();
-		// 		}
-		// 	}
-		// }
 
 	}
 );

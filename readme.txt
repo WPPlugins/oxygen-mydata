@@ -8,8 +8,8 @@ Requires at least: 5.5
 Tested up to: 6.6.2
 WC requires at least: 4.7
 WC tested up to: 9.3.3
-Version: 1.0.22
-Stable tag: 1.0.22
+Version: 1.0.23
+Stable tag: 1.0.23
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -93,6 +93,15 @@ Yes. An Oxygen tech support specialist can be connected through a remote desktop
 14.Oxygen Payment Modal Apple Devices
 
 == Changelog ==
+
+= 1.0.23 =
+* Add new option about oxygen payments order status (after successful payment)
+* Fixed SKU codes on variations products (product codes in app have to be the same with Woocommerce SKU)
+* Fixed on auto creation checkout fields checkbox is checked then hide the rest fields vat, tax office etc oxygen settings
+* Add download button in oxygen settings tab admin for system report latest oxygen log file
+* Add download in oxygen settings tab admin for plugin's settings
+* Fixed contacts creation during creation of invoice
+* Fixed bug in oxygen payments ( print error message on oxygen log file )
 
 = 1.0.22 =
 * Fixed debug log oxygen payments

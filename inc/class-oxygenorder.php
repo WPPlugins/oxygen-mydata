@@ -1194,7 +1194,7 @@ class OxygenOrder {
      *  @param array|bool $get_billing_vat_info
      *  @return array|boolean
      */
-    public static function create_new_contact( object $order , array|bool $get_billing_vat_info): bool|array
+    public static function create_new_contact( object $order , $get_billing_vat_info)
     {
 
         /* TODO CREATE NEW CONTACT */

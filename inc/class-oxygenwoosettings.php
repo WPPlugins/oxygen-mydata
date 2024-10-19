@@ -1367,7 +1367,7 @@ class OxygenWooSettings {
 		}
 	}
 
-    public static function retrieve_oxygen_settings(): bool|string
+    public static function retrieve_oxygen_settings()
     {
         // Retrieve the settings
         $settings = array(

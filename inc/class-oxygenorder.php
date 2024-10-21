@@ -252,7 +252,7 @@ class OxygenOrder {
 				}
 				?>
 					<strong><a href="<?php echo esc_url( $invoice_data['iview_url'] ); ?>" target="_blank"><?php echo esc_html( $invoice_data['sequence'] ) . esc_html( $invoice_data['number'] ); ?></a></strong>
-				</p>				
+				</p>
 			</div>
 			<?php
 		} else {
@@ -288,7 +288,7 @@ class OxygenOrder {
 					</p>
 			</div>
 			<script>
-			jQuery( document ).ready( function($) {			
+			jQuery( document ).ready( function($) {
 
 				if ( $('#_oxygen_payment_note_type').length > 0 ) {
 
@@ -676,8 +676,12 @@ class OxygenOrder {
                     OxygenWooSettings::debug( array("------- NOT INVOICE in else contact vat data are filled -------- " . $oxygen_customer_id));
                 }
 
-            }else if(!$checkout_email){
+            }else if(empty($checkout_email)){
                 OxygenWooSettings::debug( array("------- empty email on checkout -------- "));
+
+	            $new_contact = self::create_new_contact($order, $get_billing_vat_info);
+	            $oxygen_customer_id = $new_contact['id'];
+	            OxygenWooSettings::debug( array("------- NOT INVOICE new customer id is -------- " . $oxygen_customer_id));
             }
 
         }else if('notice' === $notetype){
@@ -722,7 +726,15 @@ class OxygenOrder {
                         }
                         OxygenWooSettings::debug( array("------- NOTICE GET CONTACT ID FROM EMAIL OR VAT -------- " . $oxygen_customer_id));
                     }
+
+                }else if(empty($checkout_email)){
+	                OxygenWooSettings::debug( array("------- notice empty email on checkout -------- "));
+
+	                $new_contact = self::create_new_contact($order, $get_billing_vat_info);
+	                $oxygen_customer_id = $new_contact['id'];
+	                OxygenWooSettings::debug( array("------- NOTICE new customer id is -------- " . $oxygen_customer_id));
                 }
+
             }else{
 
                 $contact_by_email = OxygenApi::get_contact_by_email($checkout_email); /* psaxnw epafh mesw api me email */
@@ -1602,8 +1614,8 @@ class OxygenOrder {
 					?>
 					<div>
 						<p>
-						<a href="<?php echo esc_url( $invoice_data['iview_url'] ); ?>" target="_blank"><span class="dashicons dashicons-search"></span> <?php esc_html_e( 'View Invoice', 'oxygen' ); ?></a> / 
-						<a href="<?php echo esc_url( $pdf ); ?>" target="_blank"><span class="dashicons dashicons-pdf"></span> <?php esc_html_e( 'PDF Download', 'oxygen' ); ?></a> / 
+						<a href="<?php echo esc_url( $invoice_data['iview_url'] ); ?>" target="_blank"><span class="dashicons dashicons-search"></span> <?php esc_html_e( 'View Invoice', 'oxygen' ); ?></a> /
+						<a href="<?php echo esc_url( $pdf ); ?>" target="_blank"><span class="dashicons dashicons-pdf"></span> <?php esc_html_e( 'PDF Download', 'oxygen' ); ?></a> /
 						<?php echo '#<a href="' . esc_url( $invoice_data['iview_url'] ) . '" target="_blank">' . esc_html( $invoice_data['sequence'] . $invoice_data['number'] ) . '</a></strong>'; ?><br />
 						<?php
 						if ( 'apy' === $note_type ) {

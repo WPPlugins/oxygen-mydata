@@ -426,7 +426,6 @@ function process_customer_data( $order ): string
 
             if( empty($contact_by_vat['data'])){
 
-                /* TODO CREATE NEW CONTACT WITH BILLING EMAIL AND VAT AND MAKE THE REST */
                 $new_contact = OxygenOrder::create_new_contact($order, $get_billing_vat_info);
                 $oxygen_customer_id = $new_contact['id'];
 
@@ -442,7 +441,6 @@ function process_customer_data( $order ): string
 
             }else { /* contact vat data are filled AND checkout email same with vat email */
 
-                /* TODO MAKE REST WITH THAT CONTACT AND VAT OF CHECKOUT FIELD $checkout_vat */
                 $oxygen_customer_id =  $contact_by_vat['data'][0]['id'];
                 OxygenWooSettings::debug( array('------- in else contact vat data are filled -------- ' . $oxygen_customer_id));
             }
@@ -461,19 +459,22 @@ function process_customer_data( $order ): string
                 $contact_by_email = OxygenApi::get_contact_by_email($checkout_email);
 
                 if (empty($contact_by_email['data'])) {
-                    /* TODO CREATE NEW CONTACT WITH BILLING EMAIL AND VAT AND MAKE THE REST */
                     $new_contact = OxygenOrder::create_new_contact($order, $get_billing_vat_info);
                     $oxygen_customer_id = $new_contact['id'];
                     OxygenWooSettings::debug(
                         array("------- NOT INVOICE new customer id is -------- " . $oxygen_customer_id)
                     );
                 } else {
-                    /* TODO MAKE REST WITH THAT CONTACT AND VAT OF CHECKOUT FIELD $checkout_vat */
                     $oxygen_customer_id = $contact_by_email['data'][0]['id'];
                     OxygenWooSettings::debug(
                         array("------- NOT INVOICE in else contact vat data are filled -------- " . $oxygen_customer_id)
                     );
                 }
+            }else{
+
+	            $new_contact = OxygenOrder::create_new_contact($order, $get_billing_vat_info);
+	            $oxygen_customer_id = $new_contact['id'];
+	            OxygenWooSettings::debug( array("------- ALP OR APY OXYGEN PAYMETNS NEW CONTACT "));
             }
         }
     }

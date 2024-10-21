@@ -8,8 +8,8 @@ Requires at least: 5.5
 Tested up to: 6.6.2
 WC requires at least: 4.7
 WC tested up to: 9.3.3
-Version: 1.0.25
-Stable tag: 1.0.25
+Version: 1.0.26
+Stable tag: 1.0.26
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -93,6 +93,9 @@ Yes. An Oxygen tech support specialist can be connected through a remote desktop
 14.Oxygen Payment Modal Apple Devices
 
 == Changelog ==
+
+= 1.0.26 =
+* Add create new contact for empty email (on checkout)
 
 = 1.0.25 =
 * Add extra checks for billing invoice checkbox and add contact on creating invoice/notice ( oxygen log file )

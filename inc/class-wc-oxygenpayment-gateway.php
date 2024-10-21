@@ -63,6 +63,7 @@ function init_oxygen_payment_gateway() {
 						$api_url = 'https://api.oxygen.gr/v1';
 					} else {
                         $api_url = 'https://sandbox-api.oxygen.gr/v1';
+//                        $api_url = 'http://api.pelatologio.test/v1';
 
                     }
 					$endpoint = $api_url . '/oxygen-payments';
@@ -346,6 +347,8 @@ function return_api_url_by_status() {
 		$api_url = 'https://api.oxygen.gr/v1';
 	} else {
         $api_url = 'https://sandbox-api.oxygen.gr/v1';
+//        $api_url = 'http://api.pelatologio.test/v1';
+
     }
 
 	return $api_url;

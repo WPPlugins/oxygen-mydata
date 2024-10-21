@@ -6,7 +6,7 @@
  * Author URI: https://pelatologio.gr/
  * Text Domain: oxygen
  * Domain Path: /languages/
- * Version: 1.0.24
+ * Version: 1.0.25
  * Requires at least: 5.5
  * Tested up to: 6.6.2
  * WC requires at least: 4.7
@@ -83,6 +83,8 @@ jQuery( document ).ready(
 
 			if ($show == true) {
 
+				$( 'input#billing_invoice' ).attr("value" , '1');
+
 				if ($('#billing_vat_field').length > 0) {
 
 					$('#billing_vat_field').show();
@@ -101,10 +103,12 @@ jQuery( document ).ready(
 				}
 
 				setTimeout(function () {
-					$('#billing_company_field').fadeIn();
-				}, 200);
+					$('#billing_company_field').show();
+				}, 100);
 
 			} else {
+
+				$( 'input#billing_invoice' ).attr("value" , '0');
 
 				if ($('#billing_vat_field').length > 0) {
 
@@ -128,8 +132,8 @@ jQuery( document ).ready(
 					$('#billing_company_field label').append(optional_html.clone());
 				}
 				setTimeout(function () {
-					$('#billing_company_field').fadeOut();
-				}, 200);
+					$('#billing_company_field').hide();
+				}, 100);
 			}
 		}
 

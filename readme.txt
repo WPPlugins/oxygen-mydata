@@ -8,8 +8,8 @@ Requires at least: 5.5
 Tested up to: 6.6.2
 WC requires at least: 4.7
 WC tested up to: 9.3.3
-Version: 1.0.24
-Stable tag: 1.0.24
+Version: 1.0.25
+Stable tag: 1.0.25
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -93,6 +93,10 @@ Yes. An Oxygen tech support specialist can be connected through a remote desktop
 14.Oxygen Payment Modal Apple Devices
 
 == Changelog ==
+
+= 1.0.25 =
+* Add extra checks for billing invoice checkbox and add contact on creating invoice/notice ( oxygen log file )
+* Add a language option in oxygen settings panel , in order to select  of invoice/notice according to eshop language
 
 = 1.0.24 =
 * Fixed bug bool|string return type for php < 7.4

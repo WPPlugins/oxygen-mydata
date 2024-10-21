@@ -381,6 +381,10 @@ msgstr "Θα γίνει επισύναψη του εγγράφου στο email 
 msgid "Invoice/Receipt Language"
 msgstr "Γλώσσα παραστατικού"
 
+#: inc/class-oxygenwoosettings.php:354
+msgid "Use order's language"
+msgstr "Χρησιμοποιήστε τη γλώσσα της παραγγελίας"
+
 #: inc/class-oxygenwoosettings.php:357
 msgid "Greek"
 msgstr "Ελληνικά"

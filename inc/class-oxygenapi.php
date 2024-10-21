@@ -85,6 +85,7 @@ class OxygenApi {
 		} else {
 
 			self::$api_url = 'https://sandbox-api.oxygen.gr/v1';
+//            self::$api_url = 'http://api.pelatologio.test/v1';
 
         }
 
@@ -205,10 +206,15 @@ class OxygenApi {
 	 *  Oxygen API single contact request by email.
 	 *
 	 *  @param string $email Oxygen API email string.
-	 *  @return array The API response.
+	 *  @return array|bool The API response.
 	 */
 	public static function get_contact_by_email( $email ) {
 
+        if(empty($email)){
+
+            OxygenWooSettings::debug( array("------- empty email in get_contact_by_email -------- " . $email));
+            return false;
+        }
 		$url  = self::$api_url . '/contacts?email=' . $email;
 		$args = array(
 			'headers' => self::$api_headers,
@@ -285,6 +291,9 @@ class OxygenApi {
 	 */
 	public static function add_contact( $contact_args ) {
 
+        $log = array( '----------------- CONTACT ARGS ARE -----------------', $contact_args );
+        OxygenWooSettings::debug( $log );
+
 		$url  = self::$api_url . '/contacts';
 		$args = array(
 			'body'    => $contact_args,
@@ -292,6 +301,9 @@ class OxygenApi {
 		);
 
 		$result = wp_remote_post( $url, $args );
+
+        $log = array( '----------------result of add_contact -------------', $contact_args,$result );
+        OxygenWooSettings::debug( $log );
 
 		if ( is_a( $result, 'WP_Error' ) ) {
 
@@ -323,6 +335,9 @@ class OxygenApi {
 
 		$result = wp_remote_post( $url, $args );
 
+        $log = array( '------------ result of add_invoice --------------', $args, $result );
+        OxygenWooSettings::debug( $log, 'debug' );
+
 		if ( is_a( $result, 'WP_Error' ) ) {
 
 			return $result;
@@ -352,6 +367,9 @@ class OxygenApi {
 		);
 
 		$result = wp_remote_post( $url, $args );
+
+        $log = array( '------------ result of add_notice --------------', $args, $result );
+        OxygenWooSettings::debug( $log, 'debug' );
 
 		if ( is_a( $result, 'WP_Error' ) ) {
 

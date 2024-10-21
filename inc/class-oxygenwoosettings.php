@@ -359,6 +359,7 @@ class OxygenWooSettings {
 			'options' => array(
 				'EL' => __( 'Greek', 'oxygen' ),
 				'EN' => __( 'English', 'oxygen' ),
+                'order_lang' => __( 'Use order\'s language', 'oxygen' ),
 			),
 			'desc'    => __( 'Select the language of your invoices or receipts.', 'oxygen' ),
 		);

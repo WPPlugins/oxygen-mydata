@@ -676,7 +676,10 @@ class OxygenOrder {
                     OxygenWooSettings::debug( array("------- NOT INVOICE in else contact vat data are filled -------- " . $oxygen_customer_id));
                 }
 
+            }else if(!$checkout_email){
+                OxygenWooSettings::debug( array("------- empty email on checkout -------- "));
             }
+
         }else if('notice' === $notetype){
 
             OxygenWooSettings::debug( array("------- you asked to create a NOTICE  -------- ") );
@@ -751,7 +754,19 @@ class OxygenOrder {
 			}
 		}
 
-		if ( 'notice' === $notetype ) {
+        /* check if order's language is checked on settings then print invoice in order's language , else on selected lang */
+        $wc_order_language = get_locale();
+        $language_to_print  = get_option( 'oxygen_language' );
+
+        if($language_to_print  === 'order_lang'){
+            if($wc_order_language === 'el'){
+                $language_to_print = 'EL';
+            }else{
+                $language_to_print = 'EN';
+            }
+        }
+
+        if ( 'notice' === $notetype ) {
 
 			$doc_key = 'notice';
 
@@ -762,12 +777,16 @@ class OxygenOrder {
 					'expire_date'           => wp_date( 'Y-m-d', strtotime( '+1 month' ) ),
 					'contact_id'            => $oxygen_customer_id,
 					'is_paid'               => ( OxygenWooSettings::get_option( 'oxygen_is_paid' ) === 'yes' ? true : false ),
-					'language'              => ( OxygenWooSettings::get_option( 'oxygen_language' ) === 'EN' ? 'EN' : 'EL' ),
+					'language'              => $language_to_print,
 					'logo_id'               => ( ! empty( OxygenWooSettings::get_option( 'oxygen_logo' ) ) ? OxygenWooSettings::get_option( 'oxygen_logo' ) : OxygenWooSettings::get_default_logo_id() ),
 					/* translators: %s: order ID string */
 					'infobox'               => sprintf( __( 'Order No %s', 'oxygen' ), $order_id ),
 				)
 			);
+
+
+            $log = array( '----------------- if customer id is ' . $oxygen_customer_id . ' -----------------');
+            OxygenWooSettings::debug( $log, 'info' );
 
 		} else {
 
@@ -780,12 +799,16 @@ class OxygenOrder {
 					'payment_method_id'     => $payment_methods[ $order->get_payment_method() ],
 					'contact_id'            => $oxygen_customer_id,
 					'is_paid'               => ( OxygenWooSettings::get_option( 'oxygen_is_paid' ) === 'yes' ? true : false ),
-					'language'              => ( OxygenWooSettings::get_option( 'oxygen_language' ) === 'EN' ? 'EN' : 'EL' ),
+					'language'              => $language_to_print,
 					'logo_id'               => ( ! empty( OxygenWooSettings::get_option( 'oxygen_logo' ) ) ? OxygenWooSettings::get_option( 'oxygen_logo' ) : OxygenWooSettings::get_default_logo_id() ),
 					/* translators: %s: order ID string */
 					'infobox'               => sprintf( __( 'Order No %s', 'oxygen' ), $order_id ),
 				)
 			);
+
+
+            $log = array( '-----------------else customer id is ' . $oxygen_customer_id . ' -----------------');
+            OxygenWooSettings::debug( $log, 'info' );
 		}
 
 		$oxygen_taxes = get_option( 'oxygen_taxes' );
@@ -953,6 +976,7 @@ class OxygenOrder {
 
             $log = array( '----------------- Oxygen invoice creating for order ' . $order_id . ' -----------------', $result, $order_id );
 			OxygenWooSettings::debug( $log, 'info' );
+
 		}
 
 		if ( ! array( $result ) ) {
@@ -1102,8 +1126,6 @@ class OxygenOrder {
 			$billing_invoice    = $order->get_meta( '_billing_invoice', true );
 			$billing_company    = $order->get_billing_company();
 
-            $log = array( '----------------- SEC billing invoice is -----------------', $billing_invoice);
-            OxygenWooSettings::debug( $log );
 		} else {
 
 			$oxygen_vat_metakey           = get_option( 'oxygen_vat_metakey' );
@@ -1117,8 +1139,6 @@ class OxygenOrder {
 			$billing_invoice    = $order->get_meta( $oxygen_issue_invoice_metakey, true );
 			$billing_company    = $order->get_billing_company();
 
-            $log = array( '----------------- THIRD billing invoice is -----------------', $billing_invoice);
-            OxygenWooSettings::debug( $log );
 		}
 
 		if ( empty( $billing_vat ) ) {
@@ -1133,9 +1153,6 @@ class OxygenOrder {
 		if ( empty( $billing_invoice ) ) {
 			$billing_invoice = $order->get_meta( 'billing_invoice', true );
 		}
-
-        $log = array( '----------------- FOURTH billing invoice is -----------------', $billing_invoice);
-        OxygenWooSettings::debug( $log );
 
 		if ( $billing_invoice == 1 && ! empty( $billing_vat ) && ! empty( $billing_job ) && ! empty( $billing_invoice ) && ! empty( $billing_company ) ) {
 
@@ -1197,6 +1214,9 @@ class OxygenOrder {
     public static function create_new_contact( object $order , $get_billing_vat_info)
     {
 
+        $log = array( '----------------- START CREATING NEW CONTACT -----------------' );
+        OxygenWooSettings::debug( $log );
+
         /* TODO CREATE NEW CONTACT */
         $billing_invoice = get_post_meta( $order->get_id(), '_billing_invoice', true );
         $billing_vat        = false;
@@ -1212,7 +1232,10 @@ class OxygenOrder {
             $billing_invoice    = $get_billing_vat_info['billing_invoice'];
 
             // set customer type to 2 ONLY if all values are set.
-            if ( false !== $billing_vat && ! empty( $order->get_billing_company() ) ) {
+            if ( !empty($billing_vat) && !empty( $order->get_billing_company() ) ) {
+
+                $log = array( '---- billing vat & billing company is ----',$billing_vat ,$order->get_billing_company());
+                OxygenWooSettings::debug( $log );
                 $customer_type = 2;
             }
         }
@@ -1970,10 +1993,14 @@ function check_invoice_fields() {
 add_action('woocommerce_checkout_update_order_meta', 'save_billing_invoice_meta');
 function save_billing_invoice_meta($order_id) {
     // Check if the billing_invoice field is set
-    if (isset($_POST['billing_invoice'])) {
+    if (isset($_POST['billing_invoice']) && $_POST['billing_invoice'] === '1') {
         update_post_meta($order_id, '_billing_invoice', '1'); // Save as 'yes' if checked
+        $log = array( '------------ if billing invoice checkbox updated --------------', $order_id . ' '.get_post_meta( $order_id, '_billing_invoice', true ) );
+        OxygenWooSettings::debug( $log );
     } else {
         update_post_meta($order_id, '_billing_invoice', '0'); // Save as 'no' if not checked
+        $log = array( '------------ else billing invoice checkbox updated -------------', $order_id . ' '. get_post_meta( $order_id, '_billing_invoice', true ));
+        OxygenWooSettings::debug( $log );
     }
 
 }

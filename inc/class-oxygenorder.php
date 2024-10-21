@@ -623,7 +623,7 @@ class OxygenOrder {
             $checkout_email = $order->get_billing_email();
             $checkout_vat = $get_billing_vat_info['billing_vat'];
 
-            if( !empty($checkout_vat) && !empty($checkout_email)){
+            if( !empty($checkout_vat)){
 
                 $contact_by_vat = OxygenApi::get_contact_by_vat($checkout_vat);
 
@@ -635,7 +635,7 @@ class OxygenOrder {
 
                     OxygenWooSettings::debug( array('new customer id is ONE'));
 
-                }else if($checkout_email !== $contact_by_vat['data'][0]['email'] && $checkout_vat !== $contact_by_vat['data'][0]['vat_number']) {
+                }else if(!empty($checkout_email) && $checkout_email !== $contact_by_vat['data'][0]['email'] && $checkout_vat !== $contact_by_vat['data'][0]['vat_number']) {
                     /* otan to email sto checkout einai allo apo to email tou afm poy xrhsimopoieitai gia th ekdosh na dhmiourgei neo xrhsth */
 
                     $new_contact = self::create_new_contact($order, $get_billing_vat_info);
@@ -649,8 +649,8 @@ class OxygenOrder {
                     $oxygen_customer_id =  $contact_by_vat['data'][0]['id'];
                     OxygenWooSettings::debug( array('------- in else contact vat data are filled -------- ' . $oxygen_customer_id));
                 }
-
             }
+
         }else if('invoice' === $notetype && ($doc_key === 'alp' || $doc_key === 'apy') ){
 
             OxygenWooSettings::debug(array( "------- you asked to create an ALP OR APY -------- " ));

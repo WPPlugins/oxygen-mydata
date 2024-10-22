@@ -1,9 +1,9 @@
 @font-face {
 	font-family: 'OpenSans';
-	src: url('fonts/OpenSans-Regular.ttf') format('truetype');
+	src: url('../../../../wordpress_plus_payments/wordpress/wp-content/plugins/oxygen-woocommerce-plugin/assets/fonts/OpenSans-Regular.ttf') format('truetype');
 }
 
-.modal	{
+.my_modal	{
 	font-family: 'OpenSans', sans-serif;
 }
 
@@ -34,7 +34,7 @@
 	max-height: 612px;
 }
 
-#openOxyPayment .modal-body{
+#openOxyPayment .my_modal-body{
 	display:flex;
 	max-height: 612px;
 }
@@ -240,4 +240,9 @@
 
 .wc_payment_method.payment_method_oxygen_payment > label > img{
 	margin-left:20px;
+}
+
+/* this hides oxygen payment from Σελίδα πληρωμής πελάτη , if clicked from admin edit order page */
+form#order_review .wc_payment_method.payment_method_oxygen_payment{
+	display: none!important;
 }

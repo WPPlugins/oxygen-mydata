@@ -582,6 +582,14 @@ msgstr "Οδηγίες για το πώς να πληρώσετε μέσω Oxyge
 msgid "Enable Oxygen Payments plugin for processing online card payments."
 msgstr "Ενεργοποίηση Oxygen Payments plugin για την online χρέωση κάρτας."
 
+#: inc/class-wc-oxygenpayment-gateway.php:279
+msgid "Order's Number:"
+msgstr "Αρ. Παραγγελίας:"
+
+#: inc/class-wc-oxygenpayment-gateway.php:282
+msgid "Total"
+msgstr "Σύνολο"
+
 #. Plugin Name of the plugin/theme
 msgid "Oxygen MyData"
 msgstr "Oxygen MyData"

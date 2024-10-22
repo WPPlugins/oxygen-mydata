@@ -16,7 +16,7 @@
  */
 
 $active_plugins = (array) get_option( 'active_plugins', array() );
-	/* if woocommerce is disabled not run this code for payment */
+/* if woocommerce is disabled not run this code for payment */
 if ( ! in_array( 'woocommerce/woocommerce.php', $active_plugins ) ) {
 	return;
 }
@@ -57,15 +57,15 @@ function init_oxygen_payment_gateway() {
 				$oxygen_status = OxygenWooSettings::get_option( 'oxygen_status' );
 				$api_key       = OxygenWooSettings::get_option( 'oxygen_api_key' );
 
-                if ( ! empty( $api_key ) ) {
+				if ( ! empty( $api_key ) ) {
 
 					if ( 'live' === $oxygen_status ) {
 						$api_url = 'https://api.oxygen.gr/v1';
 					} else {
                         $api_url = 'https://sandbox-api.oxygen.gr/v1';
-//                        $api_url = 'http://api.pelatologio.test/v1';
+//						$api_url = 'http://api.pelatologio.test/v1';
 
-                    }
+					}
 					$endpoint = $api_url . '/oxygen-payments';
 
 					$api_headers = array(
@@ -81,7 +81,7 @@ function init_oxygen_payment_gateway() {
 
 					if ( is_wp_error( $response ) ) {
 						$error_message = $response->get_error_message();
-                        OxygenWooSettings::debug( 'Something get wrong with api request to pelatologio '.$error_message , 'warning' );
+						OxygenWooSettings::debug( 'Something get wrong with api request to pelatologio '.$error_message , 'warning' );
 					} else {
 						$data = $response['http_response'];
 
@@ -92,18 +92,18 @@ function init_oxygen_payment_gateway() {
 							if ( 200 !== $status ) {
 
 								WC_Admin_Notices::add_custom_notice( 'oxygen_payments_saved',   sprintf(
-                                    '<p>%s <a href="https://app.pelatologio.gr/settings_marketplace.php?m=500" target="_blank">%s</a></p>',
-                                    __('Oxygen Payments are not activated. Sign up here to enable them.', 'text-domain'),
-                                    __('Oxygen Payments', 'text-domain')
-                                ));
+									'<p>%s <a href="https://app.pelatologio.gr/settings_marketplace.php?m=500" target="_blank">%s</a></p>',
+									__('Oxygen Payments are not activated. Sign up here to enable them.', 'text-domain'),
+									__('Oxygen Payments', 'text-domain')
+								));
 								$this->enabled = 'no';
-                            } else {
+							} else {
 
 								$this->enabled = $this->get_option( 'enabled' );
 
-                                add_action( 'admin_notices', 'display_oxygen_payment_notice_once' );
-                                /* adds message for enabled oxygen payments only ONCE */
-                            }
+								add_action( 'admin_notices', 'display_oxygen_payment_notice_once' );
+								/* adds message for enabled oxygen payments only ONCE */
+							}
 						}
 					}
 				}
@@ -180,31 +180,31 @@ function init_oxygen_payment_gateway() {
 				$customer_api_id = process_customer_data( $order );
 				$response        = post_to_oxygen_payment_api( $order_id, $amount, $customer_api_id );
 
-                OxygenWooSettings::debug( array('customer_api_id  '.$customer_api_id));
+				OxygenWooSettings::debug( array('customer_api_id  '.$customer_api_id));
 
-                if ( ! is_wp_error( $response ) ) {
+				if ( ! is_wp_error( $response ) ) {
 
 					$data = $response['body'];
-                    OxygenWooSettings::debug( array('payment data  '.json_encode($data)));
+					OxygenWooSettings::debug( array('payment data  '.json_encode($data)));
 
 					if ( ! empty( $data ) ) {
 
 						$array_data   = json_decode( $data, true );
 
-                        if (isset($array_data['message'])) {
-                            $message = $array_data['message'];
-                            OxygenWooSettings::debug( array('Error from pelatologio api  '.$message) );
-                            return;
-                        }
+						if (isset($array_data['message'])) {
+							$message = $array_data['message'];
+							OxygenWooSettings::debug( array('Error from pelatologio api  '.$message) );
+							return;
+						}
 						$payment_link = $array_data['url'];
 
-                        OxygenWooSettings::debug( array('payment link is '.$payment_link) );
+						OxygenWooSettings::debug( array('payment link is '.$payment_link) );
 
-                        $payment_link = str_replace( '?form=eshop', '/', $payment_link );
+						$payment_link = str_replace( '?form=eshop', '/', $payment_link );
 						$payment_link = $payment_link . '?form=eshop';
 						$payment_link = preg_replace( '/^http:/i', 'https:', $payment_link );
 
-                        if ( ! empty( $payment_link ) ) {
+						if ( ! empty( $payment_link ) ) {
 
 							WC()->session->set( 'payment_link', $payment_link );
 
@@ -220,7 +220,7 @@ function init_oxygen_payment_gateway() {
 							WC()->session->set( 'thankyou_link', $redirect_url );
 							WC()->session->set( 'order_id', $order_id );
 
-                            $modal_payment = '<div class="modal modal-fullscreen " id="openOxyPayment" tabindex="-1" role="dialog" aria-labelledby="openOxyPaymentTitle" aria-hidden="true" style="display:none;z-index: 9999;">
+							$modal_payment = '<div class="my_modal" id="openOxyPayment" tabindex="-1" role="dialog" aria-labelledby="openOxyPaymentTitle" aria-hidden="true" style="display:none;z-index: 9999;">
                                                 <div class="overlay_loader" style="display: none;">
                                                     <div class="overlay__inner">
                                                         <div class="overlay__content">
@@ -229,19 +229,19 @@ function init_oxygen_payment_gateway() {
                                                         </div>
                                                     </div>
                                                 </div>
-                                                  <div class="modal-dialog" role="document">
-                                                    <div class="modal-content">
-                                                      <div class="modal-body">
+                                                  <div class="my_modal-dialog" role="document">
+                                                    <div class="my_modal-content">
+                                                      <div class="my_modal-body">
                                                         <div class="close_payment"><img src="' . OXYGEN_PLUGIN_URL . 'assets/icon-delete-active.svg" /></div>
                                                         <div class="left_side_oxy_woo">
                                                         	<div style="padding:20px 64px;">
                                                                 <div class="mainlogo" style="padding-bottom: 48px;">
                                                                     <a href="https://www.pelatologio.gr" target="_blank"><img src="' . OXYGEN_PLUGIN_URL . 'assets/logo-oxygen-payments-negative.svg"></a>
                                                                 </div>
-                                                            	<div style="font-weight:normal;font-size:14px;">Αρ. Παραγγελίας:</div>
+                                                            	<div style="font-weight:normal;font-size:14px;">'.__('Order\'s Number:', 'oxygen').'</div>
                                                                 <div style="font-weight:bold;font-size:14px;padding-bottom:40px;box-shadow: inset 0 -1px 0 0 #fcfcfc;">' . $order_number . '</div>
                                                                 <div style="font-weight:800;display:flex; justify-content:space-between;padding:40px 0;"">
-                                                                   <p>Total</p>
+                                                               		<p>'.__( 'Total' , 'oxygen').'</p>
                                                                    <p>' . $amount . '€</p>
                                                                 </div>
                                                             </div>
@@ -257,7 +257,6 @@ function init_oxygen_payment_gateway() {
                                                         </div>
                                                         <iframe id="iframe" src="' . $payment_link . '" width="100%" height="auto" style="min-height:608px;" allow="payment"></iframe>
                                                       </div>
-                                                      <div class="modal-footer"></div>
                                                     </div>
                                                   </div>
                                                 </div>
@@ -277,10 +276,10 @@ function init_oxygen_payment_gateway() {
                                                     <iframe id="iframe" allow="payment" src="' . $payment_link . '" width="100%" height="auto" style="min-height:800px;"></iframe>
                                                     <div class="left_side_oxy_woo">
                                                         <div class="first_left">
-                                                            <div style="font-weight:normal;font-size:14px;">Αρ. Παραγγελίας:</div>
+                                                            <div style="font-weight:normal;font-size:14px;">'.__('Order\'s Number:', 'oxygen').'</div>
                                                             <div style="font-weight:bold;font-size:14px;padding-bottom:40px;box-shadow: inset 0 -1px 0 0 #fcfcfc;">' . $order_number . '</div>
                                                             <div style="font-weight:800;display:flex; justify-content:space-between;padding:40px 0;">
-                                                               <p>Total</p>
+                                                               <p>'.__( 'Total' , 'oxygen').'</p>
                                                                <p>' . $amount . '€</p>
                                                             </div>
                                                              <div class="payment_footer mob">
@@ -347,9 +346,9 @@ function return_api_url_by_status() {
 		$api_url = 'https://api.oxygen.gr/v1';
 	} else {
         $api_url = 'https://sandbox-api.oxygen.gr/v1';
-//        $api_url = 'http://api.pelatologio.test/v1';
+//		$api_url = 'http://api.pelatologio.test/v1';
 
-    }
+	}
 
 	return $api_url;
 }
@@ -369,9 +368,9 @@ function post_to_oxygen_payment_api( $order_id, $amount, string $customer_api_id
 
 	$endpoint     = $api_url . '/oxygen-payments';
 	$expired_date = gmdate( 'Y-m-d', strtotime( 'tomorrow' ) );
-    $order = wc_get_order( $order_id );
-    $email = $order->get_billing_email();
-    $store_name = get_bloginfo('name');
+	$order = wc_get_order( $order_id );
+	$email = $order->get_billing_email();
+	$store_name = get_bloginfo('name');
 
 	$body = array(
 		'form'        => 'eshop',
@@ -384,19 +383,19 @@ function post_to_oxygen_payment_api( $order_id, $amount, string $customer_api_id
 		'language'    => 'el',
 	);
 
-    $api_headers = array(
-        'Authorization' => 'Bearer ' . $api_key,
-        'Accept'        => 'application/json',
-    );
+	$api_headers = array(
+		'Authorization' => 'Bearer ' . $api_key,
+		'Accept'        => 'application/json',
+	);
 
-    $options = array(
-        'headers' => $api_headers,
-        'body'    => $body,
-    );
+	$options = array(
+		'headers' => $api_headers,
+		'body'    => $body,
+	);
 
-    $response = wp_remote_post( $endpoint, $options );
+	$response = wp_remote_post( $endpoint, $options );
 
-    return $response;
+	return $response;
 }
 
 /**
@@ -407,78 +406,78 @@ function post_to_oxygen_payment_api( $order_id, $amount, string $customer_api_id
  */
 function process_customer_data( $order ): string
 {
-    $oxygen_customer_id = '';
-    $is_invoice = get_post_meta($order->get_id(), '_billing_invoice', true);
+	$oxygen_customer_id = '';
+	$is_invoice = get_post_meta($order->get_id(), '_billing_invoice', true);
 
-    OxygenWooSettings::debug( array('process_customer_data '));
+	OxygenWooSettings::debug( array('process_customer_data '));
 
-    if ($is_invoice === '1') {
-        OxygenWooSettings::debug( array("------- you asked to create an invoice -------- ") );
-        $get_billing_vat_info = OxygenOrder::get_billing_vat_info( $order->get_id() );
-        OxygenWooSettings::debug( array('get billing vat info --' .json_encode($get_billing_vat_info)));
+	if ($is_invoice === '1') {
+		OxygenWooSettings::debug( array("------- you asked to create an invoice -------- ") );
+		$get_billing_vat_info = OxygenOrder::get_billing_vat_info( $order->get_id() );
+		OxygenWooSettings::debug( array('get billing vat info --' .json_encode($get_billing_vat_info)));
 
-        $checkout_email = $order->get_billing_email();
-        $checkout_vat = $get_billing_vat_info['billing_vat'];
+		$checkout_email = $order->get_billing_email();
+		$checkout_vat = $get_billing_vat_info['billing_vat'];
 
-        if( !empty($checkout_vat) && !empty($checkout_email)){
+		if( !empty($checkout_vat) && !empty($checkout_email)){
 
-            $contact_by_vat = OxygenApi::get_contact_by_vat($checkout_vat);
+			$contact_by_vat = OxygenApi::get_contact_by_vat($checkout_vat);
 
-            if( empty($contact_by_vat['data'])){
+			if( empty($contact_by_vat['data'])){
 
-                $new_contact = OxygenOrder::create_new_contact($order, $get_billing_vat_info);
-                $oxygen_customer_id = $new_contact['id'];
+				$new_contact = OxygenOrder::create_new_contact($order, $get_billing_vat_info);
+				$oxygen_customer_id = $new_contact['id'];
 
-                OxygenWooSettings::debug( array('new customer id is ONE'));
+				OxygenWooSettings::debug( array('new customer id is ONE'));
 
-            }else if($checkout_email !== $contact_by_vat['data'][0]['email'] && $checkout_vat !== $contact_by_vat['data'][0]['vat_number']) {
-                /* otan to email sto checkout einai allo apo to email tou afm poy xrhsimopoieitai gia th ekdosh na dhmiourgei neo xrhsth */
+			}else if($checkout_email !== $contact_by_vat['data'][0]['email'] && $checkout_vat !== $contact_by_vat['data'][0]['vat_number']) {
+				/* otan to email sto checkout einai allo apo to email tou afm poy xrhsimopoieitai gia th ekdosh na dhmiourgei neo xrhsth */
 
-                $new_contact = OxygenOrder::create_new_contact($order, $get_billing_vat_info);
-                $oxygen_customer_id = $new_contact['id'];
+				$new_contact = OxygenOrder::create_new_contact($order, $get_billing_vat_info);
+				$oxygen_customer_id = $new_contact['id'];
 
-                OxygenWooSettings::debug( array('------- email checkout !== email of vat NEW customer id is --------'));
+				OxygenWooSettings::debug( array('------- email checkout !== email of vat NEW customer id is --------'));
 
-            }else { /* contact vat data are filled AND checkout email same with vat email */
+			}else { /* contact vat data are filled AND checkout email same with vat email */
 
-                $oxygen_customer_id =  $contact_by_vat['data'][0]['id'];
-                OxygenWooSettings::debug( array('------- in else contact vat data are filled -------- ' . $oxygen_customer_id));
-            }
+				$oxygen_customer_id =  $contact_by_vat['data'][0]['id'];
+				OxygenWooSettings::debug( array('------- in else contact vat data are filled -------- ' . $oxygen_customer_id));
+			}
 
-        }
-    } else {
+		}
+	} else {
 
-        if ($is_invoice === '0') {
-            OxygenWooSettings::debug(array("------- you asked to create an ALP OR APY -------- "));
-            $get_billing_vat_info = OxygenOrder::get_billing_vat_info($order->get_id());
-            OxygenWooSettings::debug(array('NOT INVOICE get billing vat info --' . json_encode($get_billing_vat_info)));
+		if ($is_invoice === '0') {
+			OxygenWooSettings::debug(array("------- you asked to create an ALP OR APY -------- "));
+			$get_billing_vat_info = OxygenOrder::get_billing_vat_info($order->get_id());
+			OxygenWooSettings::debug(array('NOT INVOICE get billing vat info --' . json_encode($get_billing_vat_info)));
 
-            $checkout_email = $order->get_billing_email();
+			$checkout_email = $order->get_billing_email();
 
-            if (!empty($checkout_email)) {
-                $contact_by_email = OxygenApi::get_contact_by_email($checkout_email);
+			if (!empty($checkout_email)) {
+				$contact_by_email = OxygenApi::get_contact_by_email($checkout_email);
 
-                if (empty($contact_by_email['data'])) {
-                    $new_contact = OxygenOrder::create_new_contact($order, $get_billing_vat_info);
-                    $oxygen_customer_id = $new_contact['id'];
-                    OxygenWooSettings::debug(
-                        array("------- NOT INVOICE new customer id is -------- " . $oxygen_customer_id)
-                    );
-                } else {
-                    $oxygen_customer_id = $contact_by_email['data'][0]['id'];
-                    OxygenWooSettings::debug(
-                        array("------- NOT INVOICE in else contact vat data are filled -------- " . $oxygen_customer_id)
-                    );
-                }
-            }else{
+				if (empty($contact_by_email['data'])) {
+					$new_contact = OxygenOrder::create_new_contact($order, $get_billing_vat_info);
+					$oxygen_customer_id = $new_contact['id'];
+					OxygenWooSettings::debug(
+						array("------- NOT INVOICE new customer id is -------- " . $oxygen_customer_id)
+					);
+				} else {
+					$oxygen_customer_id = $contact_by_email['data'][0]['id'];
+					OxygenWooSettings::debug(
+						array("------- NOT INVOICE in else contact vat data are filled -------- " . $oxygen_customer_id)
+					);
+				}
+			}else{
 
-	            $new_contact = OxygenOrder::create_new_contact($order, $get_billing_vat_info);
-	            $oxygen_customer_id = $new_contact['id'];
-	            OxygenWooSettings::debug( array("------- ALP OR APY OXYGEN PAYMETNS NEW CONTACT "));
-            }
-        }
-    }
-    return $oxygen_customer_id;
+				$new_contact = OxygenOrder::create_new_contact($order, $get_billing_vat_info);
+				$oxygen_customer_id = $new_contact['id'];
+				OxygenWooSettings::debug( array("------- ALP OR APY OXYGEN PAYMETNS NEW CONTACT "));
+			}
+		}
+	}
+	return $oxygen_customer_id;
 
 }
 
@@ -488,21 +487,21 @@ add_filter( 'woocommerce_gateway_title', 'add_icon_to_gateway_title', 20, 2 );
 
 function add_icon_to_gateway_title( $title, $payment_id ) {
 
-    // Check if we are on the WooCommerce order edit or WooCommerce payment settings page
-    if ( is_admin()) {
+	// Check if we are on the WooCommerce order edit or WooCommerce payment settings page
+	if ( is_admin()) {
 
-        $screen = get_current_screen();
+		$screen = get_current_screen();
 
-        if ( $screen && $screen->id === 'woocommerce_page_wc-settings' ) {
-            if ('oxygen_payment' === $payment_id) {
-                $icon_html = '<img src="' . OXYGEN_PLUGIN_URL . 'assets/banks/visa.svg" alt="Visa" style="width:38px;height: 24px;margin-right: 8px;border: 1px solid #ddd;border-radius: 3px;">
+		if ( $screen && $screen->id === 'woocommerce_page_wc-settings' ) {
+			if ('oxygen_payment' === $payment_id) {
+				$icon_html = '<img src="' . OXYGEN_PLUGIN_URL . 'assets/banks/visa.svg" alt="Visa" style="width:38px;height: 24px;margin-right: 8px;border: 1px solid #ddd;border-radius: 3px;">
                 <img src="' . OXYGEN_PLUGIN_URL . 'assets/banks/master.svg" alt="Mastercard" style="width:38px;height: 24px;margin-right: 8px;border: 1px solid #ddd;border-radius: 3px;">
                 <img src="' . OXYGEN_PLUGIN_URL . 'assets/banks/apple_pay.svg" alt="Apple Pay" style="width:38px;height: 24px;margin-right: 8px;border: 1px solid #ddd;border-radius: 3px;">';
-                $title = $icon_html;
-            }
-        }
-    }
-    return $title;
+				$title = $icon_html;
+			}
+		}
+	}
+	return $title;
 }
 
 
@@ -520,42 +519,16 @@ function my_add_query_vars( $vars ) {
 add_filter( 'query_vars', 'my_add_query_vars' );
 
 function display_oxygen_payment_notice_once() {
-    // Check if the option exists, meaning the notice hasn't been displayed yet.
-    if ( ! get_option( 'oxygen_payments_notice_shown' ) ) {
+	// Check if the option exists, meaning the notice hasn't been displayed yet.
+	if ( ! get_option( 'oxygen_payments_notice_shown' ) ) {
 
-        // Add the custom notice.
-        WC_Admin_Notices::add_custom_notice( 'oxygen_payments_saved', '<p id="oxygen_payments_enabled">Η επιλογή πληρωμής μέσω Oxygen Payments ενεργοποιήθηκε επιτυχώς.</p>' );
+		// Add the custom notice.
+		WC_Admin_Notices::add_custom_notice( 'oxygen_payments_saved', '<p id="oxygen_payments_enabled">Η επιλογή πληρωμής μέσω Oxygen Payments ενεργοποιήθηκε επιτυχώς.</p>' );
 
-        // Set a flag in the database to prevent the notice from displaying again.
-        update_option( 'oxygen_payments_notice_shown', true );
-    }
+		// Set a flag in the database to prevent the notice from displaying again.
+		update_option( 'oxygen_payments_notice_shown', true );
+	}
 }
-
-//function oxygen_pay_get_option_with_default($option_key, $defaults) {
-//    // Get the saved options from the database
-//    $options = get_option($option_key);
-//
-//    // Merge saved options with defaults and ensure non-empty values
-//    $options = wp_parse_args($options, $defaults);
-//
-//    // Loop through options to replace empty values with defaults
-//    foreach ($options as $key => $value) {
-//        if (empty($value)) {
-//            $options[$key] = $defaults[$key];
-//        }
-//    }
-//
-//    return $options;
-//}
-//
-//$defaults = array(
-//    'enabled'      => 'no',
-//    'title'        => __( 'Oxygen Payments (Debit/Credit card)', 'oxygen-pay-woo' ),
-//    'description'  => __( 'You will be taken to a secure payment environment. Stay until the transaction is complete.', 'oxygen-pay-woo' ),
-//    'instructions' => __( 'Follow the instructions to complete your payment via Oxygen.', 'oxygen-pay-woo' ),
-//);
-//
-//$oxygen_pay_options = oxygen_pay_get_option_with_default('woocommerce_oxygen_payment_settings', $defaults);
 
 /**
  * Payment oxygen load scripts css

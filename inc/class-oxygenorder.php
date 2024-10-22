@@ -1780,6 +1780,9 @@ class OxygenOrder {
 
 		$order_id = $order->get_id();
 
+		$log = array( '-----------email id on attachement is-------',$email_id );
+		OxygenWooSettings::debug( $log );
+
 		$oxygen_order_status     = str_replace( 'wc-', '', OxygenWooSettings::get_option( 'oxygen_order_status' ) );
 		$oxygen_order_attachment = str_replace( 'wc-', '', OxygenWooSettings::get_option( 'oxygen_order_attachment' ) );
 		$_oxygen_invoice         = $order->get_meta( '_oxygen_invoice_pdf_path', true );

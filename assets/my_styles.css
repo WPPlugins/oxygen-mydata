@@ -23,11 +23,12 @@
 }
 
 #openOxyPayment{
-	left: 0;
-	right: 0;
+
 	margin: 0 auto;
-	top:55%;
-	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	position: fixed;
 	width:1024px;
 	background-color: white;
 	border-radius: 6px;
@@ -66,6 +67,7 @@
 	max-width: 407px;
 	align-items: start;
 }
+
 
 @media only screen and (max-width: 1024px) {
 

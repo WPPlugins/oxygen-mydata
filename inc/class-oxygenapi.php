@@ -442,21 +442,34 @@ class OxygenApi {
 	 *  Oxygen API invocie PDF file request.
 	 *
 	 *  @param string $invoice_id API invoice ID.
+	 *  @param string $print_type 80mm or a4 or 0 for empty
+	 *
 	 *  @return array|WP_Error The response or WP_Error on failure.
 	 */
-	public static function get_invoice_pdf( $invoice_id ) {
+	public static function get_invoice_pdf( $invoice_id, $print_type) {
 
-		$url  = self::$api_url . '/invoices/' . $invoice_id . '/pdf';
+		OxygenWooSettings::debug( array( '-------------- print type  settings is  ------------', $print_type) );
+
+		$template = 'a4';
+		if( !empty($print_type) && $print_type !== '0' ) {
+			$template  = $print_type;
+			OxygenWooSettings::debug( array( '-------------- template settings is  ------------', $template) );
+		}
+
+		$url  = self::$api_url . '/invoices/' . $invoice_id . '/pdf?template=' . urlencode($template);
+
 		$args = array(
 			'invoice_id' => $invoice_id,
-			'template'   => 'a4',
 			'headers'    => array(
 				'Authorization' => 'Bearer ' . self::$api_key,
 				'Accept'        => 'application/json',
 			),
 		);
 
+		OxygenWooSettings::debug( array( '-------------- get_invoice_pdf - args of invoice pdf ------------', $args ,$url) );
+
 		$result = wp_remote_get( $url, $args );
+
 
 		if ( is_array( $result ) && isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
 

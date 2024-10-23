@@ -307,6 +307,22 @@ class OxygenWooSettings {
 			'type'     => 'checkbox',
 		);
 
+		/* for vs 1.0.30 WEBS-13 BRANCH TICKET WCP-13 */
+		$settings['oxygen_print_type_header'] = array(
+			'name' => '',
+			'id'   => 'oxygen_print_type_header',
+			'type' => 'html',
+			'html' => '<h4>' . __( 'Oxygen print type for receipts', 'oxygen' ) . '</h4>',
+		);
+
+		$settings['oxygen_receipt_print_type'] = array(
+			'name'    => __( 'Select print type for receipts', 'oxygen' ),
+			'id'      => 'oxygen_receipt_print_type',
+			'type'    => 'select',
+			'options' => array( '0' => __('Select print type (optional)', 'oxygen') , 'a4' => 'A4' ,'80mm' => __('80mm ( for thermal printer)', 'oxygen') ),
+			'desc_tip' => __( 'Select 80mm if you want to print your receipts exclusive on 80mm (thermal printer)', 'oxygen' ),
+		);
+
 		$settings['oxygen_default_doctype_header'] = array(
 			'name' => '',
 			'id'   => 'oxygen_default_doctype_header',

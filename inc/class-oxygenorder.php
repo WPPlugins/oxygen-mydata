@@ -1034,7 +1034,11 @@ class OxygenOrder {
 				$pdf_path = $upload_dir['basedir'] . '/oxygen/' . $add_invoice['id'] . '.pdf';
 				$pdf_url  = $upload_dir['baseurl'] . '/oxygen/' . $add_invoice['id'] . '.pdf';
 
-				$oxygen_pdf = OxygenApi::get_invoice_pdf( $add_invoice['id'] );
+				$print_type = 'a4';
+				if('invoice' === $notetype && ($doc_key === 'alp' || $doc_key === 'apy')){
+					$print_type =  get_option( 'oxygen_receipt_print_type' );
+				}
+				$oxygen_pdf = OxygenApi::get_invoice_pdf( $add_invoice['id'] , $print_type);
 
 				$file_put = false;
 

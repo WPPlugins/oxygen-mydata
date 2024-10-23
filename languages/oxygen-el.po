@@ -341,6 +341,26 @@ msgstr "Προεπιλεγμένος τύπος εγγράφου απόδειξ�
 msgid "Type of receipt document to create when the below order status is met"
 msgstr "Δημιουργία αυτού του τύπου εγγράφου για την έκδοση απόδειξης κατά την παρακάτω κατάσταση παραγγελίας"
 
+#: inc/class-oxygenwoosettings.php:321
+msgid "Select print type for receipts"
+msgstr "Επιλέξτε τύπο εκτύπωσης για αποδείξεις"
+
+#: inc/class-oxygenwoosettings.php:321
+msgid "80mm ( for thermal printer)"
+msgstr "80mm ( για θερμικό εκτυπωτή)"
+
+#: inc/class-oxygenwoosettings.php:320
+msgid "Oxygen print type for receipts"
+msgstr "Τύπος εκτύπωσης για αποδείξεις"
+
+#: inc/class-oxygenwoosettings.php:321
+msgid "Select print type (optional)"
+msgstr "Επιλέξτε τύπο εκτύπωσης (προαιρετικό)"
+
+#: inc/class-oxygenwoosettings.php:322
+msgid "Select 80mm if you want to print your receipts exclusive on 80mm (thermal printer)"
+msgstr "Επιλέξτε 80mm εάν θέλετε να εκτυπώσετε τις αποδείξεις σας αποκλειστικά σε 80mm (θερμικός εκτυπωτής)"
+
 #: inc/class-oxygenwoosettings.php:323
 msgid "Default Invoice Document Type"
 msgstr "Προεπιλεγμένος τύπος εγγράφου τιμολογίου"

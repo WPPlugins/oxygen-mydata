@@ -6,7 +6,7 @@
  * Author URI: https://pelatologio.gr/
  * Text Domain: oxygen
  * Domain Path: /languages/
- * Version: 1.0.30
+ * Version: 1.0.31
  * Requires at least: 5.5
  * Tested up to: 6.6.2
  * WC requires at least: 4.7

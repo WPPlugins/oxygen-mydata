@@ -284,6 +284,74 @@ class OxygenApi {
 	}
 
 	/**
+	*  Oxygen API check vat.
+	*
+	*  @param string $vat_number
+	*  @return array The API response.
+	*/
+	public static function do_vat_check( $vat_number ) {
+
+		$log = array( '---------------- do greek vat check -------------',$vat_number );
+		OxygenWooSettings::debug( $log );
+
+		$url  = self::$api_url . '/vat-check/?vat=' . $vat_number;
+		$args = array(
+			'headers' => self::$api_headers,
+		);
+
+		$result = wp_remote_get( $url, $args );
+
+		if ( is_a( $result, 'WP_Error' ) ) {
+			$log = array( '---------------- do vat check -------------', $result['message'] );
+			OxygenWooSettings::debug( $log );
+			return $result;
+		}
+
+		if ( is_array( $result ) && isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
+
+			return array('code' => $result['response']['code'],json_decode( $result['body'], true ));
+		}
+
+		return json_decode( $result['body'], true );
+
+	}
+
+
+	/**
+	 *  Oxygen API check VIES.
+	 *
+	 *  @param string $vat_number
+	 *  @param string $country_code
+	 *  @return array The API response.
+	 */
+	public static function do_vies_check( $vat_number ,$country_code ) {
+
+		$log = array( '---------------- do vies check -------------',$vat_number ,$country_code);
+		OxygenWooSettings::debug( $log );
+
+		$url  = self::$api_url . '/vies/?vat=' . $vat_number.'&country_code=' . $country_code;
+		$args = array(
+			'headers' => self::$api_headers,
+		);
+
+		$result = wp_remote_get( $url, $args );
+
+		if ( is_a( $result, 'WP_Error' ) ) {
+			$log = array( '---------------- do vies check -------------', $result['message'] );
+			OxygenWooSettings::debug( $log );
+			return $result;
+		}
+
+		if ( is_array( $result ) && isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
+
+			return array('code' => $result['response']['code'],json_decode( $result['body'], true ));
+		}
+
+		return json_decode( $result['body'], true );
+
+	}
+
+	/**
 	 *  Oxygen API add contact request.
 	 *
 	 *  @param array $contact_args API contact data.

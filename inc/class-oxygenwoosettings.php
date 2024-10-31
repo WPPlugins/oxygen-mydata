@@ -307,7 +307,13 @@ class OxygenWooSettings {
 			'type'     => 'checkbox',
 		);
 
-		/* for vs 1.0.30 WEBS-13 BRANCH TICKET WCP-13 */
+		$settings['oxygen_fetch_vat_fields'] = array(
+			'name'     => __( 'Fetch invoice data via vat number (VIES) on checkout page', 'oxygen' ),
+			'desc_tip' => __( 'The Oxygen plugin will search through TAXISNET for Greek vat numbers or through VIES for intra-EU vat numbers and fill in the necessary fields for pricing on the checkout page', 'oxygen' ),
+			'id'       => 'oxygen_fetch_vat_fields',
+			'type'     => 'checkbox',
+		);
+
 		$settings['oxygen_print_type_header'] = array(
 			'name' => '',
 			'id'   => 'oxygen_print_type_header',

@@ -767,12 +767,17 @@ class OxygenOrder {
 		}
 
         /* check if order's language is checked on settings then print invoice in order's language , else on selected lang */
-        $wc_order_language = get_locale();
-        $language_to_print  = get_option( 'oxygen_language' );
+        $wc_order_language = get_checkout_language($order_id);
+		OxygenWooSettings::debug( array('------ this is the language in site ',$wc_order_language) );
 
+        $infobox_lang = 'Order No ';
+		$shipping_lang = 'Shipping: ';
+		$language_to_print  = get_option( 'oxygen_language' );
         if($language_to_print  === 'order_lang'){
             if($wc_order_language === 'el'){
                 $language_to_print = 'EL';
+	            $infobox_lang = 'Αριθμός παραγγελίας ';
+	            $shipping_lang = 'Μεταφορικά: ';
             }else{
                 $language_to_print = 'EN';
             }
@@ -792,7 +797,7 @@ class OxygenOrder {
 					'language'              => $language_to_print,
 					'logo_id'               => ( ! empty( OxygenWooSettings::get_option( 'oxygen_logo' ) ) ? OxygenWooSettings::get_option( 'oxygen_logo' ) : OxygenWooSettings::get_default_logo_id() ),
 					/* translators: %s: order ID string */
-					'infobox'               => sprintf( __( 'Order No %s', 'oxygen' ), $order_id ),
+					'infobox'               => $infobox_lang. sprintf(' %s' , $order_id),
 				)
 			);
 
@@ -814,7 +819,7 @@ class OxygenOrder {
 					'language'              => $language_to_print,
 					'logo_id'               => ( ! empty( OxygenWooSettings::get_option( 'oxygen_logo' ) ) ? OxygenWooSettings::get_option( 'oxygen_logo' ) : OxygenWooSettings::get_default_logo_id() ),
 					/* translators: %s: order ID string */
-					'infobox'               => sprintf( __( 'Order No %s', 'oxygen' ), $order_id ),
+					'infobox'               => $infobox_lang. sprintf(' %s' , $order_id),
 				)
 			);
 
@@ -902,7 +907,7 @@ class OxygenOrder {
 
 			$args['items'][] = array(
 				'code'                           => ( ! empty( $oxygen_shipping_code ) ? $oxygen_shipping_code : 'shipping' ),
-				'description'                    => __( 'Shipping: ', 'oxygen' ) . $item->get_name(),
+				'description'                    => $shipping_lang . $item->get_name(),
 				'quantity'                       => $item->get_quantity(),
 				'unit_net_value'                 => round( ( $item->get_total() / $item->get_quantity() ), 2 ),
 				'tax_id'                         => $oxygen_taxes[ $rate_id ],
@@ -1034,7 +1039,7 @@ class OxygenOrder {
 				$pdf_path = $upload_dir['basedir'] . '/oxygen/' . $add_invoice['id'] . '.pdf';
 				$pdf_url  = $upload_dir['baseurl'] . '/oxygen/' . $add_invoice['id'] . '.pdf';
 
-				$print_type = 'a4';
+                $print_type = 'a4';
 				if('invoice' === $notetype && ($doc_key === 'alp' || $doc_key === 'apy')){
 					$print_type =  get_option( 'oxygen_receipt_print_type' );
 				}
@@ -1057,6 +1062,7 @@ class OxygenOrder {
 					WC_Admin_Notices::add_custom_notice( 'oxygen_invoice_error', '<p>' . __( 'Could not save PDF invoice file in ', 'oxygen' ) . $pdf_path . '</p>' );
 
 				}
+
 			}
 
 			remove_action( 'woocommerce_after_order_object_save', array( $this, 'save_order' ), 20 );
@@ -1314,6 +1320,8 @@ class OxygenOrder {
 			'label'       => __( 'VAT #', 'oxygen' ),
 			'placeholder' => __( 'ex. EL1234567890', 'oxygen' ),
 			'priority'    => 160,
+			'class'       => array('custom-vat-field')
+
 		);
 		$fields['billing']['billing_job']        = array(
 			'type'        => 'text',
@@ -2048,4 +2056,89 @@ function checkMod($value){
         return 1;
     }
     return 0;
+}
+
+/**
+ * Check vat number via api call to vat_check
+ *
+ *
+ * @return
+ */
+function handle_check_vat_action() {
+
+	$log = array( '---------------- COUNTRY CODE -------------' ,$_POST['country_code'] );
+	OxygenWooSettings::debug( $log );
+
+	if ( isset( $_POST['vat_number'] ) && !isset($_POST['country_code'])){
+
+		$vat_number = sanitize_text_field( $_POST['vat_number'] );
+		$response = OxygenApi::do_vat_check($vat_number);
+
+		$log = array( '---------------- handle vat search greek -------------' );
+		OxygenWooSettings::debug( $log );
+
+	}else if(isset( $_POST['vat_number'] ) && isset($_POST['country_code'])) {
+
+		$log = array( '---------------- handle vat search VIES -------------' );
+		OxygenWooSettings::debug( $log );
+
+		$vat_number = sanitize_text_field( $_POST['vat_number'] );
+		$country_code = sanitize_text_field( $_POST['country_code'] );
+		$response = OxygenApi::do_vies_check($vat_number,$country_code);
+
+	}else{
+		$response = array( 'message' => 'handle_check_vat_action - Vat number is empty' );
+	}
+
+	// Send a response back to the AJAX call
+	wp_send_json_success( $response );
+}
+
+// Hook into WordPress' AJAX system for both logged in and non-logged in users
+add_action( 'wp_ajax_check_vat_action', 'handle_check_vat_action' );
+add_action( 'wp_ajax_nopriv_check_vat_action', 'handle_check_vat_action' );
+
+function enqueue_vat_check_script() {
+	// Enqueue your custom JS file
+	wp_enqueue_script( 'check_vat', OXYGEN_PLUGIN_URL . '/js/check_vat.js', array(), '1.0.0' );
+
+	// Pass WooCommerce parameters (like ajax_url and nonce) to your JS file
+	if ( is_checkout() ) {
+
+		wp_localize_script( 'check_vat', 'handle_check_vat_action', array(
+			'ajax_url'       => admin_url( 'admin-ajax.php' ),
+		) );
+
+	}
+}
+
+if( 'yes' === get_option('oxygen_fetch_vat_fields')) {
+	add_action( 'wp_enqueue_scripts', 'enqueue_vat_check_script' );
+}
+
+function get_checkout_language($order_id) {
+
+	$order = wc_get_order($order_id);
+    $order_meta_data = $order->get_meta_data();
+
+	$trp_language = null;
+	foreach ( $order_meta_data as $meta ) {
+		if ( $meta->key === 'trp_language' ) {
+			$trp_language = $meta->value;
+			break;
+		}
+	}
+
+	OxygenWooSettings::debug( array('------ trp_language ----- ', $trp_language) );
+
+	if ( function_exists( 'icl_object_id' ) ) {
+		return apply_filters( 'wpml_current_language', NULL );
+	}elseif ( function_exists( 'pll_current_language' ) ) {
+		return pll_current_language();
+	}elseif ( $trp_language !== '' ) {
+	    OxygenWooSettings::debug( array('------ translate press lang is ', $trp_language) );
+	    return $trp_language;
+	}
+
+	return 'el';
 }

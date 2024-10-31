@@ -329,6 +329,16 @@ msgid ""
 "The Oxygen plugin will create the fields for the customer VAT/TIN number and Job Description Field for you"
 msgstr "Το πρόσθετο θα δημιουργήσει τα αναγκαία πεδία για την τιμολόγηση"
 
+#: inc/class-oxygenwoosettings.php:302
+msgid ""
+"Fetch invoice data via vat number (VIES) on checkout page"
+msgstr "Άντληση στοιχείων για τη τιμολόγηση μέσω ΑΦΜ (VIES) στη σελίδα του ταμείου"
+
+#: inc/class-oxygenwoosettings.php:302
+msgid ""
+"The Oxygen plugin will search through TAXISNET for Greek vat numbers or through VIES for intra-EU vat numbers and fill in the necessary fields for pricing on the checkout page"
+msgstr "Το πρόσθετο θα πραγματοποιήσει αναζήτηση μέσω TAXISNET για Ελληνικά ΑΦΜ ή μέσω VIES για ενδοκοινοτικά ΑΦΜ και θα συμπληρώσει αυτόματα τα απαραίτητα πεδία για την τιμολόγηση στη σελίδα του ταμείου"
+
 #: inc/class-oxygenwoosettings.php:311
 msgid "Default Document Type"
 msgstr "Προεπιλεγμένος τύπος εγγράφου"

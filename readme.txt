@@ -8,8 +8,8 @@ Requires at least: 5.5
 Tested up to: 6.6.2
 WC requires at least: 4.7
 WC tested up to: 9.3.3
-Version: 1.0.31
-Stable tag: 1.0.31
+Version: 1.0.32
+Stable tag: 1.0.32
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -93,6 +93,13 @@ Yes. An Oxygen tech support specialist can be connected through a remote desktop
 14.Oxygen Payment Modal Apple Devices
 
 == Changelog ==
+
+= 1.0.32 =
+* Fixed contacts (company/client contact in pelatologio app) for creating invoice/notices (one company contact allowed per vat number)
+* Added different button's and text's labels for receipts/invoices/notifications, on admin' s order panel, user's orders page and order processing page
+* Fixed bug not showing created documents on user's orders page if self_fields option was enabled in oxygen settings panel
+* Fixed bug if trp was null , get_checkout_language returned empty string ( by default returns EL )
+* New add of plugin's settings manual pdf (on oxygen settings page)
 
 = 1.0.31 =
 * New option (yes/no) on oxygen settings page - fetch invoice data via vat number ( VIES supported )

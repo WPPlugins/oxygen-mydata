@@ -1,6 +1,6 @@
 @font-face {
 	font-family: 'OpenSans';
-	src: url('../../../../wordpress_plus_payments/wordpress/wp-content/plugins/oxygen-woocommerce-plugin/assets/fonts/OpenSans-Regular.ttf') format('truetype');
+	src: url('./fonts/OpenSans-Regular.ttf') format('truetype');
 }
 
 .my_modal	{
@@ -203,11 +203,14 @@
 }
 
 .overlay__content {
-	left: 58%;
+	left: 50%;
 	position: absolute;
 	top: 50%;
 	transform: translate(-50%, -50%);
-	display:flex;
+	display: flex;
+	width: 100%;
+	flex-direction: column;
+	align-items: center;
 }
 
 .spinner {

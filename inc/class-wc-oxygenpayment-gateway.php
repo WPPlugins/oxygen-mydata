@@ -412,6 +412,7 @@ function process_customer_data( $order ): string
 	OxygenWooSettings::debug( array('process_customer_data '));
 
 	if ($is_invoice === '1') {
+
 		OxygenWooSettings::debug( array("------- you asked to create an invoice -------- ") );
 		$get_billing_vat_info = OxygenOrder::get_billing_vat_info( $order->get_id() );
 		OxygenWooSettings::debug( array('get billing vat info --' .json_encode($get_billing_vat_info)));
@@ -430,50 +431,134 @@ function process_customer_data( $order ): string
 
 				OxygenWooSettings::debug( array('new customer id is ONE'));
 
-			}else if($checkout_email !== $contact_by_vat['data'][0]['email'] && $checkout_vat !== $contact_by_vat['data'][0]['vat_number']) {
-				/* otan to email sto checkout einai allo apo to email tou afm poy xrhsimopoieitai gia th ekdosh na dhmiourgei neo xrhsth */
+			} else {
+				if ( count( $contact_by_vat['data'] ) > 1 ) { /* Multiple contacts for the same VAT */
 
-				$new_contact = OxygenOrder::create_new_contact($order, $get_billing_vat_info);
-				$oxygen_customer_id = $new_contact['id'];
+					OxygenWooSettings::debug( array( "Multiple contacts found for VAT " ) );
 
-				OxygenWooSettings::debug( array('------- email checkout !== email of vat NEW customer id is --------'));
+					foreach ( $contact_by_vat['data'] as $item ) {
+						// Check if contact type is a company
+						if ( isset( $item['type'] ) && $item['type'] === 2 ) {
+							if ( ! empty( $checkout_email ) && $checkout_email !== $item['email'] && $checkout_vat !== $item['vat_number'] ) {
+								/* Checkout email differs from contact's email and VAT number */
 
-			}else { /* contact vat data are filled AND checkout email same with vat email */
+								$new_contact        = OxygenOrder::create_new_contact( $order, $get_billing_vat_info );
+								$oxygen_customer_id = $new_contact['id'];
+								OxygenWooSettings::debug( array( "Checkout email '{$checkout_email}' differs from contact's email or VAT. Created new contact with ID: {$oxygen_customer_id}" ) );
 
-				$oxygen_customer_id =  $contact_by_vat['data'][0]['id'];
-				OxygenWooSettings::debug( array('------- in else contact vat data are filled -------- ' . $oxygen_customer_id));
+								return $oxygen_customer_id;
+							} else { /* Contact VAT data are filled AND checkout email matches */
+
+								$oxygen_customer_id = $item['id'];
+								OxygenWooSettings::debug( array( "Existing contact found with matching VAT and email. Using contact ID: {$oxygen_customer_id}" ) );
+
+								return $oxygen_customer_id;
+							}
+						} else { /* Contact type is not 'C' */
+
+							$new_contact        = OxygenOrder::create_new_contact( $order, $get_billing_vat_info );
+							$oxygen_customer_id = $new_contact['id'];
+							OxygenWooSettings::debug( array( "Contact type is not 'C'. Created new contact with ID: {$oxygen_customer_id}" ) );
+
+							return $oxygen_customer_id;
+						}
+					}
+				} else { /* Only one contact */
+
+					$existing_contact = $contact_by_vat['data'][0];
+					if ( ! empty( $checkout_email ) && $checkout_email !== $existing_contact['email'] && $checkout_vat !== $existing_contact['vat_number'] ) {
+						/* Checkout email differs from contact's email and VAT number */
+
+						$new_contact        = OxygenOrder::create_new_contact( $order, $get_billing_vat_info );
+						$oxygen_customer_id = $new_contact['id'];
+						OxygenWooSettings::debug( array( "Checkout email '{$checkout_email}' differs from contact's email or VAT. Created new contact with ID: {$oxygen_customer_id}" ) );
+
+						return $oxygen_customer_id;
+					} else { /* Contact VAT data are filled AND checkout email matches */
+
+						$oxygen_customer_id = $existing_contact['id'];
+						OxygenWooSettings::debug( array( "Existing contact found with matching VAT and email. Using contact ID: {$oxygen_customer_id}" ) );
+
+						return $oxygen_customer_id;
+					}
+				}
 			}
-
 		}
 	} else {
 
 		if ($is_invoice === '0') {
-			OxygenWooSettings::debug(array("------- you asked to create an ALP OR APY -------- "));
+
+			OxygenWooSettings::debug(array('Processing ALP/APY invoice with doc_key '));
+
 			$get_billing_vat_info = OxygenOrder::get_billing_vat_info($order->get_id());
-			OxygenWooSettings::debug(array('NOT INVOICE get billing vat info --' . json_encode($get_billing_vat_info)));
+			OxygenWooSettings::debug(array('Retrieved billing VAT info: ' . json_encode($get_billing_vat_info)));
 
 			$checkout_email = $order->get_billing_email();
 
 			if (!empty($checkout_email)) {
+
 				$contact_by_email = OxygenApi::get_contact_by_email($checkout_email);
+				OxygenWooSettings::debug(array('Retrieved contacts by email: ' . json_encode($contact_by_email)));
 
 				if (empty($contact_by_email['data'])) {
+
 					$new_contact = OxygenOrder::create_new_contact($order, $get_billing_vat_info);
 					$oxygen_customer_id = $new_contact['id'];
-					OxygenWooSettings::debug(
-						array("------- NOT INVOICE new customer id is -------- " . $oxygen_customer_id)
-					);
+					OxygenWooSettings::debug(array("No existing contact found by email. Created new contact with ID: {$oxygen_customer_id}"));
+					return $oxygen_customer_id;
+
 				} else {
-					$oxygen_customer_id = $contact_by_email['data'][0]['id'];
-					OxygenWooSettings::debug(
-						array("------- NOT INVOICE in else contact vat data are filled -------- " . $oxygen_customer_id)
-					);
+
+					if (count($contact_by_email['data']) > 1) {
+
+						OxygenWooSettings::debug(array("PAYMENT - Multiple contacts found for email '{$checkout_email}'"));
+
+						foreach ($contact_by_email['data'] as $item) {
+
+							OxygenWooSettings::debug(array("item is  '{$item}'"));
+
+							if (isset($item['type']) && $item['type'] === 1) { /* Personal contact with matching email */
+
+								$oxygen_customer_id = $item['id'];
+								OxygenWooSettings::debug(array("Found personal contact with email '{$checkout_email}'. Using contact ID: {$oxygen_customer_id}"));
+								return $oxygen_customer_id;
+
+							}else { /* Contact type is not 'P' */
+
+								$new_contact = OxygenOrder::create_new_contact($order, $get_billing_vat_info);
+								$oxygen_customer_id = $new_contact['id'];
+								OxygenWooSettings::debug(array("Contact type is not 'P'. Created new contact with ID: {$oxygen_customer_id}"));
+								return $oxygen_customer_id;
+							}
+						}
+
+					} else {
+						$existing_contact = $contact_by_email['data'][0];
+						OxygenWooSettings::debug(array("Single contact found by email '{$checkout_email}': " . json_encode($existing_contact)));
+
+						if ($existing_contact['type'] === 1) {
+							$oxygen_customer_id = $existing_contact['id'];
+							OxygenWooSettings::debug(array("Found personal contact with email '{$checkout_email}'. Using contact ID: {$oxygen_customer_id}"));
+							return $oxygen_customer_id;
+
+						} else {
+							$new_contact = OxygenOrder::create_new_contact($order, $get_billing_vat_info);
+							$oxygen_customer_id = $new_contact['id'];
+							OxygenWooSettings::debug(array("Existing contact is not personal. Created new contact with ID: {$oxygen_customer_id}"));
+							return $oxygen_customer_id;
+						}
+					}
+
 				}
-			}else{
+
+			} else { /* Empty checkout email */
+
+				OxygenWooSettings::debug(array("Checkout email is empty. Creating new contact."));
 
 				$new_contact = OxygenOrder::create_new_contact($order, $get_billing_vat_info);
 				$oxygen_customer_id = $new_contact['id'];
-				OxygenWooSettings::debug( array("------- ALP OR APY OXYGEN PAYMETNS NEW CONTACT "));
+				OxygenWooSettings::debug(array("Created new contact with ID: {$oxygen_customer_id}"));
+				return $oxygen_customer_id;
 			}
 		}
 	}

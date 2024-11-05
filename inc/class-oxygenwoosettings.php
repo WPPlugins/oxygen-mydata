@@ -197,6 +197,23 @@ class OxygenWooSettings {
 			'id'   => 'oxygen',
 		);
 
+
+        // Map language codes to PDF filenames
+		$lang_pdf_manual = 'how-to-setup-oxygen-plugin-en.pdf';
+
+        if(get_user_locale() === 'el'){
+            $lang_pdf_manual = 'how-to-setup-oxygen-plugin-el.pdf';
+        }
+
+		// Add Download PDF Button
+		$settings['download_pdf'] = array(
+			'name' => '', // No name needed
+			'type' => 'title', // Use 'html' type
+			'desc' => '<a href="' . esc_url( plugin_dir_url( __FILE__ ) . '../assets/' . $lang_pdf_manual ) . '" target="_blank" download>' . esc_html__( 'Plugin Settings Instructions (PDF)', 'oxygen' ) . '</a>',
+			'id'   => 'download_pdf'.get_user_locale(), // Unique ID for the field
+		);
+
+
 		$settings['oxygen_api_key'] = array(
 			'name'     => __( 'Oxygen API Key', 'oxygen' ),
 			'desc_tip' => __( 'API key provided by Oxygen Pelatologio', 'oxygen' ),

@@ -61,6 +61,10 @@ msgstr "Τύπος Εγγράφου"
 msgid "Create Invoice"
 msgstr "Δημιουργία τιμολογίου"
 
+#: inc/class-oxygenorder.php:279
+msgid "Create Receipt"
+msgstr "Δημιουργία απόδειξης"
+
 #: inc/class-oxygenorder.php:283 inc/class-oxygenorder.php:1441 inc/class-oxygenorder.php:1742
 msgid "View Notice"
 msgstr "Προβολή ειδοποίησης"
@@ -118,8 +122,8 @@ msgid "Notice Created"
 msgstr "Η ειδοποίηση δημιουργήθηκε"
 
 #: inc/class-oxygenorder.php:977
-msgid "Invoice Created"
-msgstr "Το τιμολόγιο δημιουργήθηκε"
+msgid "Document created successfully"
+msgstr "Το παραστατικό δημιουργήθηκε επιτυχώς"
 
 #: inc/class-oxygenorder.php:981
 msgid "Could not save PDF invoice file in "
@@ -218,11 +222,11 @@ msgstr "Απόδειξη"
 
 #: inc/class-oxygenorder.php:1430
 msgid "Invoice"
-msgstr "Προβολή Τιμολογίου"
+msgstr "Τιμολόγιο"
 
 #: inc/class-oxygenorder.php:1442 inc/class-oxygenwoosettings.php:288
 msgid "Notice"
-msgstr "Προβολή ειδοποίησης"
+msgstr "Ειδοποίηση"
 
 #: inc/class-oxygenwoosettings.php:103
 msgid "Could not connect to Oxygen."
@@ -239,6 +243,10 @@ msgstr "Ρυθμίσεις Oxygen"
 #: inc/class-oxygenwoosettings.php:193
 msgid "The following options are used to configure the Oxygen Pelatologio"
 msgstr "Οι ακόλουθες επιλογές χρησιμοποιούνται για τη ρύθμιση παραμέτρων του Oxygen Πελατολόγιο"
+
+#: inc/class-oxygenwoosettings.php:193
+msgid "Plugin Settings Instructions (PDF)"
+msgstr "Οδηγίες για τις ρυθμίσεις του Plugin (PDF)"
 
 #: inc/class-oxygenwoosettings.php:198
 msgid "Oxygen API Key"

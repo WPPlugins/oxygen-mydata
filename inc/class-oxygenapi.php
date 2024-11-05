@@ -370,9 +370,6 @@ class OxygenApi {
 
 		$result = wp_remote_post( $url, $args );
 
-        $log = array( '----------------result of add_contact -------------', $contact_args,$result );
-        OxygenWooSettings::debug( $log );
-
 		if ( is_a( $result, 'WP_Error' ) ) {
 
 			return $result;
@@ -403,8 +400,8 @@ class OxygenApi {
 
 		$result = wp_remote_post( $url, $args );
 
-        $log = array( '------------ result of add_invoice --------------', $args, $result );
-        OxygenWooSettings::debug( $log, 'debug' );
+//        $log = array( '------------ result of add_invoice --------------', $args, $result );
+//        OxygenWooSettings::debug( $log, 'debug' );
 
 		if ( is_a( $result, 'WP_Error' ) ) {
 
@@ -516,12 +513,9 @@ class OxygenApi {
 	 */
 	public static function get_invoice_pdf( $invoice_id, $print_type) {
 
-		OxygenWooSettings::debug( array( '-------------- print type  settings is  ------------', $print_type) );
-
 		$template = 'a4';
 		if( !empty($print_type) && $print_type !== '0' ) {
 			$template  = $print_type;
-			OxygenWooSettings::debug( array( '-------------- template settings is  ------------', $template) );
 		}
 
 		$url  = self::$api_url . '/invoices/' . $invoice_id . '/pdf?template=' . urlencode($template);
@@ -534,10 +528,8 @@ class OxygenApi {
 			),
 		);
 
-		OxygenWooSettings::debug( array( '-------------- get_invoice_pdf - args of invoice pdf ------------', $args ,$url) );
 
 		$result = wp_remote_get( $url, $args );
-
 
 		if ( is_array( $result ) && isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
 

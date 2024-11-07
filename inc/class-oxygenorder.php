@@ -1927,33 +1927,16 @@ class OxygenOrder {
 	 */
 	public function oxygen_attach_pdf_to_emails( $attachments, $email_id, $order, $email ) {
 
-		$order_id = $order->get_id();
 
-		$oxygen_order_status     = str_replace( 'wc-', '', OxygenWooSettings::get_option( 'oxygen_order_status' ) );
 		$oxygen_order_attachment = str_replace( 'wc-', '', OxygenWooSettings::get_option( 'oxygen_order_attachment' ) );
 		$_oxygen_invoice         = $order->get_meta( '_oxygen_invoice_pdf_path', true );
 
-		if ( empty( $_oxygen_invoice ) ) {
-
-			if ( $order->get_status() === $oxygen_order_status ) {
-
-				$oxygen_default_document_type      = OxygenWooSettings::get_option( 'oxygen_default_document_type' );
-				$_GET['notetype']                  = ( ! empty( $oxygen_default_document_type ) ? $oxygen_default_document_type : 'invoice' ); // default to invoice.
-				$_GET['_oxygen_payment_note_type'] = $order->get_meta( '_oxygen_payment_note_type', true );
-
-				$this->create_invoice( $order_id, $order );
-			}
-			$_oxygen_invoice = $order->get_meta( '_oxygen_invoice_pdf_path', true );
-		}
-
-		if ( $order->get_status() === $oxygen_order_status ) {
-
-			if ( ! empty( $_oxygen_invoice ) && 'yes' === $oxygen_order_attachment ) {
-
-				$attachments[] = $_oxygen_invoice;
-
-			}
-		}
+        if ( ! empty( $_oxygen_invoice ) && 'yes' === $oxygen_order_attachment ) {
+            $attachments[] = $_oxygen_invoice;
+            OxygenWooSettings::debug(array( '-------- email doc attachment for order -----', $order->get_id() ) );
+        }else{
+	        OxygenWooSettings::debug(array( '-------- empty document for email attachment -----', $order->get_id() ) );
+        }
 
 		return $attachments;
 	}

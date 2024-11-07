@@ -8,8 +8,8 @@ Requires at least: 5.5
 Tested up to: 6.6.2
 WC requires at least: 4.7
 WC tested up to: 9.3.3
-Version: 1.0.32
-Stable tag: 1.0.32
+Version: 1.0.33
+Stable tag: 1.0.33
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -93,6 +93,9 @@ Yes. An Oxygen tech support specialist can be connected through a remote desktop
 14.Oxygen Payment Modal Apple Devices
 
 == Changelog ==
+
+= 1.0.33 =
+* Fixed bug with email attachments with order's details , oxygen plugin attaches document on order's details and send it to customer email (**SOS** option oxygen_order_attachment must be checked)
 
 = 1.0.32 =
 * Fixed contacts (company/client contact in pelatologio app) for creating invoice/notices (one company contact allowed per vat number)

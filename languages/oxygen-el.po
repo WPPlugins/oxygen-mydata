@@ -228,6 +228,10 @@ msgstr "Απόδειξη"
 msgid "Invoice"
 msgstr "Τιμολόγιο"
 
+#: inc/class-oxygenorder.php:1458
+msgid "The following errors were found when creating a new contact:"
+msgstr "Βρέθηκαν τα παρακάτω σφάλματα κατά τη δημιουργία νέας επαφής:"
+
 #: inc/class-oxygenorder.php:1442 inc/class-oxygenwoosettings.php:288
 msgid "Notice"
 msgstr "Ειδοποίηση"

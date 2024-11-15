@@ -4,7 +4,7 @@
  *
  * @package Oxygen
  * @summary Class to add WooCommerce order hooks
- * @version 1.0.35
+ * @version 1.0.36
  * @since  1.0.0
  */
 
@@ -482,10 +482,11 @@ class OxygenOrder {
 
 				if (empty($contact_by_vat['data'])) { /* No existing contact */
 
-					$new_contact = self::create_new_contact($order, $get_billing_vat_info);
-					$oxygen_customer_id = $new_contact['id'];
-
-					OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "No existing contact found by VAT. Created new contact with ID: {$oxygen_customer_id}")));
+					$new_contact = self::create_new_contact($order, $get_billing_vat_info); /* returns false in case of error */
+					if($new_contact) {
+						$oxygen_customer_id = $new_contact['id'];
+						OxygenWooSettings::debug( array( self::format_debug_message( $notetype, $doc_key, "No existing contact found by VAT. Created new contact with ID: {$oxygen_customer_id}" ) ) );
+					}
 					return $oxygen_customer_id;
 
 				} else {
@@ -501,8 +502,10 @@ class OxygenOrder {
 									/* Checkout email differs from contact's email and VAT number */
 
 									$new_contact = self::create_new_contact($order, $get_billing_vat_info);
-									$oxygen_customer_id = $new_contact['id'];
-									OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "Checkout email '{$checkout_email}' differs from contact's email or VAT. Created new contact with ID: {$oxygen_customer_id}")));
+									if($new_contact) {
+										$oxygen_customer_id = $new_contact['id'];
+										OxygenWooSettings::debug( array( self::format_debug_message( $notetype, $doc_key, "Checkout email '{$checkout_email}' differs from contact's email or VAT. Created new contact with ID: {$oxygen_customer_id}" ) ) );
+									}
 									return $oxygen_customer_id;
 
 								} else { /* Contact VAT data are filled AND checkout email matches */
@@ -515,8 +518,10 @@ class OxygenOrder {
 							} else { /* Contact type is not 'C' */
 
 								$new_contact = self::create_new_contact($order, $get_billing_vat_info);
-								$oxygen_customer_id = $new_contact['id'];
-								OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "Contact type is not 'C'. Created new contact with ID: {$oxygen_customer_id}")));
+								if($new_contact) {
+									$oxygen_customer_id = $new_contact['id'];
+									OxygenWooSettings::debug( array( self::format_debug_message( $notetype, $doc_key, "Contact type is not 'C'. Created new contact with ID: {$oxygen_customer_id}" )));
+								}
 								return $oxygen_customer_id;
 							}
 						}
@@ -528,8 +533,10 @@ class OxygenOrder {
 							/* Checkout email differs from contact's email and VAT number */
 
 							$new_contact = self::create_new_contact($order, $get_billing_vat_info);
-							$oxygen_customer_id = $new_contact['id'];
-							OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "Checkout email '{$checkout_email}' differs from contact's email or VAT. Created new contact with ID: {$oxygen_customer_id}")));
+							if($new_contact) {
+								$oxygen_customer_id = $new_contact['id'];
+								OxygenWooSettings::debug( array( self::format_debug_message( $notetype, $doc_key, "Checkout email '{$checkout_email}' differs from contact's email or VAT. Created new contact with ID: {$oxygen_customer_id}" ) ));
+							}
 							return $oxygen_customer_id;
 
 						} else { /* Contact VAT data are filled AND checkout email matches */
@@ -560,8 +567,14 @@ class OxygenOrder {
 				if (empty($contact_by_email['data'])) {
 
 					$new_contact = self::create_new_contact($order, $get_billing_vat_info);
-					$oxygen_customer_id = $new_contact['id'];
-					OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "No existing contact found by email. Created new contact with ID: {$oxygen_customer_id}")));
+					if($new_contact) {
+						$oxygen_customer_id = $new_contact['id'];
+						OxygenWooSettings::debug( array(
+							self::format_debug_message( $notetype,
+								$doc_key,
+								"No existing contact found by email. Created new contact with ID: {$oxygen_customer_id}" )
+						) );
+					}
 					return $oxygen_customer_id;
 
 				} else {
@@ -581,8 +594,14 @@ class OxygenOrder {
 							} else { /* Contact type is not 'P' */
 
 								$new_contact = self::create_new_contact($order, $get_billing_vat_info);
-								$oxygen_customer_id = $new_contact['id'];
-								OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "Contact type is not 'P'. Created new contact with ID: {$oxygen_customer_id}")));
+								if($new_contact) {
+									$oxygen_customer_id = $new_contact['id'];
+									OxygenWooSettings::debug( array(
+										self::format_debug_message( $notetype,
+											$doc_key,
+											"Contact type is not 'P'. Created new contact with ID: {$oxygen_customer_id}" )
+									) );
+								}
 								return $oxygen_customer_id;
 							}
 						}
@@ -598,8 +617,14 @@ class OxygenOrder {
 
 						} else {
 							$new_contact = self::create_new_contact($order, $get_billing_vat_info);
-							$oxygen_customer_id = $new_contact['id'];
-							OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "Existing contact is not personal. Created new contact with ID: {$oxygen_customer_id}")));
+							if($new_contact) {
+								$oxygen_customer_id = $new_contact['id'];
+								OxygenWooSettings::debug( array(
+									self::format_debug_message( $notetype,
+										$doc_key,
+										"Existing contact is not personal. Created new contact with ID: {$oxygen_customer_id}" )
+								) );
+							}
 							return $oxygen_customer_id;
 						}
 					}
@@ -611,8 +636,14 @@ class OxygenOrder {
 				OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "Checkout email is empty. Creating new contact.")));
 
 				$new_contact = self::create_new_contact($order, $get_billing_vat_info);
-				$oxygen_customer_id = $new_contact['id'];
-				OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "Created new contact with ID: {$oxygen_customer_id}")));
+				if($new_contact) {
+					$oxygen_customer_id = $new_contact['id'];
+					OxygenWooSettings::debug( array(
+						self::format_debug_message( $notetype,
+							$doc_key,
+							"Created new contact with ID: {$oxygen_customer_id}" )
+					) );
+				}
 				return $oxygen_customer_id;
 			}
 
@@ -647,9 +678,14 @@ class OxygenOrder {
 						OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "No existing contact found by VAT or email. Creating new contact.")));
 
 						$new_contact = self::create_new_contact($order, $get_billing_vat_info);
-						$oxygen_customer_id = $new_contact['id'];
-
-						OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "Created new contact with ID: {$oxygen_customer_id}")));
+						if($new_contact) {
+							$oxygen_customer_id = $new_contact['id'];
+							OxygenWooSettings::debug( array(
+								self::format_debug_message( $notetype,
+									$doc_key,
+									"Created new contact with ID: {$oxygen_customer_id}" )
+							) );
+						}
 						return $oxygen_customer_id;
 
 					} else {
@@ -673,8 +709,14 @@ class OxygenOrder {
 					OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "Checkout email is empty. Creating new contact.")));
 
 					$new_contact = self::create_new_contact($order, $get_billing_vat_info);
-					$oxygen_customer_id = $new_contact['id'];
-					OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "Created new contact with ID: {$oxygen_customer_id}")));
+					if($new_contact) {
+						$oxygen_customer_id = $new_contact['id'];
+						OxygenWooSettings::debug( array(
+							self::format_debug_message( $notetype,
+								$doc_key,
+								"Created new contact with ID: {$oxygen_customer_id}" )
+						) );
+					}
 					return $oxygen_customer_id;
 				}
 
@@ -689,9 +731,14 @@ class OxygenOrder {
 
 					/* TODO CREATE NEW CONTACT WITH BILLING EMAIL AND VAT AND MAKE THE REST */
 					$new_contact = self::create_new_contact($order, $get_billing_vat_info);
-					$oxygen_customer_id = $new_contact['id'];
-
-					OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "No existing contact found by email. Created new contact with ID: {$oxygen_customer_id}")));
+					if($new_contact) {
+						$oxygen_customer_id = $new_contact['id'];
+						OxygenWooSettings::debug( array(
+							self::format_debug_message( $notetype,
+								$doc_key,
+								"No existing contact found by email. Created new contact with ID: {$oxygen_customer_id}" )
+						) );
+					}
 					return $oxygen_customer_id;
 
 				} else {
@@ -978,7 +1025,7 @@ class OxygenOrder {
             if($option_oxygen_products_variations === 'yes'){
 
 	            $item_product = wc_get_product( $item->get_product_id() );
-	            OxygenWooSettings::debug( array('------always parent sku ',$item_product) );
+	            OxygenWooSettings::debug( array('------always parent sku product code ',$item_product->get_sku()) );
 
             }else{
 	            if ( !empty( $product_variation_id ) && $product_variation_id !== 0) {
@@ -987,7 +1034,7 @@ class OxygenOrder {
 		            $item_product = wc_get_product( $item->get_product_id() );
 	            }
 
-	            OxygenWooSettings::debug( array('------NOT $option_oxygen_products_variations ',$item_product) );
+	            OxygenWooSettings::debug( array('------NOT $option_oxygen_products_variations product code ',$item_product->get_sku()) );
 
             }
 
@@ -1390,11 +1437,24 @@ class OxygenOrder {
         $log = array( '----------------- CONTACT IS -----------------', $contact );
         OxygenWooSettings::debug( $log );
 
-        if ( !is_array( $contact ) || !isset( $contact['id'] ) ) {
+	    if ( !is_array( $contact ) || !isset( $contact['id'] ) ) {
 
-            WC_Admin_Notices::add_custom_notice( 'oxygen_contact_error', '<p>' . __( 'Could not create contact', 'oxygen' ).'</p>' );
-            return false;
-        }
+		    WC_Admin_Notices::add_custom_notice( 'oxygen_contact_error', '<p>' . __( 'Could not create contact', 'oxygen' ).'</p>' );
+
+		    if (!empty($contact['errors'])) {
+			    // Collect all error messages.
+			    $error_messages = array();
+			    foreach ($contact['errors'] as $field => $messages) {
+				    foreach ($messages as $message) {
+					    $error_messages[] = $message;
+				    }
+			    }
+			    $errors_html = implode(' | ', $error_messages);
+			    // Add the notice using WC_Admin_Notices.
+			    WC_Admin_Notices::add_custom_notice( 'oxygen_contact_error', '<p><strong>' . __('The following errors were found when creating a new contact:', 'oxygen') . '</strong></p><p>' . $errors_html . '</p>' );
+		    }
+		    return false;
+	    }
 
         return $contact;
 

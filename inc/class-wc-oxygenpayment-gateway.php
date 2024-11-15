@@ -3,7 +3,7 @@
  * WC oxygen payment gateway
  *
  * @package Oxygen Payments
- * @version 1.0.35
+ * @version 1.0.36
  * @author Oxygen
  * @since 1.0.0
  *
@@ -461,9 +461,11 @@ function process_customer_data( $order ): string
 			if( empty($contact_by_vat['data'])){
 
 				$new_contact = OxygenOrder::create_new_contact($order, $get_billing_vat_info);
-				$oxygen_customer_id = $new_contact['id'];
-
-				OxygenWooSettings::debug( array('new customer id is ONE'));
+				if($new_contact){
+					$oxygen_customer_id = $new_contact['id'];
+					OxygenWooSettings::debug( array('new customer id is ONE'));
+				}
+				return $oxygen_customer_id;
 
 			} else {
 				if ( count( $contact_by_vat['data'] ) > 1 ) { /* Multiple contacts for the same VAT */
@@ -477,9 +479,10 @@ function process_customer_data( $order ): string
 								/* Checkout email differs from contact's email and VAT number */
 
 								$new_contact        = OxygenOrder::create_new_contact( $order, $get_billing_vat_info );
-								$oxygen_customer_id = $new_contact['id'];
-								OxygenWooSettings::debug( array( "Checkout email '{$checkout_email}' differs from contact's email or VAT. Created new contact with ID: {$oxygen_customer_id}" ) );
-
+								if($new_contact) {
+									$oxygen_customer_id = $new_contact['id'];
+									OxygenWooSettings::debug( array( "Checkout email '{$checkout_email}' differs from contact's email or VAT. Created new contact with ID: {$oxygen_customer_id}" ) );
+								}
 								return $oxygen_customer_id;
 							} else { /* Contact VAT data are filled AND checkout email matches */
 
@@ -491,9 +494,10 @@ function process_customer_data( $order ): string
 						} else { /* Contact type is not 'C' */
 
 							$new_contact        = OxygenOrder::create_new_contact( $order, $get_billing_vat_info );
-							$oxygen_customer_id = $new_contact['id'];
-							OxygenWooSettings::debug( array( "Contact type is not 'C'. Created new contact with ID: {$oxygen_customer_id}" ) );
-
+							if($new_contact) {
+								$oxygen_customer_id = $new_contact['id'];
+								OxygenWooSettings::debug( array( "Contact type is not 'C'. Created new contact with ID: {$oxygen_customer_id}" ) );
+							}
 							return $oxygen_customer_id;
 						}
 					}
@@ -504,9 +508,10 @@ function process_customer_data( $order ): string
 						/* Checkout email differs from contact's email and VAT number */
 
 						$new_contact        = OxygenOrder::create_new_contact( $order, $get_billing_vat_info );
-						$oxygen_customer_id = $new_contact['id'];
-						OxygenWooSettings::debug( array( "Checkout email '{$checkout_email}' differs from contact's email or VAT. Created new contact with ID: {$oxygen_customer_id}" ) );
-
+						if($new_contact) {
+							$oxygen_customer_id = $new_contact['id'];
+							OxygenWooSettings::debug( array( "Checkout email '{$checkout_email}' differs from contact's email or VAT. Created new contact with ID: {$oxygen_customer_id}" ) );
+						}
 						return $oxygen_customer_id;
 					} else { /* Contact VAT data are filled AND checkout email matches */
 
@@ -537,8 +542,10 @@ function process_customer_data( $order ): string
 				if (empty($contact_by_email['data'])) {
 
 					$new_contact = OxygenOrder::create_new_contact($order, $get_billing_vat_info);
-					$oxygen_customer_id = $new_contact['id'];
-					OxygenWooSettings::debug(array("No existing contact found by email. Created new contact with ID: {$oxygen_customer_id}"));
+					if($new_contact) {
+						$oxygen_customer_id = $new_contact['id'];
+						OxygenWooSettings::debug( array( "No existing contact found by email. Created new contact with ID: {$oxygen_customer_id}" ) );
+					}
 					return $oxygen_customer_id;
 
 				} else {
@@ -560,8 +567,10 @@ function process_customer_data( $order ): string
 							}else { /* Contact type is not 'P' */
 
 								$new_contact = OxygenOrder::create_new_contact($order, $get_billing_vat_info);
-								$oxygen_customer_id = $new_contact['id'];
-								OxygenWooSettings::debug(array("Contact type is not 'P'. Created new contact with ID: {$oxygen_customer_id}"));
+								if($new_contact) {
+									$oxygen_customer_id = $new_contact['id'];
+									OxygenWooSettings::debug( array( "Contact type is not 'P'. Created new contact with ID: {$oxygen_customer_id}" ) );
+								}
 								return $oxygen_customer_id;
 							}
 						}
@@ -577,8 +586,10 @@ function process_customer_data( $order ): string
 
 						} else {
 							$new_contact = OxygenOrder::create_new_contact($order, $get_billing_vat_info);
-							$oxygen_customer_id = $new_contact['id'];
-							OxygenWooSettings::debug(array("Existing contact is not personal. Created new contact with ID: {$oxygen_customer_id}"));
+							if($new_contact) {
+								$oxygen_customer_id = $new_contact['id'];
+								OxygenWooSettings::debug( array( "Existing contact is not personal. Created new contact with ID: {$oxygen_customer_id}" ) );
+							}
 							return $oxygen_customer_id;
 						}
 					}
@@ -590,8 +601,10 @@ function process_customer_data( $order ): string
 				OxygenWooSettings::debug(array("Checkout email is empty. Creating new contact."));
 
 				$new_contact = OxygenOrder::create_new_contact($order, $get_billing_vat_info);
-				$oxygen_customer_id = $new_contact['id'];
-				OxygenWooSettings::debug(array("Created new contact with ID: {$oxygen_customer_id}"));
+				if($new_contact) {
+					$oxygen_customer_id = $new_contact['id'];
+					OxygenWooSettings::debug( array( "Created new contact with ID: {$oxygen_customer_id}" ) );
+				}
 				return $oxygen_customer_id;
 			}
 		}

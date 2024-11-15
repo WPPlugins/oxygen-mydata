@@ -8,8 +8,8 @@ Requires at least: 5.5
 Tested up to: 6.7
 WC requires at least: 4.7
 WC tested up to: 9.4.1
-Version: 1.0.35
-Stable tag: 1.0.35
+Version: 1.0.36
+Stable tag: 1.0.36
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,22 +77,27 @@ Yes. An Oxygen tech support specialist can be connected through a remote desktop
 
 == Screenshots ==
 
-1. Oxygen settings 1.
-2. Oxygen settings 2.
-3. Oxygen settings 3.
-4. Oxygen settings in Greek 1.
-5. Oxygen settings in Greek 2.
-6. Oxygen settings in Greek 3.
-7. Oxygen metabox on order edit screen.
-8. My account page invoice view action.
-9. Oxygen Payments on Payments Methods Woocommerce
-10.Oxygen Payments on Plugin settings
-11.Oxygen Payments option on Checkout page
-12.Oxygen Payment Modal
-13.Oxygen Payment Modal Android Devices
-14.Oxygen Payment Modal Apple Devices
+1. Oxygen Payments on Payments Methods WooCommerce
+2. Oxygen Payments option on Checkout page
+3. Oxygen Payment Modal
+4. Oxygen Payment Modal Android Devices
+5. Oxygen Payment Modal Apple Devices
+6. Oxygen settings 1
+7. Oxygen settings 2
+8. Oxygen settings 3
+9. Oxygen settings in Greek 1
+10. Oxygen settings in Greek 2
+11. Oxygen settings in Greek 3
+12. Oxygen settings in Greek 4
+13. Oxygen settings in Greek 5
+14. Orders page WooCommerce download/view Oxygen documents
+15. Oxygen metabox on order edit screen
+16. My account page invoice view action
 
 == Changelog ==
+
+= 1.0.36 =
+* Add extra messages during new contacts creation , when an invoice/receipt created - missing data fields
 
 = 1.0.35 =
 * minor fixes
@@ -100,7 +105,7 @@ Yes. An Oxygen tech support specialist can be connected through a remote desktop
 = 1.0.34 =
 * Fixed bug for oxygen payments , on user's pay order page
 * Documents pdf no longer save in oxygen folder , because of waste of space
-* Add option to use always parent sku code for variations products , on oxygen settings
+* Added option to use always parent sku code for variations products , on oxygen settings
 * Change buttons and texts design on admin' s orders main page in woocommerce
 * Change buttons and texts design in order's page meta box data
 

@@ -8,8 +8,8 @@ Requires at least: 5.5
 Tested up to: 6.7
 WC requires at least: 4.7
 WC tested up to: 9.4.1
-Version: 1.0.34
-Stable tag: 1.0.34
+Version: 1.0.35
+Stable tag: 1.0.35
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,8 +94,15 @@ Yes. An Oxygen tech support specialist can be connected through a remote desktop
 
 == Changelog ==
 
+= 1.0.35 =
+* minor fixes
+
 = 1.0.34 =
-* Fixed bug with email attachments with order's details , oxygen plugin attaches document on order's details and send it to customer email (**SOS** option oxygen_order_attachment must be checked)
+* Fixed bug for oxygen payments , on user's pay order page
+* Documents pdf no longer save in oxygen folder , because of waste of space
+* Add option to use always parent sku code for variations products , on oxygen settings
+* Change buttons and texts design on admin' s orders main page in woocommerce
+* Change buttons and texts design in order's page meta box data
 
 = 1.0.33 =
 * Fixed bug with email attachments with order's details , oxygen plugin attaches document on order's details and send it to customer email (**SOS** option oxygen_order_attachment must be checked)

@@ -5,7 +5,7 @@
  * @package Oxygen
  * Oxygen MyData Class File
  *
- * @version 1.0.0
+ * @version 1.0.34
  * @since  1.0.0
  */
 
@@ -89,6 +89,8 @@ class Oxygen {
 		);
 
 		wp_enqueue_script( 'oxygen_js', OXYGEN_PLUGIN_URL . '/js/oxygen.js', array(), '1.0.0', $args );
+		wp_enqueue_style( 'oxygen_styles_css', OXYGEN_PLUGIN_URL . 'assets/oxygen_styles.css', array(), null );
+
 	}
 
     /**
@@ -96,6 +98,8 @@ class Oxygen {
      */
     public function oxygen_load_settings() {
         wp_enqueue_script( 'oxygen_settings_js', OXYGEN_PLUGIN_URL . '/js/oxygen_settings.js', array(), '1.0.0', true );
+	    wp_enqueue_style( 'oxygen_styles_css', OXYGEN_PLUGIN_URL . 'assets/oxygen_styles.css', array(), null );
+
     }
 
 	/**

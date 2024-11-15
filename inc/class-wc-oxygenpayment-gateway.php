@@ -3,7 +3,7 @@
  * WC oxygen payment gateway
  *
  * @package Oxygen Payments
- * @version 1.0.0
+ * @version 1.0.34
  * @author Oxygen
  * @since 1.0.0
  *
@@ -22,6 +22,7 @@ if ( ! in_array( 'woocommerce/woocommerce.php', $active_plugins ) ) {
 }
 
 add_action( 'plugins_loaded', 'init_oxygen_payment_gateway', 11 );
+
 
 /**
  * This function initialize payment way
@@ -209,6 +210,9 @@ function init_oxygen_payment_gateway() {
 							WC()->session->set( 'payment_link', $payment_link );
 
 							$checkout_url = $this->get_return_url( $order );
+
+							OxygenWooSettings::debug( array('---- checkout url is '.$checkout_url) );
+
 							$redirect_url = add_query_arg(
 								array(
 									'order-pay' => $order_id,
@@ -216,6 +220,8 @@ function init_oxygen_payment_gateway() {
 								),
 								$checkout_url
 							);
+
+							OxygenWooSettings::debug( array('---- redirect url is '.$redirect_url) );
 
 							WC()->session->set( 'thankyou_link', $redirect_url );
 							WC()->session->set( 'order_id', $order_id );
@@ -295,6 +301,34 @@ function init_oxygen_payment_gateway() {
                                                         </div>
                                                     </div>
                                                 </div>';
+
+
+							if ( is_wc_endpoint_url( 'order-pay' ) && isset( $_GET['pay_for_order'] ) && $_GET['pay_for_order'] === 'true' ) {
+
+								echo '<script src="' . includes_url( 'js/jquery/jquery.js' ) . '"></script>
+										<script src=' . OXYGEN_PLUGIN_URL . 'js/bootstrap.min.js></script>
+										<script src=' . OXYGEN_PLUGIN_URL . 'js/custom_payment.js></script>' . $modal_payment.
+								     '<link rel="stylesheet" href="'. OXYGEN_PLUGIN_URL . 'assets/my_styles.css">';
+
+								$pay_for_order_url = $order->get_checkout_payment_url( true );
+
+								$redirect_url = add_query_arg(
+									array(
+										'pay_for_order' => 'true',
+										'key'       => $order->get_order_key(),
+										'show_modal'    => 'true'
+									),
+									$pay_for_order_url
+								);
+
+								return array(
+									'result'   => 'success',
+									'redirect' => $redirect_url,
+									'messages' => '<script src=' . OXYGEN_PLUGIN_URL . 'js/bootstrap.min.js></script><script src=' . OXYGEN_PLUGIN_URL . 'js/custom_payment.js></script>' . $modal_payment,
+
+								);
+
+							}
 
 							return array(
 								'result'   => 'success',
@@ -623,3 +657,104 @@ function payment_oxygen_load_scripts() {
 }
 
 add_action( 'wp_enqueue_scripts', 'payment_oxygen_load_scripts' );
+
+function enqueue_custom_payment_script() {
+	if ( is_wc_endpoint_url( 'order-pay' ) && isset( $_GET['show_modal'] ) && $_GET['show_modal'] === 'true' ) {
+		wp_enqueue_script( 'custom_payment_js', OXYGEN_PLUGIN_URL . 'js/custom_payment.js', array('jquery'), null, true );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'enqueue_custom_payment_script' );
+
+
+add_action( 'wp_footer', 'display_custom_div_on_pay_for_order' );
+function display_custom_div_on_pay_for_order() {
+
+	// Check if `show_modal=true` is in the URL
+	if ( isset( $_GET['show_modal'] ) && $_GET['show_modal'] === 'true' ) {
+
+		$order_id = get_query_var( 'order-pay' );
+		OxygenWooSettings::debug( array( 'oxygen payment via pay_for_order customer page , order id is ' .$order_id) );
+
+		$order = wc_get_order( $order_id );
+		$amount       = $order->get_total();
+		$order_number = $order->get_order_number();
+		$payment_link = WC()->session->get( 'payment_link' );
+
+		echo '<div class="my_modal" id="openOxyPayment" tabindex="-1" role="dialog" aria-labelledby="openOxyPaymentTitle" aria-hidden="true" style="display:none;z-index: 9999;">
+            <div class="overlay_loader" style="display: none;">
+                <div class="overlay__inner">
+                    <div class="overlay__content">
+                        <span class="spinner"></span>
+                        <div class="response_payment"></div>
+                    </div>
+                </div>
+            </div>
+              <div class="my_modal-dialog" role="document">
+                <div class="my_modal-content">
+                  <div class="my_modal-body">
+                    <div class="close_payment"><img src="' . OXYGEN_PLUGIN_URL . 'assets/icon-delete-active.svg" /></div>
+                    <div class="left_side_oxy_woo">
+                        <div style="padding:20px 64px;">
+                            <div class="mainlogo" style="padding-bottom: 48px;">
+                                <a href="https://www.pelatologio.gr" target="_blank"><img src="' . OXYGEN_PLUGIN_URL . 'assets/logo-oxygen-payments-negative.svg"></a>
+                            </div>
+                            <div style="font-weight:normal;font-size:14px;">'.__('Order\'s Number:', 'oxygen').'</div>
+                            <div style="font-weight:bold;font-size:14px;padding-bottom:40px;box-shadow: inset 0 -1px 0 0 #fcfcfc;">' . $order_number . '</div>
+                            <div style="font-weight:800;display:flex; justify-content:space-between;padding:40px 0;"">
+                                <p>'.__( 'Total' , 'oxygen').'</p>
+                               <p>' . $amount . '€</p>
+                            </div>
+                        </div>
+                        <div class="payment_footer parent">
+                            <div class="payment_footer">Powered by <a href="https://www.pelatologio.gr" target="_blank">
+                                <img src="' . OXYGEN_PLUGIN_URL . 'assets/logo-horizontal-negative.webp" style="margin-left:5px;max-width:80px!important;width: 80px!important;"/></a>
+                            </div>
+                            <div class="payment_footer">
+                                <a href="https://www.pelatologio.gr/page.php?id=71&sub1=4&sub2=70&lang=1" target="_blank"><p style="margin-right:10px;">Terms</p></a>
+                                <a href="https://www.pelatologio.gr/page.php?id=78&sub1=4&sub2=70&lang=1" target="_blank"><p>Privacy Policy</p></a>
+                            </div>
+                        </div>
+                    </div>
+                    <iframe id="iframe" src="' . $payment_link . '" width="100%" height="auto" style="min-height:608px;" allow="payment"></iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="full_cover_mobile" style="display:none;">
+                <div class="overlay_loader" style="display: none;">
+                    <div class="overlay__inner">
+                        <div class="overlay__content">
+                            <span class="spinner"></span>
+                            <div class="response_payment"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mainlogo">
+                    <a href="https://www.pelatologio.gr" target="_blank"><img src="' . OXYGEN_PLUGIN_URL . 'assets/logo-oxygen-payments-negative.svg"></a>
+                    <div class="close_payment"><img src="' . OXYGEN_PLUGIN_URL . 'assets/icon-delete-active-white.svg" /></div>
+                </div>
+                <iframe id="iframe" allow="payment" src="' . $payment_link . '" width="100%" height="auto" style="min-height:800px;"></iframe>
+                <div class="left_side_oxy_woo">
+                    <div class="first_left">
+                        <div style="font-weight:normal;font-size:14px;">'.__('Order\'s Number:', 'oxygen').'</div>
+                        <div style="font-weight:bold;font-size:14px;padding-bottom:40px;box-shadow: inset 0 -1px 0 0 #fcfcfc;">' . $order_number . '</div>
+                        <div style="font-weight:800;display:flex; justify-content:space-between;padding:40px 0;">
+                           <p>'.__( 'Total' , 'oxygen').'</p>
+                           <p>' . $amount . '€</p>
+                        </div>
+                         <div class="payment_footer mob">
+                            <div class="payment_footer">
+                                Powered by <a href="https://www.pelatologio.gr" target="_blank">
+                                <img alt="OXYEGN" src="' . OXYGEN_PLUGIN_URL . 'assets/logo-horizontal-negative.webp" style="margin-left:5px;width:80px; margin-top: 3px;"/></a>
+                            </div>
+                            <div class="payment_footer">
+                                <a href="https://www.pelatologio.gr/page.php?id=71&sub1=4&sub2=70&lang=1" target="_blank"><p style="margin-right:10px;">Terms</p></a>
+                                <a href="https://www.pelatologio.gr/page.php?id=78&sub1=4&sub2=70&lang=1" target="_blank"><p>Privacy Policy</p></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>';
+	}
+
+}

@@ -2,7 +2,7 @@
  * Oxygen Payment Js code for handling modal windows of payment
  *
  * @package Oxygen Payments
- * @version 1.0.0
+ * @version 1.0.34
  * @author Oxygen
  * @since 1.0.0
  *
@@ -13,11 +13,43 @@ jQuery( document ).ready(
 
 	function ( $ ) {
 
-		$.blockUI( { message: '' } );
+		// var searchParams = new URLSearchParams(window.location.search);
+		//
+		// if (searchParams.get('pay_for_order') === 'true' && searchParams.get('show_modal') === 'true') {
+		//
+		// 	console.log(searchParams.get('pay_for_order') + " " + searchParams.get('show_modal'));
+		//
+		// 	if ($(window).width() < 1024) {
+		// 		$('.full_cover_mobile').show();
+		// 	} else {
+		// 		$("#openOxyPayment").show();
+		// 	}
+		//
+		// 	$(".close_payment").click(
+		// 		function () {
+		// 			$("#openOxyPayment").hide();
+		// 			$(".full_cover_mobile").hide();
+		// 		}
+		// 	);
+		//
+		// } else {}
+
+		// $.blockUI( { message: '' } );
+
+		$.blockUI({
+			message: '',
+			css: {
+				border: 'none',
+				padding: '15px',
+				backgroundColor: '#000',
+				opacity: 0.5,
+				color: '#fff'
+			}
+		});
 
 		if ($( window ).width() < 1024) {
-				$( '.full_cover_mobile' ).show();
-				$.unblockUI();
+			$( '.full_cover_mobile' ).show();
+			$.unblockUI();
 
 		} else {
 			$( "#openOxyPayment" ).show();
@@ -56,7 +88,8 @@ jQuery( document ).ready(
 					success: function (response) {
 						if (response !== '' && response !== null) {
 							let parsed = JSON.parse( response );
-
+							console.log("here you arre");
+							console.log(parsed);
 							if (parsed['status'] === 'is_paid' && parsed['redirect'] !== '') {
 								let redirection_link = parsed['redirect'];
 								var value = redirection_link.substring(redirection_link.lastIndexOf('&') + 1);

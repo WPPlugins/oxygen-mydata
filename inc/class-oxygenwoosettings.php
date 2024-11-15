@@ -4,7 +4,7 @@
  *
  * @package Oxygen
  * @summary Class to add WooCommerce settings tab and fields, WooCOmmerce categories fields
- * @version 1.0.0
+ * @version 1.0.34
  * @since  1.0.0
  */
 
@@ -328,6 +328,20 @@ class OxygenWooSettings {
 			'name'     => __( 'Fetch invoice data via vat number (VIES) on checkout page', 'oxygen' ),
 			'desc_tip' => __( 'The Oxygen plugin will search through TAXISNET for Greek vat numbers or through VIES for intra-EU vat numbers and fill in the necessary fields for pricing on the checkout page', 'oxygen' ),
 			'id'       => 'oxygen_fetch_vat_fields',
+			'type'     => 'checkbox',
+		);
+
+		$settings['oxygen_products_settings_header'] = array(
+			'name' => '',
+			'id'   => 'oxygen_products_settings_header',
+			'type' => 'html',
+			'html' => '<h4>' . __( 'Products settings receipt/invoice creating', 'oxygen' ) . '</h4>',
+		);
+
+		$settings['oxygen_products_variations'] = array(
+			'name'     => __( 'Use parent product SKU code for variations products', 'oxygen' ),
+			'desc_tip' => __( 'By enabling this option , variations products will use always the parent SKU code for receipt/invoice creation in pelatologio app.', 'oxygen' ),
+			'id'       => 'oxygen_products_variations',
 			'type'     => 'checkbox',
 		);
 
@@ -1424,6 +1438,9 @@ class OxygenWooSettings {
             'oxygen_default_document_type'      => get_option('oxygen_default_document_type'),
             'oxygen_logo'                       => get_option('oxygen_logo'),
             'oxygen_self_fields'                => get_option('oxygen_self_fields'),
+            'oxygen_fetch_vat_fields'           => get_option('oxygen_fetch_vat_fields'),
+            'oxygen_products_variations'        => get_option('oxygen_products_variations'),
+            'oxygen_receipt_print_type'         => get_option('oxygen_receipt_print_type'),
             'oxygen_default_receipt_doctype'    => get_option('oxygen_default_receipt_doctype'),
             'oxygen_default_invoice_doctype'    => get_option('oxygen_default_invoice_doctype'),
             'oxygen_shipping_code'              => get_option('oxygen_shipping_code'),

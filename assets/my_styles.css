@@ -248,9 +248,10 @@
 }
 
 /* this hides oxygen payment from Σελίδα πληρωμής πελάτη , if clicked from admin edit order page */
-form#order_review .wc_payment_method.payment_method_oxygen_payment{
-	display: none!important;
-}
+/*form#order_review .wc_payment_method.payment_method_oxygen_payment{*/
+/*	display: none!important;*/
+/*}*/
+/* hide this again until send via email payment link */
 
 .custom-vat-field .woocommerce-input-wrapper{
 	position: relative;
@@ -311,3 +312,4 @@ form#order_review .wc_payment_method.payment_method_oxygen_payment{
 	50%   {transform:scaleY(-1) rotate(0deg)}
 	100%  {transform:scaleY(-1) rotate(-135deg)}
 }
+

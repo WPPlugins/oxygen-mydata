@@ -58,6 +58,10 @@ msgid "Payment Note Type"
 msgstr "Τύπος Εγγράφου"
 
 #: inc/class-oxygenorder.php:278
+msgid "Create Document"
+msgstr "Δημιουργία παραστατικού"
+
+#: inc/class-oxygenorder.php:278
 msgid "Create Invoice"
 msgstr "Δημιουργία τιμολογίου"
 
@@ -247,6 +251,18 @@ msgstr "Οι ακόλουθες επιλογές χρησιμοποιούντα�
 #: inc/class-oxygenwoosettings.php:193
 msgid "Plugin Settings Instructions (PDF)"
 msgstr "Οδηγίες για τις ρυθμίσεις του Plugin (PDF)"
+
+#: inc/class-oxygenwoosettings.php:338
+msgid "Products settings receipt/invoice creating"
+msgstr "Ρυθμίσεις προϊόντων για τη δημιουργία παραστατικών"
+
+#: inc/class-oxygenwoosettings.php:342
+msgid "Use parent product SKU code for variations products"
+msgstr "Χρησιμοποιήστε τον κωδικό SKU του μητρικού προϊόντος για παραλλαγές προϊόντων"
+
+#: inc/class-oxygenwoosettings.php:343
+msgid "By enabling this option , variations products will use always the parent SKU code for receipt/invoice creation in pelatologio app."
+msgstr "Με την ενεργοποίηση αυτής της επιλογής, τα προϊόντα παραλλαγών θα χρησιμοποιούν πάντα τον γονικό κωδικό SKU για τη δημιουργία αποδείξεων/τιμολογίων στην εφαρμογή pelatologio."
 
 #: inc/class-oxygenwoosettings.php:198
 msgid "Oxygen API Key"

@@ -5,7 +5,7 @@
  * @package Oxygen
  * OxygenApi Class File
  *
- * @version 1.0.0
+ * @version 1.0.34
  * @since  1.0.0
  */
 
@@ -400,8 +400,8 @@ class OxygenApi {
 
 		$result = wp_remote_post( $url, $args );
 
-//        $log = array( '------------ result of add_invoice --------------', $args, $result );
-//        OxygenWooSettings::debug( $log, 'debug' );
+        $log = array( '------------ result of add_invoice --------------', $args, $result );
+        OxygenWooSettings::debug( $log, 'debug' );
 
 		if ( is_a( $result, 'WP_Error' ) ) {
 
@@ -504,12 +504,12 @@ class OxygenApi {
 	}
 
 	/**
-	 *  Oxygen API invocie PDF file request.
+	 *  Oxygen API invoice PDF file request.
 	 *
 	 *  @param string $invoice_id API invoice ID.
 	 *  @param string $print_type 80mm or a4 or 0 for empty
 	 *
-	 *  @return array|WP_Error The response or WP_Error on failure.
+	 *  @return string|WP_Error The response or WP_Error on failure.
 	 */
 	public static function get_invoice_pdf( $invoice_id, $print_type) {
 
@@ -530,6 +530,43 @@ class OxygenApi {
 
 
 		$result = wp_remote_get( $url, $args );
+
+//		$log = array( '------------ result of pdf --------------', $args, $result );
+//		OxygenWooSettings::debug( $log, 'debug' );
+
+		if ( is_array( $result ) && isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
+
+			return $result['response'];
+		}
+
+		return $result;
+
+	}
+
+
+	/**
+	 *  Oxygen API notice PDF file request.
+	 *
+	 *  @param string $notice_id API invoice ID.
+	 *
+	 *  @return string|WP_Error The response or WP_Error on failure.
+	 */
+	public static function get_notice_pdf( string $notice_id) {
+
+		$url  = self::$api_url . '/notices/' . $notice_id . '/pdf';
+
+		$args = array(
+			'invoice_id' => $notice_id,
+			'headers'    => array(
+				'Authorization' => 'Bearer ' . self::$api_key,
+				'Accept'        => 'application/json',
+			),
+		);
+
+		$result = wp_remote_get( $url, $args );
+
+		$log = array( '------------ result of notice pdf --------------', $args, $result );
+		OxygenWooSettings::debug( $log, 'debug' );
 
 		if ( is_array( $result ) && isset( $result['response'] ) && isset( $result['response']['code'] ) && 200 !== $result['response']['code'] ) {
 

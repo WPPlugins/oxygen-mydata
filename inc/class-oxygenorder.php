@@ -4,7 +4,7 @@
  *
  * @package Oxygen
  * @summary Class to add WooCommerce order hooks
- * @version 1.0.36
+ * @version 1.0.37
  * @since  1.0.0
  */
 

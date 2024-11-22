@@ -2,7 +2,7 @@
  * Oxygen Payment Js code for handling modal windows of payment
  *
  * @package Oxygen Payments
- * @version 1.0.36
+ * @version 1.0.37
  * @author Oxygen
  * @since 1.0.0
  *
@@ -29,18 +29,33 @@ jQuery( document ).ready(
         }
 
         /* check vies */
-        var selected_country = $('#billing_country option:selected').val();
+        var selected_country = '';
+
+        if ($('#billing_country').val() !== '') {
+            selected_country = $('#billing_country').val();
+        } else{
+            selected_country = $('#billing_country option:selected').val();
+        }
+
         check_if_is_europe_country(selected_country);
 
         $( 'input#billing_invoice' ).on('change', function () {
             /* vies check vat */
-            selected_country = $('#billing_country option:selected').val();
+            if ($('#billing_country').val() !== '') {
+                selected_country = $('#billing_country').val();
+            } else{
+                selected_country = $('#billing_country option:selected').val();
+            }
             check_if_is_europe_country(selected_country);
         });
 
         $( '#billing_country' ).on('change', function () {
             /* vies check vat */
-            selected_country = $('#billing_country option:selected').val();
+            if ($('#billing_country').val() !== '') {
+                selected_country = $('#billing_country').val();
+            } else{
+                selected_country = $('#billing_country option:selected').val();
+            }
             check_if_is_europe_country(selected_country);
         });
 

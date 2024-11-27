@@ -4,7 +4,7 @@
  *
  * @package Oxygen
  * @summary Class to add WooCommerce order hooks
- * @version 1.0.37
+ * @version 1.0.38
  * @since  1.0.0
  */
 
@@ -2294,7 +2294,7 @@ add_action( 'wp_ajax_nopriv_check_vat_action', 'handle_check_vat_action' );
 
 function enqueue_vat_check_script() {
 	// Enqueue your custom JS file
-	wp_enqueue_script( 'check_vat', OXYGEN_PLUGIN_URL . '/js/check_vat.js', array(), '1.0.0' );
+	wp_enqueue_script( 'check_vat', OXYGEN_PLUGIN_URL . 'js/check_vat.js', array());
 
 	// Pass WooCommerce parameters (like ajax_url and nonce) to your JS file
 	if ( is_checkout() ) {

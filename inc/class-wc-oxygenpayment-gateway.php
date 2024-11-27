@@ -3,7 +3,7 @@
  * WC oxygen payment gateway
  *
  * @package Oxygen Payments
- * @version 1.0.37
+ * @version 1.0.38
  * @author Oxygen
  * @since 1.0.0
  *

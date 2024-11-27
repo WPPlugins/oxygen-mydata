@@ -8,8 +8,8 @@ Requires at least: 5.5
 Tested up to: 6.7
 WC requires at least: 4.7
 WC tested up to: 9.4.1
-Version: 1.0.37
-Stable tag: 1.0.37
+Version: 1.0.38
+Stable tag: 1.0.38
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -96,8 +96,11 @@ Yes. An Oxygen tech support specialist can be connected through a remote desktop
 
 == Changelog ==
 
+= 1.0.38 =
+* Minor fixes for checking vat on checkout page (VIES)
+
 = 1.0.37 =
-* Fixed bug for (Vies) on checkout page,in case the input field billing_country , is seted and locked to specific country
+* Fixed bug for (VIES) on checkout page,in case the input field billing_country , is set and locked to specific country
 
 = 1.0.36 =
 * Add extra messages during new contacts creation , when an invoice/receipt created - missing data fields

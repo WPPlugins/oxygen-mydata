@@ -2,7 +2,7 @@
  * Oxygen Payment Js code for handling modal windows of payment
  *
  * @package Oxygen Payments
- * @version 1.0.37
+ * @version 1.0.38
  * @author Oxygen
  * @since 1.0.0
  *
@@ -20,7 +20,7 @@ jQuery( document ).ready(
         function check_if_is_europe_country(selected_country){
 
             var validEUCountries = ['AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'EL', 'ES', 'FI', 'FR', 'HR', 'HU', 'IE', 'IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK', 'XI'];
-
+            console.log("vies check " + selected_country);
             if (validEUCountries.includes(selected_country) || selected_country === 'GR') {
                 $('#vat-check-button').show();
             }else{

@@ -5,7 +5,7 @@
  * @package Oxygen
  * Oxygen MyData Class File
  *
- * @version 1.0.39
+ * @version 1.0.40
  * @since  1.0.0
  */
 

@@ -4,7 +4,7 @@
  *
  * @package Oxygen
  * @summary Class to add WooCommerce order hooks
- * @version 1.0.39
+ * @version 1.0.40
  * @since  1.0.0
  */
 
@@ -972,13 +972,22 @@ class OxygenOrder {
 
 		} else {
 
+	        $payment_method_option = $payment_methods[ $order->get_payment_method() ];
+	        if ( empty($payment_method_option)){
+		        if( !empty(get_option('oxygen_payment_default'))){
+			        $payment_method_option = get_option('oxygen_payment_default');
+		        }else{
+			        OxygenWooSettings::debug( array('------ Option for default payment method is empty ------- ',$payment_method_option) );
+		        }
+	        }
+
 			$args = array_filter(
 				array(
 					'numbering_sequence_id' => OxygenWooSettings::get_option( 'oxygen_num_sequence' . $doc_key ),
 					'issue_date'            => wp_date( 'Y-m-d' ),
 					'document_type'         => $document_types[ $doc_key ], // p or rp if physical product exists.
 					'mydata_document_type'  => $mydata_types[ $doc_key ],
-					'payment_method_id'     => $payment_methods[ $order->get_payment_method() ],
+					'payment_method_id'     => $payment_method_option,
 					'contact_id'            => $oxygen_customer_id,
 					'is_paid'               => ( OxygenWooSettings::get_option( 'oxygen_is_paid' ) === 'yes' ? true : false ),
 					'language'              => $language_to_print,

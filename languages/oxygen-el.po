@@ -507,6 +507,15 @@ msgstr "Κατάσταση παραγγελίας μετά από την επι�
 msgid "This will add WooCommerce logs for Oxygen plugin actions"
 msgstr "Ενεργοποιεί αρχεία καταγραφής σφαλμάτων για το πρόσθετο Oxygen"
 
+#: inc/class-oxygenwoosettings.php:496
+msgid "Default payment method"
+msgstr "Προκαθορισμένος τρόπος πληρωμής"
+
+#: inc/class-oxygenwoosettings.php:497
+msgid "In case of an empty payment method in the order details, the selected payment method will be executed."
+msgstr "Σε περίπτωση κενού τρόπου πληρωμής στα στοιχεία της παραγγελίας , θα εφαρμόζεται ο επιλεγμένος τρόπος πληρωμής."
+
+
 #: inc/class-oxygenwoosettings.php:568
 msgid "Inactive"
 msgstr "Ανενεργό"

@@ -3,7 +3,7 @@
  * WC oxygen payment gateway
  *
  * @package Oxygen Payments
- * @version 1.0.39
+ * @version 1.0.40
  * @author Oxygen
  * @since 1.0.0
  *
@@ -92,11 +92,17 @@ function init_oxygen_payment_gateway() {
 
 							if ( 200 !== $status ) {
 
-								WC_Admin_Notices::add_custom_notice( 'oxygen_payments_saved',   sprintf(
-									'<p>%s <a href="https://app.pelatologio.gr/settings_marketplace.php?m=500" target="_blank">%s</a></p>',
-									__('Oxygen Payments are not activated. Sign up here to enable them.', 'text-domain'),
-									__('Oxygen Payments', 'text-domain')
-								));
+								if ( ! get_option( 'oxygen_payments_notice_enabled_shown' ) ) {
+									WC_Admin_Notices::add_custom_notice( 'oxygen_payments_saved',
+										sprintf(
+											'<p>%s <a href="https://app.pelatologio.gr/settings_marketplace.php?m=500" target="_blank">%s</a></p>',
+											__( 'Oxygen Payments are not activated. Sign up here to enable them.',
+												'text-domain' ),
+											__( 'Oxygen Payments', 'text-domain' )
+										) );
+									/* set flag that this message shown and dismissed */
+									update_option( 'oxygen_payments_notice_enabled_shown', true );
+								}
 								$this->enabled = 'no';
 							} else {
 

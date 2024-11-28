@@ -3,7 +3,7 @@
  * Request Handle Message for Oxygen Payment
  *
  * @package Oxygen Payments
- * @version 1.0.38
+ * @version 1.0.39
  * @author Oxygen
  * @since 1.0.0
  *

@@ -6,7 +6,7 @@
  * Author URI: https://pelatologio.gr/
  * Text Domain: oxygen
  * Domain Path: /languages/
- * Version: 1.0.38
+ * Version: 1.0.39
  * Requires at least: 5.5
  * Tested up to: 6.7
  * WC requires at least: 4.7
@@ -21,7 +21,7 @@
  * along with Oxygen myData for WooCommerce. If not, see  https://www.gnu.org/licenses/gpl-2.0.html
  *
  * @package Oxygen
- * @version 1.0.38
+ * @version 1.0.39
  * @since  1.0.0
  */
 
@@ -55,33 +55,15 @@ jQuery( document ).ready(
 
 			check_invoice_checkbox();
 
-			$( 'input#billing_invoice' ).on(
-				'change',
-				function () {
-
-					check_invoice_checkbox();
-
-				}
-			);
+			$( 'input#billing_invoice' ).on('click', function () {
+				check_invoice_checkbox();
+			});
 		}
 
 		function check_invoice_checkbox()
 		{
 
 			if ($( 'input#billing_invoice' ).is( ':checked' ) ) {
-
-				maybe_display_vat_fields( true );
-
-			} else {
-
-				maybe_display_vat_fields( false );
-			}
-
-		}
-
-		function maybe_display_vat_fields( $show ) {
-
-			if ($show == true) {
 
 				$( 'input#billing_invoice' ).attr("value" , '1');
 
@@ -108,26 +90,24 @@ jQuery( document ).ready(
 
 			} else {
 
+				clear_input_fields();
+
 				$( 'input#billing_invoice' ).attr("value" , '0');
 
 				if ($('#billing_vat_field').length > 0) {
-
-					$('#billing_vat').attr("value",'');
 					$('#billing_vat_field').hide();
 				}
-				if ($('#billing_job_field').length > 0) {
 
-					$('#billing_job').attr("value",'');
+				if ($('#billing_job_field').length > 0) {
 					$('#billing_job_field').hide();
 				}
-				if ($('#billing_tax_office_field').length > 0) {
 
-					$('#billing_tax_office').attr("value",'');
+				if ($('#billing_tax_office_field').length > 0) {
 					$('#billing_tax_office_field').hide();
 				}
+
 				if ($('#billing_company_field').length > 0) {
 
-					$('#billing_company').attr("value",'');
 					$('#billing_company_field label abbr').remove();
 					$('#billing_company_field label').append(optional_html.clone());
 				}
@@ -135,8 +115,18 @@ jQuery( document ).ready(
 					$('#billing_company_field').hide();
 				}, 100);
 			}
+
 		}
 
+
+		function clear_input_fields(){
+
+			$('input#billing_vat').val('');
+			$('input#billing_job').val('');
+			$('input#billing_tax_office').val('');
+			$('input#billing_company').val('');
+
+		}
 
 	}
 );

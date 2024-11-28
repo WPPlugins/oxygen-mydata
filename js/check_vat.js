@@ -2,7 +2,7 @@
  * Oxygen Payment Js code for handling modal windows of payment
  *
  * @package Oxygen Payments
- * @version 1.0.38
+ * @version 1.0.39
  * @author Oxygen
  * @since 1.0.0
  *
@@ -70,11 +70,11 @@ jQuery( document ).ready(
         $('input#billing_vat').on('keyup', function() {
             vat_number = $(this).val();  // Get the current value of the input field
             if(vat_number === ''){
-                $('#billing_job').attr('value', '');
-                $('#billing_tax_office').attr('value', '');
-                $('#billing_company').attr('value', '');
+                $('#billing_job').val( '');
+                $('#billing_tax_office').val( '');
+                $('#billing_company').val( '');
             }
-            $('#billing_vat').attr('value',vat_number);
+            $('#billing_vat').val(vat_number);
         });
 
         function check_vat_ajax(requestData){
@@ -118,16 +118,16 @@ jQuery( document ).ready(
                                     job = kad_data[0]['description'];
                                 }
 
-                                $('#billing_job').attr('value', job);
-                                $('#billing_tax_office').attr('value', doy);
-                                $('#billing_company').attr('value', company_name);
+                                $('#billing_job').val( job);
+                                $('#billing_tax_office').val( doy);
+                                $('#billing_company').val( company_name);
                             }
 
                         }else{
 
-                            $('#billing_job').attr('value', '');
-                            $('#billing_tax_office').attr('value', '');
-                            $('#billing_company').attr('value', '');
+                            $('#billing_job').val( '');
+                            $('#billing_tax_office').val( '');
+                            $('#billing_company').val( '');
 
                             if(data[0]['message'] === '' && data['code'] !== ''){
                                 $('#billing_vat_field').after('<div class="woocommerce-notices-wrapper vat_field">\n' +

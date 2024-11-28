@@ -8,8 +8,8 @@ Requires at least: 5.5
 Tested up to: 6.7
 WC requires at least: 4.7
 WC tested up to: 9.4.1
-Version: 1.0.38
-Stable tag: 1.0.38
+Version: 1.0.39
+Stable tag: 1.0.39
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -95,6 +95,9 @@ Yes. An Oxygen tech support specialist can be connected through a remote desktop
 16. My account page invoice view action
 
 == Changelog ==
+
+= 1.0.39 =
+* Minor fixes for caching(versioned) js files - using latest version
 
 = 1.0.38 =
 * Minor fixes for checking vat on checkout page (VIES)

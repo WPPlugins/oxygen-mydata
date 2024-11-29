@@ -4,7 +4,7 @@
  *
  * @package Oxygen
  * @summary Class to add WooCommerce settings tab and fields, WooCOmmerce categories fields
- * @version 1.0.40
+ * @version 1.0.41
  * @since  1.0.0
  */
 
@@ -492,11 +492,13 @@ class OxygenWooSettings {
 			}
 		}
 
+		$oxygen_payments = is_array($oxygen_payments) ? $oxygen_payments : array();
+
 		$settings['oxygen_payment_default'] = array(
 			'name' => __('Default payment method','oxygen'),
 			'id' => 'oxygen_payment_default',
 			'type' => 'select',
-			'options' => array('0' => '' ) + $oxygen_payments,
+			'options' => array_merge(array('0' => ''), $oxygen_payments),
 			'desc_tip' => __('In case of an empty payment method in the order details, the selected payment method will be executed.','oxygen')
 		);
 

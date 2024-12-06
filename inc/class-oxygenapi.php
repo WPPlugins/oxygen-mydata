@@ -5,7 +5,7 @@
  * @package Oxygen
  * OxygenApi Class File
  *
- * @version 1.0.41
+ * @version 1.0.42
  * @since  1.0.0
  */
 

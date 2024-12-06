@@ -4,7 +4,7 @@
  *
  * @package Oxygen
  * @summary Class to add WooCommerce order hooks
- * @version 1.0.41
+ * @version 1.0.42
  * @since  1.0.0
  */
 
@@ -255,12 +255,10 @@ class OxygenOrder {
             <p>
                 <a href="<?php echo esc_url( get_admin_url() . 'post.php?post=' . intval( $order->get_id() ) . '&action=edit&oxygen=create_invoice&_wpnonce=' . esc_attr( $nonce ) ); ?>" class="oxy_create_document create_invoice disabled"><?php esc_html_e( 'Create Document', 'oxygen' ); ?></a>
             </p>
-            <?php }
-	        if( empty($invoice_data) && empty($notice_data)){?>
-                    <p>
-                        <a href="<?php echo esc_url( get_admin_url() . 'post.php?post=' . intval( $order->get_id() ) . '&action=edit&oxygen=create_notice&_wpnonce=' . esc_attr( $nonce ) ); ?>" class="oxy_create_notice action create_notice"><?php esc_html_e( 'Create Notice', 'oxygen' ); ?></a>
-                    </p>
             <?php }?>
+            <p>
+                <a href="<?php echo esc_url( get_admin_url() . 'post.php?post=' . intval( $order->get_id() ) . '&action=edit&oxygen=create_notice&_wpnonce=' . esc_attr( $nonce ) ); ?>" class="oxy_create_notice action create_notice"><?php esc_html_e( 'Create Notice', 'oxygen' ); ?></a>
+            </p>
         </div>
 
         <script>
@@ -319,7 +317,7 @@ class OxygenOrder {
 
                 });
 
-                $( '.create_invoice,.create_notice' ).on( 'click', function( e ) {
+                $( '.create_invoice' ).on( 'click', function( e ) {
 
                     e.preventDefault();
 
@@ -336,6 +334,22 @@ class OxygenOrder {
                 });
 
             }
+
+            $('.create_notice' ).on( 'click', function( e ) {
+
+                e.preventDefault();
+
+                if ( $(this).hasClass( 'disabled' ) ) {
+                    return false;
+                }
+
+                $( '.create_notice' ).addClass( 'disabled' );
+
+                window.location.href = $( this ).attr( 'href' )+'&_oxygen_payment_note_type=notice';
+
+                return false;
+
+            });
 
         });
         </script>
@@ -771,10 +785,9 @@ class OxygenOrder {
 		$_oxygen_invoice = $order->get_meta( '_oxygen_invoice', true );
 
 		// abort duplicate invoice.
-		if ( ! empty( $_oxygen_invoice ) ) {
+		if ( ! empty( $_oxygen_invoice ) &&  !empty( $_GET['_oxygen_payment_note_type'] ) && $_GET['_oxygen_payment_note_type'] !== 'notice') {
 
 			$order->add_order_note( 'Duplicate oxygen document aborted' );
-
 			return false;
 		}
 
@@ -2489,7 +2502,7 @@ function print_buttons_for_view_download_pdf($invoice_data,$notice_data){
 		?>
         <div>
             <p>
-                <span class="oxygen_labels_orders"><?php echo esc_html( __( 'Notice', 'oxygen' ) ); ?></span>
+                <span class="oxygen_labels_orders"><?php echo esc_html( __( 'Notice', 'oxygen' ) )." - #".esc_html( $notice_data['sequence'] . $notice_data['number'] ); ?></span>
             </p>
             <span class="download_pdf_orders doctype_notice" id="<?php echo $notice_data['id'];?>">
                             <span style="margin-right:5px;" class="dashicons dashicons-download"></span>

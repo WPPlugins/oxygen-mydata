@@ -3,7 +3,7 @@
  * Summary Removes direct access via index.
  *
  * @package Oxygen
- * @version 1.0.42
+ * @version 1.0.43
  * @since  1.0.0
  */
 

@@ -4,7 +4,7 @@
  *
  * @package Oxygen
  * @summary Class to add WooCommerce order hooks
- * @version 1.0.42
+ * @version 1.0.43
  * @since  1.0.0
  */
 
@@ -1937,67 +1937,74 @@ class OxygenOrder {
 	public function oxygen_attach_pdf_to_emails( $attachments, $email_id, $order, $email ) {
 
 		$oxygen_order_attachment = str_replace( 'wc-', '', OxygenWooSettings::get_option( 'oxygen_order_attachment' ) );
-		$_oxygen_invoice         = $order->get_meta( '_oxygen_invoice', true );
 
-		if ( ! empty( $_oxygen_invoice ) && 'yes' === $oxygen_order_attachment ) {
+		if ($order) {
+			$_oxygen_invoice = $order->get_meta( '_oxygen_invoice', true );
 
-			$document_id = sanitize_text_field( $_oxygen_invoice['id'] );
-			$doc_type    = sanitize_text_field( $_oxygen_invoice['document_type'] );
-			$print_type  = 'a4';
+			if ( ! empty( $_oxygen_invoice ) && 'yes' === $oxygen_order_attachment ) {
+				$document_id = sanitize_text_field( $_oxygen_invoice['id'] );
+				$doc_type    = sanitize_text_field( $_oxygen_invoice['document_type'] );
+				$print_type  = 'a4';
 
-			if ( $doc_type === '' ) {
-				WC_Admin_Notices::add_notice( 'error', 'Document type is empty' );
+				if ( $doc_type === '' ) {
+					WC_Admin_Notices::add_notice( 'error', 'Document type is empty' );
+				} else {
+					$doc_types = array( 'p', 's', 'rs', 'rp' );
+
+					/* print invoices types documents */
+					if ( in_array( $doc_type, $doc_types ) ) {
+						$oxygen_pdf = OxygenApi::get_invoice_pdf( $document_id, $print_type );
+
+						$headers       = $oxygen_pdf['headers'];
+						$document_name = get_filename_from_disposition( $headers );
+					} else {
+						/* print notices types documents */
+						$oxygen_pdf = OxygenApi::get_notice_pdf( $document_id );
+
+						$headers       = $oxygen_pdf['headers'];
+						$document_name = get_filename_from_disposition( $headers );
+					}
+
+					$upload_dir  = wp_upload_dir();
+					$oxygen_path = $upload_dir['basedir'] . '/oxygen';
+					if ( ! is_dir( $oxygen_path ) ) {
+						wp_mkdir_p( $oxygen_path );
+					}
+
+					$pdf_path = $upload_dir['basedir'] . '/oxygen/' . $document_name;
+
+					$file_put = false;
+
+					if ( is_array( $oxygen_pdf ) && isset( $oxygen_pdf['body'] ) ) {
+						$file_put = file_put_contents( $pdf_path, $oxygen_pdf['body'] );
+					}
+
+					if ( ! empty( $file_put ) ) {
+						$this->order_id_for_deletion = $order->get_id();
+						$order->update_meta_data( '_oxygen_pdf_attachment', $document_name );
+						$order->save_meta_data();
+
+						OxygenWooSettings::debug( array( '--- oxygen_pdf_document_name  -- ' . $order->get_meta( '_oxygen_pdf_attachment' ) ) );
+						$attachments[] = $pdf_path;
+					} else {
+						WC_Admin_Notices::add_notice( 'error', 'Pdf file could not created for this document' );
+						OxygenWooSettings::debug( array(
+							'-------- email doc doesnt exist in folder -----',
+							$document_name
+						) );
+					}
+
+					OxygenWooSettings::debug( array(
+						'-------- email doc attachment for order -----',
+						$order->get_id()
+					) );
+				}
 			} else {
-				$doc_types = array( 'p', 's', 'rs', 'rp' );
-
-				/* print invoices types documents */
-				if ( in_array( $doc_type, $doc_types ) ) {
-
-					$oxygen_pdf = OxygenApi::get_invoice_pdf( $document_id, $print_type );
-
-					$headers = $oxygen_pdf['headers'];
-					$document_name = get_filename_from_disposition($headers);
-
-				} else {
-					/* print notices types documents */
-					$oxygen_pdf = OxygenApi::get_notice_pdf( $document_id );
-
-					$headers = $oxygen_pdf['headers'];
-					$document_name = get_filename_from_disposition($headers);
-				}
-
-				$upload_dir = wp_upload_dir();
-				$oxygen_path = $upload_dir['basedir'] . '/oxygen';
-				if ( ! is_dir( $oxygen_path ) ) {
-					wp_mkdir_p( $oxygen_path );
-				}
-
-				$pdf_path = $upload_dir['basedir'] . '/oxygen/' . $document_name;
-
-				$file_put = false;
-
-				if ( is_array( $oxygen_pdf ) && isset( $oxygen_pdf['body'] ) ) {
-					$file_put = file_put_contents( $pdf_path, $oxygen_pdf['body'] );
-				}
-
-				if ( ! empty( $file_put ) ) {
-
-					$this->order_id_for_deletion = $order->get_id();
-					$order->update_meta_data( '_oxygen_pdf_attachment', $document_name );
-					$order->save_meta_data();
-
-					OxygenWooSettings::debug( array( '--- oxygen_pdf_document_name  -- '. $order->get_meta( '_oxygen_pdf_attachment' )) );
-					$attachments[] = $pdf_path;
-				} else {
-					WC_Admin_Notices::add_notice( 'error', 'Pdf file could not created for this document' );
-					OxygenWooSettings::debug( array( '-------- email doc doesnt exist in folder -----', $document_name) );
-				}
-
-				OxygenWooSettings::debug( array( '-------- email doc attachment for order -----', $order->get_id() ) );
+				OxygenWooSettings::debug( array(
+					'-------- empty invoice data for email attachment -----',
+					$order->get_id()
+				) );
 			}
-
-		}else{
-			OxygenWooSettings::debug( array( '-------- empty document for email attachment -----', $order->get_id() ) );
 		}
 
 		return $attachments;
@@ -2143,35 +2150,6 @@ class OxygenOrder {
 		$notice_data  = $order->get_meta( '_oxygen_notice', true );
 
 		print_buttons_for_view_download_pdf($invoice_data,$notice_data);
-
-//		$pdf          = $order->get_meta( '_oxygen_invoice_pdf', true );
-//
-//		$document_type = isset($invoice_data['document_type']) ? $invoice_data['document_type'] : '';
-//		if ($document_type === 'rs' || $document_type === 'rp') {
-//			$link_label = __('View Receipt', 'oxygen');
-//		} else if ($document_type === 'p') {
-//			$link_label = __('View Invoice', 'oxygen');
-//		}
-//
-//		if ( isset( $invoice_data['iview_url'] ) && ! empty( esc_url( $invoice_data['iview_url'] ) ) ) {
-//			?>
-<!--			<div>-->
-<!--				<p>-->
-<!--				<a href="--><?php //echo esc_url( $invoice_data['iview_url'] ); ?><!--" target="_blank" title="--><?php //esc_attr_e( $link_label ); ?><!--" class="woocommerce-button button" style="margin-bottom: 2px;">--><?php //esc_html_e( $link_label ); ?><!-- <span class="dashicons dashicons-search"></span></a><br />-->
-<!--				<a href="--><?php //echo esc_url( $pdf ); ?><!--" target="_blank" title="--><?php //esc_html_e( 'PDF Download', 'oxygen' ); ?><!--" class="woocommerce-button button"  style="margin-bottom: 2px;">--><?php //esc_html_e( 'PDF Download', 'oxygen' ); ?><!-- <span class="dashicons dashicons-pdf"></span></a><br />-->
-<!--				</p>-->
-<!--			</div>-->
-<!--			--><?php
-//		}
-//		if ( isset( $notice_data['iview_url'] ) && ! empty( $notice_data['iview_url'] ) ) {
-//			?>
-<!--			<div>-->
-<!--				<p>-->
-<!--				<a href="--><?php //echo esc_url( $notice_data['iview_url'] ); ?><!--" target="_blank"><span class="dashicons dashicons-media-document"></span> --><?php //esc_html_e( 'View Notice', 'oxygen' ); ?><!--</a>-->
-<!--				</p>-->
-<!--			</div>-->
-<!--			--><?php
-//		}
 
 		return $actions;
 	}
@@ -2498,22 +2476,25 @@ function print_buttons_for_view_download_pdf($invoice_data,$notice_data){
         <p class="oxygen_list_separator"></p>
 		<?php
 	}
-	if ( isset( $notice_data['iview_url'] ) && ! empty( $notice_data['iview_url'] ) ) {
-		?>
-        <div>
-            <p>
-                <span class="oxygen_labels_orders"><?php echo esc_html( __( 'Notice', 'oxygen' ) )." - #".esc_html( $notice_data['sequence'] . $notice_data['number'] ); ?></span>
-            </p>
-            <span class="download_pdf_orders doctype_notice" id="<?php echo $notice_data['id'];?>">
-                            <span style="margin-right:5px;" class="dashicons dashicons-download"></span>
-                            <?php esc_html_e( 'PDF Download', 'oxygen' ); ?>
-                            <div class="loader_pdf"></div>
-                        </span>
-            <p style="padding-top:4px;">
-                <a class="oxygen_links_style" href="<?php echo esc_url( $notice_data['iview_url'] ); ?>" target="_blank"><span class="dashicons dashicons-search"></span> <?php esc_html_e( 'View Notice', 'oxygen' ); ?></a><br />
-            </p>
-        </div>
-		<?php
+	if (!is_account_page()) {
+
+            if ( isset( $notice_data['iview_url'] ) && ! empty( $notice_data['iview_url'] ) ) {
+            ?>
+            <div>
+                <p>
+                    <span class="oxygen_labels_orders"><?php echo esc_html( __( 'Notice', 'oxygen' ) )." - #".esc_html( $notice_data['sequence'] . $notice_data['number'] ); ?></span>
+                </p>
+                <span class="download_pdf_orders doctype_notice" id="<?php echo $notice_data['id'];?>">
+                                <span style="margin-right:5px;" class="dashicons dashicons-download"></span>
+                                <?php esc_html_e( 'PDF Download', 'oxygen' ); ?>
+                                <div class="loader_pdf"></div>
+                            </span>
+                <p style="padding-top:4px;">
+                    <a class="oxygen_links_style" href="<?php echo esc_url( $notice_data['iview_url'] ); ?>" target="_blank"><span class="dashicons dashicons-search"></span> <?php esc_html_e( 'View Notice', 'oxygen' ); ?></a><br />
+                </p>
+            </div>
+            <?php
+        }
 	}
 }
 

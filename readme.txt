@@ -8,8 +8,8 @@ Requires at least: 5.5
 Tested up to: 6.7
 WC requires at least: 4.7
 WC tested up to: 9.4.1
-Version: 1.0.42
-Stable tag: 1.0.42
+Version: 1.0.43
+Stable tag: 1.0.43
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -95,6 +95,9 @@ Yes. An Oxygen tech support specialist can be connected through a remote desktop
 16. My account page invoice view action
 
 == Changelog ==
+
+= 1.0.43 =
+* Remove notices from my account page
 
 = 1.0.42 =
 * Added ability to create as many notices as wp-admin wants from order's edit page

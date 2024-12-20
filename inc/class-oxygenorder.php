@@ -4,7 +4,7 @@
  *
  * @package Oxygen
  * @summary Class to add WooCommerce order hooks
- * @version 1.0.43
+ * @version 1.0.44
  * @since  1.0.0
  */
 
@@ -114,6 +114,118 @@ class OxygenOrder {
 	}
 
 	/**
+	 *  Check for duplicate contact by email address on checkout
+	 *
+	 *  @param array $order_id WC_Order
+	 *
+	 *  @return string response
+	 */
+
+	public static function check_identical_contact( $order_id ): string {
+
+		$order = wc_get_order($order_id);
+
+		OxygenWooSettings::debug(array($order."------------check_identical_contact ----------"));
+
+		if ($order) {
+
+			$checkout_fields = [];
+
+			$address_number = '';
+			$address_street = '';
+			$matches = [];
+
+			if(!empty($order->get_billing_address_1())) {
+				if (preg_match('/^(\d+)\s+(.*)$/', $order->get_billing_address_1(), $matches)) {
+					$address_number = $matches[1]; // Extract the number
+					$address_street = $matches[2]; // Extract the street
+				} elseif (preg_match('/^(.*)\s+(\d+)$/', $order->get_billing_address_1(), $matches)) {
+					$address_street = $matches[1]; // Extract the street
+					$address_number = $matches[2]; // Extract the number
+				} else {
+					// If no clear match, return the full address as street
+					$address_street = $order->get_billing_address_1();
+				}
+			}
+
+			/* checkout contact fields */
+			$checkout_fields['billing'] = [
+				'name' => $order->get_billing_first_name(),
+				'surname'  => $order->get_billing_last_name(),
+				'company_name'    => $order->get_billing_company(),
+				'vat_number' => (self::get_billing_vat_info($order_id) !== false && isset($billing_vat_info['billing_vat'])) ? $billing_vat_info['billing_vat']: '',
+				'email'      => $order->get_billing_email(),
+				'street'  => $address_street,
+				'number'  => $address_number,
+				'city'       => $order->get_billing_city(),
+				'zip_code'   => $order->get_billing_postcode(),
+				'country'    => $order->get_billing_country(),
+				'phone'      => $order->get_billing_phone(),
+			];
+
+			$checkout_email = $order->get_billing_email();
+			$contact_by_email = OxygenApi::get_contact_by_email($checkout_email);
+
+
+			if (!empty($contact_by_email['data'])) {
+
+				OxygenWooSettings::debug(array("------------ contact_by_email is/are ".json_encode($contact_by_email['data'])." ----------"));
+
+				$matching_contact_id = ''; // To store the ID of the first fully matching contact
+
+				foreach ($contact_by_email['data'] as $item) {
+
+					$differences = []; // Differences for this contact
+					$same = []; // Matching fields for this contact
+
+					$fields_to_compare = ['name', 'surname', 'street', 'number', 'city', 'zip_code', 'country'];
+					/* name, surname, country , street , number , city ,zip_code , telephone , mobile  -- names of api */
+
+					if ( !empty( $item['type'] ) && $item['type'] === 2 )  { /* Contact type is not 'P' is company */
+
+						$fields_to_compare = ['name', 'surname', 'street', 'number', 'city', 'zip_code', 'country' ,'company_name','vat_number'];
+					}
+
+					foreach ($fields_to_compare as $field) {
+						if (isset($checkout_fields['billing'][$field]) && isset($item[$field])) {
+							if ($checkout_fields['billing'][$field] !== $item[$field]) {
+								$differences[$field] = [
+									'checkout' => $checkout_fields['billing'][$field],
+									'api' => $item[$field],
+								];
+							}else{
+								$same[$field] = $item[$field];
+							}
+						}
+					}
+
+					// Check if all fields match for this contact
+					$all_fields_match = empty(array_diff($fields_to_compare, array_keys($same)));
+
+					if ($all_fields_match) {
+						// Fully matching contact found
+						$matching_contact_id = $item['id'];
+						OxygenWooSettings::debug(array("Type contact {$item['type']} : Identical contact found on order and Pelatologio API for order {$order_id} matching_contact_id is {$matching_contact_id}"));
+						return $matching_contact_id; // Stop further processing
+
+					} else {
+						// Add differences for this contact
+						OxygenWooSettings::debug(array("Type contact {$item['type']} : Contact on order and pelatologio app has some differences " .json_encode($differences)));
+					}
+				}
+			}
+
+		}else{
+
+			OxygenWooSettings::debug(array("Empty order id in check_identical_contact"));
+
+		}
+		return '';
+
+	}
+
+
+	/**
 	 *  Runs on WooCommerce on bulk action "woocommerce_order_status_changed".
 	 *x
 	 *  @param integer $id order id.
@@ -126,22 +238,29 @@ class OxygenOrder {
 	public function run_on_woocommerce_bulk_order_status( $id, $from_status, $new_status, $order ) {
 
 		if ( $order ) {
+			$_oxygen_invoice = $order->get_meta( '_oxygen_invoice', true );
 
-			$oxygen_order_status = str_replace( 'wc-', '', OxygenWooSettings::get_option( 'oxygen_order_status' ) );
+			$log = array( '------------ in bulk oxygen invoice is not empty -------------');
+			OxygenWooSettings::debug( $log );
 
-			// status mismatch.
-			if ( $oxygen_order_status !== $new_status ) {
+			if ( empty( $_oxygen_invoice ) ) {
+				$oxygen_order_status = str_replace( 'wc-', '', OxygenWooSettings::get_option( 'oxygen_order_status' ) );
 
-				return;
+				// status mismatch.
+				if ( $oxygen_order_status !== $new_status ) {
+					return;
+				}
+
+				$oxygen_default_document_type      = OxygenWooSettings::get_option( 'oxygen_default_document_type' );
+				$_GET['notetype']                  = ( ! empty( $oxygen_default_document_type ) ? $oxygen_default_document_type : 'invoice' ); // default to invoice.
+				$_GET['_oxygen_payment_note_type'] = $order->get_meta( '_oxygen_payment_note_type', true );
+
+				$this->create_invoice( $order->get_id(), $order );
+
+				$log = array( '------------ on run_on_woocommerce_bulk_order_status -------------' );
+				OxygenWooSettings::debug( $log );
 			}
-
-			$oxygen_default_document_type      = OxygenWooSettings::get_option( 'oxygen_default_document_type' );
-			$_GET['notetype']                  = ( ! empty( $oxygen_default_document_type ) ? $oxygen_default_document_type : 'invoice' ); // default to invoice.
-			$_GET['_oxygen_payment_note_type'] = $order->get_meta( '_oxygen_payment_note_type', true );
-
-			$this->create_invoice( $order->get_id(), $order );
-
-		} else {
+		}else {
 
 			$log = array( '----------------- Invalid Order on bulk edit ' . gmdate( 'Y-m-d H:i:s' ) . ' -----------------', $order );
 			OxygenWooSettings::debug( $log );
@@ -573,76 +692,36 @@ class OxygenOrder {
 
 			$checkout_email = $order->get_billing_email();
 
+
 			if (!empty($checkout_email)) {
 
-				$contact_by_email = OxygenApi::get_contact_by_email($checkout_email);
-				OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, 'Retrieved contacts by email: ' . json_encode($contact_by_email))));
+				OxygenWooSettings::debug(array( "order at this point is ".$order_id));
 
-				if (empty($contact_by_email['data'])) {
+				$is_identical = self::check_identical_contact( $order_id );
 
+				OxygenWooSettings::debug(" -------- function execution {$is_identical}" );
+
+				if(empty($is_identical)) {
+
+					$get_billing_vat_info = self::get_billing_vat_info($order_id);
 					$new_contact = self::create_new_contact($order, $get_billing_vat_info);
 					if($new_contact) {
 						$oxygen_customer_id = $new_contact['id'];
 						OxygenWooSettings::debug( array(
 							self::format_debug_message( $notetype,
 								$doc_key,
-								"No existing contact found by email. Created new contact with ID: {$oxygen_customer_id}" )
+								"Is not identical - Created new contact with ID: {$oxygen_customer_id}" )
 						) );
 					}
 					return $oxygen_customer_id;
-
-				} else {
-
-					if (count($contact_by_email['data']) > 1) {
-
-						OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "ORDER - Multiple contacts found for email '{$checkout_email}'")));
-
-						foreach ($contact_by_email['data'] as $item) {
-
-							if (isset($item['type']) && $item['type'] === 1) { /* Personal contact with matching email type 1 simple client */
-
-								$oxygen_customer_id = $item['id'];
-								OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "Found personal contact with email '{$checkout_email}'. Using contact ID: {$oxygen_customer_id}")));
-								return $oxygen_customer_id;
-
-							} else { /* Contact type is not 'P' */
-
-								$new_contact = self::create_new_contact($order, $get_billing_vat_info);
-								if($new_contact) {
-									$oxygen_customer_id = $new_contact['id'];
-									OxygenWooSettings::debug( array(
-										self::format_debug_message( $notetype,
-											$doc_key,
-											"Contact type is not 'P'. Created new contact with ID: {$oxygen_customer_id}" )
-									) );
-								}
-								return $oxygen_customer_id;
-							}
-						}
-
-					} else {
-						$existing_contact = $contact_by_email['data'][0];
-						OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "Single contact found by email '{$checkout_email}': " . json_encode($existing_contact))));
-
-						if ($existing_contact['type'] === 1) {
-							$oxygen_customer_id = $existing_contact['id'];
-							OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "Found personal contact with email '{$checkout_email}'. Using contact ID: {$oxygen_customer_id}")));
-							return $oxygen_customer_id;
-
-						} else {
-							$new_contact = self::create_new_contact($order, $get_billing_vat_info);
-							if($new_contact) {
-								$oxygen_customer_id = $new_contact['id'];
-								OxygenWooSettings::debug( array(
-									self::format_debug_message( $notetype,
-										$doc_key,
-										"Existing contact is not personal. Created new contact with ID: {$oxygen_customer_id}" )
-								) );
-							}
-							return $oxygen_customer_id;
-						}
-					}
-
+				}else{
+					OxygenWooSettings::debug( array(
+						self::format_debug_message( $notetype,
+							$doc_key,
+							"Is identical - return contact with ID: {$is_identical}" )
+					) );
+					/* epistrefei to contact_id tis epafhs poy einai tautosimh */
+					return $is_identical;
 				}
 
 			} else { /* Empty checkout email */

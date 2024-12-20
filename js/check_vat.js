@@ -2,7 +2,7 @@
  * Oxygen Payment Js code for handling modal windows of payment
  *
  * @package Oxygen Payments
- * @version 1.0.43
+ * @version 1.0.44
  * @author Oxygen
  * @since 1.0.0
  *

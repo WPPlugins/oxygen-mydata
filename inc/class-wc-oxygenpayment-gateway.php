@@ -3,7 +3,7 @@
  * WC oxygen payment gateway
  *
  * @package Oxygen Payments
- * @version 1.0.43
+ * @version 1.0.44
  * @author Oxygen
  * @since 1.0.0
  *
@@ -542,64 +542,21 @@ function process_customer_data( $order ): string
 
 			if (!empty($checkout_email)) {
 
-				$contact_by_email = OxygenApi::get_contact_by_email($checkout_email);
-				OxygenWooSettings::debug(array('Retrieved contacts by email: ' . json_encode($contact_by_email)));
+				$is_identical = OxygenOrder::check_identical_contact( $order->get_id() );
 
-				if (empty($contact_by_email['data'])) {
+				if(empty($is_identical)) {
 
+					$get_billing_vat_info = OxygenOrder::get_billing_vat_info($order->get_id());
 					$new_contact = OxygenOrder::create_new_contact($order, $get_billing_vat_info);
 					if($new_contact) {
 						$oxygen_customer_id = $new_contact['id'];
-						OxygenWooSettings::debug( array( "No existing contact found by email. Created new contact with ID: {$oxygen_customer_id}" ) );
+						OxygenWooSettings::debug( array( "Is not identical - Created new contact with ID: {$oxygen_customer_id}" ));
 					}
 					return $oxygen_customer_id;
-
-				} else {
-
-					if (count($contact_by_email['data']) > 1) {
-
-						OxygenWooSettings::debug(array("PAYMENT - Multiple contacts found for email '{$checkout_email}'"));
-
-						foreach ($contact_by_email['data'] as $item) {
-
-							OxygenWooSettings::debug(array("item is  '{$item}'"));
-
-							if (isset($item['type']) && $item['type'] === 1) { /* Personal contact with matching email */
-
-								$oxygen_customer_id = $item['id'];
-								OxygenWooSettings::debug(array("Found personal contact with email '{$checkout_email}'. Using contact ID: {$oxygen_customer_id}"));
-								return $oxygen_customer_id;
-
-							}else { /* Contact type is not 'P' */
-
-								$new_contact = OxygenOrder::create_new_contact($order, $get_billing_vat_info);
-								if($new_contact) {
-									$oxygen_customer_id = $new_contact['id'];
-									OxygenWooSettings::debug( array( "Contact type is not 'P'. Created new contact with ID: {$oxygen_customer_id}" ) );
-								}
-								return $oxygen_customer_id;
-							}
-						}
-
-					} else {
-						$existing_contact = $contact_by_email['data'][0];
-						OxygenWooSettings::debug(array("Single contact found by email '{$checkout_email}': " . json_encode($existing_contact)));
-
-						if ($existing_contact['type'] === 1) {
-							$oxygen_customer_id = $existing_contact['id'];
-							OxygenWooSettings::debug(array("Found personal contact with email '{$checkout_email}'. Using contact ID: {$oxygen_customer_id}"));
-							return $oxygen_customer_id;
-
-						} else {
-							$new_contact = OxygenOrder::create_new_contact($order, $get_billing_vat_info);
-							if($new_contact) {
-								$oxygen_customer_id = $new_contact['id'];
-								OxygenWooSettings::debug( array( "Existing contact is not personal. Created new contact with ID: {$oxygen_customer_id}" ) );
-							}
-							return $oxygen_customer_id;
-						}
-					}
-
+				}else{
+					OxygenWooSettings::debug( array( "Is identical - return contact with ID: {$is_identical}" ));
+					/* epistrefei to contact_id tis epafhs poy einai tautosimh */
+					return $is_identical;
 				}
 
 			} else { /* Empty checkout email */

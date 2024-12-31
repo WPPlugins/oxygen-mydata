@@ -4,7 +4,7 @@
  *
  * @package Oxygen
  * @summary Class to add WooCommerce order hooks
- * @version 1.0.44
+ * @version 1.0.45
  * @since  1.0.0
  */
 
@@ -1135,13 +1135,15 @@ class OxygenOrder {
 		            $item_product = wc_get_product( $item->get_product_id() );
 	            }
 
-	            OxygenWooSettings::debug( array('------NOT $option_oxygen_products_variations product code ',$item_product->get_sku()) );
+	            if (!empty($item_product)) {
+		            OxygenWooSettings::debug( array( '------NOT $option_oxygen_products_variations product code ', $item_product->get_sku() ));
+	            }
 
             }
 
 
 			$args['items'][] = array(
-				'code'                           => $item_product->get_sku(),
+				'code'                           => $item_product->get_sku() ?? '',
 				'description'                    => strip_tags($item->get_name()), /* strip any HTML tags */
 				'quantity'                       => $item->get_quantity(),
 				'unit_net_value'                 => round( ( $item->get_total() / $item->get_quantity() ), 2 ),

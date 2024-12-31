@@ -4,7 +4,7 @@
  *
  * @package Oxygen
  * @summary Class to add WooCommerce settings tab and fields, WooCOmmerce categories fields
- * @version 1.0.44
+ * @version 1.0.45
  * @since  1.0.0
  */
 

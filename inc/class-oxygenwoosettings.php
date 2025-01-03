@@ -4,7 +4,7 @@
  *
  * @package Oxygen
  * @summary Class to add WooCommerce settings tab and fields, WooCOmmerce categories fields
- * @version 1.0.46
+ * @version 1.0.47
  * @since  1.0.0
  */
 
@@ -311,7 +311,7 @@ class OxygenWooSettings {
 
 		$settings['oxygen_logo'] = array(
 			'name'    => __( 'Documents logo', 'oxygen' ),
-			'id'      => 'pxygen_logo',
+			'id'      => 'oxygen_logo',
 			'type'    => 'select',
 			'options' => $get_logos,
 			'default' => $default_logo_id,

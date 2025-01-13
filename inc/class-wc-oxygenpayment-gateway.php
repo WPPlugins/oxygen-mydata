@@ -3,7 +3,7 @@
  * WC oxygen payment gateway
  *
  * @package Oxygen Payments
- * @version 1.0.47
+ * @version 1.0.48
  * @author Oxygen
  * @since 1.0.0
  *
@@ -414,7 +414,7 @@ function post_to_oxygen_payment_api( $order_id, $amount, string $customer_api_id
 
 	$body = array(
 		'form'        => 'eshop',
-		'description' => 'Νέα πληρωμή No' . $order_id, /* add order id to request */
+		'description' => 'Νέα πληρωμή No ' . $order_id, /* add order id to request */
 		'comments'    => 'Παραγγελία από eshop '.$store_name. ' - '.$email.' No '.$order_id,
 		'amount'      => $amount,
 		'expire_date' => $expired_date,

@@ -2,7 +2,7 @@
  * Oxygen Payment Js code for handling modal windows of payment
  *
  * @package Oxygen Payments
- * @version 1.0.47
+ * @version 1.0.48
  * @author Oxygen
  * @since 1.0.0
  *
@@ -12,29 +12,6 @@
 jQuery( document ).ready(
 
 	function ( $ ) {
-
-		// var searchParams = new URLSearchParams(window.location.search);
-		//
-		// if (searchParams.get('pay_for_order') === 'true' && searchParams.get('show_modal') === 'true') {
-		//
-		// 	console.log(searchParams.get('pay_for_order') + " " + searchParams.get('show_modal'));
-		//
-		// 	if ($(window).width() < 1024) {
-		// 		$('.full_cover_mobile').show();
-		// 	} else {
-		// 		$("#openOxyPayment").show();
-		// 	}
-		//
-		// 	$(".close_payment").click(
-		// 		function () {
-		// 			$("#openOxyPayment").hide();
-		// 			$(".full_cover_mobile").hide();
-		// 		}
-		// 	);
-		//
-		// } else {}
-
-		// $.blockUI( { message: '' } );
 
 		$.blockUI({
 			message: '',
@@ -88,8 +65,8 @@ jQuery( document ).ready(
 					success: function (response) {
 						if (response !== '' && response !== null) {
 							let parsed = JSON.parse( response );
-							console.log("here you arre");
-							console.log(parsed);
+							// console.log("here you arre");
+							// console.log(parsed);
 							if (parsed['status'] === 'is_paid' && parsed['redirect'] !== '') {
 								let redirection_link = parsed['redirect'];
 								var value = redirection_link.substring(redirection_link.lastIndexOf('&') + 1);

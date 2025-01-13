@@ -8,8 +8,8 @@ Requires at least: 5.5
 Tested up to: 6.7
 WC requires at least: 4.7
 WC tested up to: 9.4.1
-Version: 1.0.47
-Stable tag: 1.0.47
+Version: 1.0.48
+Stable tag: 1.0.48
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,7 +94,17 @@ Yes. An Oxygen tech support specialist can be connected through a remote desktop
 15. Oxygen metabox on order edit screen
 16. My account page invoice view action
 
+== Notes ==
+- Ensure WooCommerce is active before using this plugin.
+- You must have an account in pelatologio app
+
 == Changelog ==
+
+= 1.0.48 =
+* Fixed bug with documents attachments on email (on document creation an email send via a new email template)
+* Fixed language on order infobox el/en
+* Fixed bug with duplicate payment in app pelatologio , when order's payment way is oxygen-payment on checkout page
+* Add new button on order's (oxygen column / box) , in order to send document as attachment to customer's email
 
 = 1.0.47 =
 * Fixed get selected logo for documents

@@ -7,7 +7,7 @@
  * Author URI: https://pelatologio.gr/
  * Text Domain: oxygen
  * Domain Path: /languages/
- * Version: 1.0.47
+ * Version: 1.0.48
  * Requires at least: 5.5
  * Tested up to: 6.7
  * WC requires at least: 4.7
@@ -22,7 +22,7 @@
  * along with Oxygen myData for WooCommerce. If not, see  https://www.gnu.org/licenses/gpl-2.0.html
  *
  * @package Oxygen
- * @version 1.0.47
+ * @version 1.0.48
  * @since  1.0.0
  */
 
@@ -30,7 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'OXYGEN_PLUGIN_VERSION', '1.0.47' );
+define( 'OXYGEN_PLUGIN_VERSION', '1.0.48' );
 define( 'OXYGEN_PLUGIN_FILE', __FILE__ );
 define( 'OXYGEN_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'OXYGEN_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -55,4 +55,12 @@ add_action( 'before_woocommerce_init', 'oxygen_hpos_compatibility' );
 add_filter( 'http_request_timeout', 'increase_http_request_timeout' );
 function increase_http_request_timeout( $timeout ) {
     return 15;
+}
+
+add_filter( 'woocommerce_email_classes', 'oxygen_register_custom_woocommerce_email_class' );
+
+function oxygen_register_custom_woocommerce_email_class( $email_classes ) {
+	require_once OXYGEN_PLUGIN_DIR . 'inc/class-wc-email-invoice.php';
+	$email_classes['WC_Email_Invoice_Email'] = new WC_Email_Invoice_Email();
+	return $email_classes;
 }

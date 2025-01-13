@@ -657,6 +657,22 @@ msgstr "Αρ. Παραγγελίας:"
 msgid "Total"
 msgstr "Σύνολο"
 
+#: inc/class-wc-invoice-email-template.php:282
+msgid "Invoice Email"
+msgstr "Αποστολή παραστατικού"
+
+#: inc/class-wc-invoice-email-template.php:282
+msgid "You can use this type of email in order to send the document receipt/invoice of the order."
+msgstr "Μπορείτε να χρησιμοποιήσετε αυτόν τον τύπο email για να στείλετε την απόδειξη/τιμολόγιο της παραγγελίας."
+
+#: inc/class-wc-invoice-email-template.php:282
+msgid "Document invoice/receipt for this order."
+msgstr "Αποδεικτικό παραγγελίας απόδειξη/τιμολόγιο."
+
+#: inc/class-wc-invoice-email-template.php:282
+msgid "Your receipt/invoice document is attached on this email."
+msgstr "Το έγγραφο απόδειξης/τιμολογίου της παραγγελίας σας, επισυνάπτεται σε αυτό το email."
+
 #. Plugin Name of the plugin/theme
 msgid "Oxygen MyData"
 msgstr "Oxygen MyData"

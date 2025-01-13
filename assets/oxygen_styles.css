@@ -125,3 +125,14 @@
     50%   {transform:scaleY(-1) rotate(0deg)}
     100%  {transform:scaleY(-1) rotate(-135deg)}
 }
+
+.send_invoice_email{
+
+    width:22px;
+    margin-left: 16px;
+}
+
+.send_invoice_email >svg>path:hover{
+    fill: #4e5057;
+    cursor: pointer;
+}

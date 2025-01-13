@@ -3,7 +3,7 @@
  * Request Handle Message for Oxygen Payment
  *
  * @package Oxygen Payments
- * @version 1.0.47
+ * @version 1.0.48
  * @author Oxygen
  * @since 1.0.0
  *
@@ -28,8 +28,8 @@ if ( isset( $_POST['payment_id'] ) && wp_verify_nonce( $nonce, 'payment_id' ) ) 
 if ( ! empty( $payment_id ) ) {
 
 	$api_key = OxygenWooSettings::get_option( 'oxygen_api_key' );
-    $selected_status  = OxygenWooSettings::get_option( 'oxygen_payment_order_status', 'wc-processing' );
-    $api_url = return_api_url_by_status();
+	$selected_status  = OxygenWooSettings::get_option( 'oxygen_payment_order_status', 'wc-processing' );
+	$api_url = return_api_url_by_status();
 
 	$endpoint = $api_url . '/oxygen-payments/' . $payment_id;
 
@@ -53,6 +53,8 @@ if ( ! empty( $payment_id ) ) {
 			/* I NEED TO ADD HERE GET REQUEST FOR GETTING THE RIGHT PAYMENT LINK AND THEN MAKE PAYMENT COMPLETE */
 			$array_data = json_decode( $data, true );
 			$is_paid    = $array_data['is_paid'];
+			$has_receipt_id = $array_data['receipt'] ? $array_data['receipt']['id'] : ''; /* payment ref id */
+
 			if ( $is_paid ) {
 
 				$order_id = WC()->session->get( 'order_id' );
@@ -60,9 +62,13 @@ if ( ! empty( $payment_id ) ) {
 				$my_order->payment_complete();
 				$my_order->update_status( 'wc-processing' );
 
-                if(!empty($selected_status)){
-                    $my_order->update_status( $selected_status);
-                }
+				if ( !empty($has_receipt_id) ) {
+					update_post_meta( $order_id, '_oxygen_has_receipt_id', sanitize_text_field($has_receipt_id) );
+				}
+
+				if(!empty($selected_status)){
+					$my_order->update_status( $selected_status);
+				}
 
 				$thankyou = WC()->session->get( 'thankyou_link' );
 

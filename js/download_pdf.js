@@ -2,7 +2,7 @@
  * Oxygen Payment Js code for handling modal windows of payment
  *
  * @package Oxygen Payments
- * @version 1.0.47
+ * @version 1.0.48
  * @author Oxygen
  * @since 1.0.0
  *
@@ -13,6 +13,54 @@
 jQuery( document ).ready(
 
     function ( $ ) {
+
+        $(".send_invoice_email").on('click', function (e) {
+
+            e.stopPropagation();
+
+            let order_info = $(this).closest('tr').attr("id");
+
+            var order_id = '';
+
+            if (typeof order_info !== 'undefined' && order_info !== null) {
+                order_id = order_info.split('-')[1];
+            }else{
+                order_id = $('#order').find('input[name="post_ID"]').val();
+            }
+            console.log(order_id);
+
+            $.ajax({
+                type: 'POST',
+                url: download_pdf_action.ajax_url,
+                data: {
+                    action: 'send_invoice_email_on_click_action',
+                    order_id: order_id,
+                },
+                beforeSend: function() {
+                    $.blockUI({
+                        message: '',
+                        css: {
+                            border: 'none',
+                            padding: '15px',
+                            backgroundColor: '#000',
+                            color: '#fff',
+                            opacity: 0.7
+                        }
+                    });
+                },
+                success: function(response) {
+
+                    $.unblockUI();
+                    displayAdminNotice('Document sent successfully to customer\'s email address.', 'success');
+                },
+                error: function() {
+
+                    $.unblockUI();
+                    displayAdminNotice('An error occurred while sending file via email.', 'error');
+                }
+            });
+
+        });
 
         $(".download_pdf_orders").on('click', function (e) {
 
@@ -117,6 +165,8 @@ jQuery( document ).ready(
 
         function displayAdminNotice(message, type = 'success') {
 
+            let currentUrl = window.location.href;
+
             let noticeClass = (type === 'error') ? 'notice-error' : 'notice-success';
 
             let notice = $(`
@@ -126,7 +176,14 @@ jQuery( document ).ready(
                 </div>
             `);
 
-            $('.wrap ul:first').before(notice);
+
+            if (currentUrl.includes('action=edit')) {
+
+                $('.wrap form#order').before(notice);
+
+            } else {
+                $('.wrap ul:first').before(notice);
+            }
 
             notice.on('click', '.notice-dismiss', function() {
                 notice.remove();

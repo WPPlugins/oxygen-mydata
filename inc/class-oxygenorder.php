@@ -4,7 +4,7 @@
  *
  * @package Oxygen
  * @summary Class to add WooCommerce order hooks
- * @version 1.0.48
+ * @version 1.0.49
  * @since  1.0.0
  */
 
@@ -607,8 +607,6 @@ class OxygenOrder {
 
 			OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "Processing invoice with doc_key '{$doc_key}'")));
 
-//			OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, 'Retrieved billing VAT info: ' . json_encode($get_billing_vat_info))));
-
 			$checkout_email = $order->get_billing_email();
 			$checkout_vat = $get_billing_vat_info['billing_vat'];
 
@@ -690,10 +688,8 @@ class OxygenOrder {
 		} elseif ('invoice' === $notetype && in_array($doc_key, ['alp', 'apy'])) {
 
 			OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "Processing ALP/APY invoice with doc_key '{$doc_key}'")));
-//            OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, 'Retrieved billing VAT info: ' . json_encode($get_billing_vat_info))));
 
 			$checkout_email = $order->get_billing_email();
-
 
 			if (!empty($checkout_email)) {
 
@@ -743,101 +739,51 @@ class OxygenOrder {
 		} elseif ('notice' === $notetype) {
 
 			OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "Processing notice.")));
-//            OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, 'Retrieved billing VAT info: ' . json_encode($get_billing_vat_info))));
 
 			$checkout_email = $order->get_billing_email();
 
-			if (!empty($get_billing_vat_info['billing_invoice'])) {
+			if (!empty($checkout_email)) {
 
-				OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "VAT present in invoice.")));
+				$is_identical = self::check_identical_contact( $order_id );
+				OxygenWooSettings::debug( "Notice -------- if contact is identical {$is_identical}" );
 
-				$checkout_vat = $get_billing_vat_info['billing_vat'];
-				OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "Checkout VAT: {$checkout_vat}")));
-
-				if (!empty($checkout_vat) && !empty($checkout_email)) { /* Both VAT and email are provided */
-
-					OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "Both VAT and email are provided. Searching for contact by VAT and email.")));
-
-					$contact_by_vat = OxygenApi::get_contact_by_vat($checkout_vat);
-					OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, 'Retrieved contacts by VAT: ' . json_encode($contact_by_vat))));
-
-					$contact_by_email = OxygenApi::get_contact_by_email($checkout_email);
-					OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, 'Retrieved contacts by email: ' . json_encode($contact_by_email))));
-
-					if (empty($contact_by_vat['data']) && empty($contact_by_email['data'])) {
-
-						OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "No existing contact found by VAT or email. Creating new contact.")));
-
-						$new_contact = self::create_new_contact($order, $get_billing_vat_info);
-						if($new_contact) {
-							$oxygen_customer_id = $new_contact['id'];
-							OxygenWooSettings::debug( array(
-								self::format_debug_message( $notetype,
-									$doc_key,
-									"Created new contact with ID: {$oxygen_customer_id}" )
-							) );
-						}
-						return $oxygen_customer_id;
-
-					} else {
-						if (!empty($contact_by_vat['data'])) {
-
-							$oxygen_customer_id = $contact_by_vat['data'][0]['id'];
-							OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "Existing contact found by VAT. Using contact ID: {$oxygen_customer_id}")));
-							return $oxygen_customer_id;
-
-						} else {
-
-							$oxygen_customer_id = $contact_by_email['data'][0]['id'];
-							OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "Existing contact found by email. Using contact ID: {$oxygen_customer_id}")));
-							return $oxygen_customer_id;
-
-						}
-					}
-
-				} elseif (empty($checkout_email)) { /* Email is empty */
-
-					OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "Checkout email is empty. Creating new contact.")));
-
-					$new_contact = self::create_new_contact($order, $get_billing_vat_info);
-					if($new_contact) {
+				if ( empty( $is_identical ) ) {
+					$new_contact = self::create_new_contact( $order, $get_billing_vat_info );
+					if ( $new_contact ) {
 						$oxygen_customer_id = $new_contact['id'];
 						OxygenWooSettings::debug( array(
 							self::format_debug_message( $notetype,
 								$doc_key,
-								"Created new contact with ID: {$oxygen_customer_id}" )
+								"Notice - Created new contact with ID: {$oxygen_customer_id}" )
 						) );
 					}
+
 					return $oxygen_customer_id;
-				}
-
-			} else { /* billing_invoice is empty */
-
-				OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "No VAT in invoice. Searching contact by email.")));
-
-				$contact_by_email = OxygenApi::get_contact_by_email($checkout_email);
-				OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, 'Retrieved contacts by email: ' . json_encode($contact_by_email))));
-
-				if (empty($contact_by_email['data'])) {
-
-					/* TODO CREATE NEW CONTACT WITH BILLING EMAIL AND VAT AND MAKE THE REST */
-					$new_contact = self::create_new_contact($order, $get_billing_vat_info);
-					if($new_contact) {
-						$oxygen_customer_id = $new_contact['id'];
-						OxygenWooSettings::debug( array(
-							self::format_debug_message( $notetype,
-								$doc_key,
-								"No existing contact found by email. Created new contact with ID: {$oxygen_customer_id}" )
-						) );
-					}
-					return $oxygen_customer_id;
-
 				} else {
-					$oxygen_customer_id = $contact_by_email['data'][0]['id'];
-					OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "Existing contact found by email. Using contact ID: {$oxygen_customer_id}")));
-					return $oxygen_customer_id;
+					OxygenWooSettings::debug( array(
+						self::format_debug_message( $notetype,
+							$doc_key,
+							"Notice - Is identical - return contact with ID: {$is_identical}" )
+					) );
+
+					/* epistrefei to contact_id tis epafhs poy einai tautosimh */
+					return $is_identical;
 				}
+			}else{
+
+				$new_contact = self::create_new_contact( $order, $get_billing_vat_info );
+				if ( $new_contact ) {
+					$oxygen_customer_id = $new_contact['id'];
+					OxygenWooSettings::debug( array(
+						self::format_debug_message( $notetype,
+							$doc_key,
+							"Notice - empty checkout email - Created new contact with ID: {$oxygen_customer_id}" )
+					) );
+				}
+
+				return $oxygen_customer_id;
 			}
+
 		}
 
 		OxygenWooSettings::debug(array(self::format_debug_message($notetype, $doc_key, "No conditions met. Returning empty customer ID.")));

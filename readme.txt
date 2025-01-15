@@ -8,8 +8,8 @@ Requires at least: 5.5
 Tested up to: 6.7
 WC requires at least: 4.7
 WC tested up to: 9.4.1
-Version: 1.0.48
-Stable tag: 1.0.48
+Version: 1.0.49
+Stable tag: 1.0.49
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,6 +99,9 @@ Yes. An Oxygen tech support specialist can be connected through a remote desktop
 - You must have an account in pelatologio app
 
 == Changelog ==
+
+= 1.0.49 =
+* Fixed at notices the duplicate contacts with same email , added identical contact check
 
 = 1.0.48 =
 * Fixed bug with documents attachments on email (on document creation an email send via a new email template)

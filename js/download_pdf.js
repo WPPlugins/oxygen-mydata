@@ -2,7 +2,7 @@
  * Oxygen Payment Js code for handling modal windows of payment
  *
  * @package Oxygen Payments
- * @version 1.0.49
+ * @version 1.0.50
  * @author Oxygen
  * @since 1.0.0
  *
@@ -27,7 +27,32 @@ jQuery( document ).ready(
             }else{
                 order_id = $('#order').find('input[name="post_ID"]').val();
             }
-            console.log(order_id);
+            // console.log(order_id);
+
+            var download_pdf_div = $('#order-'+order_id).find('.download_pdf_orders');
+            var doctype = '';
+            var classList = '';
+
+            if (typeof download_pdf_div !== 'undefined' && download_pdf_div !== null && download_pdf_div.length > 0) {
+
+                classList = download_pdf_div.attr('class').split(/\s+/);
+                classList.forEach(function (className) {
+                    if (className.startsWith('doctype_')) {
+                        doctype = className.split('_')[1];
+                    }
+                });
+            }else{
+
+                classList = $(this).parent().find('.download_pdf_orders').attr('class').split(/\s+/);
+                classList.forEach(function (className) {
+                    if (className.startsWith('doctype_')) {
+                        doctype = className.split('_')[1];
+                    }
+                });
+            }
+
+            // console.log(doctype);
+
 
             $.ajax({
                 type: 'POST',
@@ -35,6 +60,7 @@ jQuery( document ).ready(
                 data: {
                     action: 'send_invoice_email_on_click_action',
                     order_id: order_id,
+                    document_type: doctype
                 },
                 beforeSend: function() {
                     $.blockUI({

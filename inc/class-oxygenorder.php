@@ -4,7 +4,7 @@
  *
  * @package Oxygen
  * @summary Class to add WooCommerce order hooks
- * @version 1.0.49
+ * @version 1.0.50
  * @since  1.0.0
  */
 
@@ -1253,7 +1253,7 @@ class OxygenOrder {
 
 				$order->update_meta_data( '_oxygen_notice', $add_invoice );
 				WC_Admin_Notices::add_custom_notice( 'oxygen_notice_success', '<p>' . __( 'Notice Created', 'oxygen' ) . '</p>' );
-				$this->send_invoice_email($order);
+				$this->send_invoice_email($order,'notice');
 
 			} else {
 
@@ -1261,7 +1261,7 @@ class OxygenOrder {
 
 				if ( !empty($add_invoice) ) {
 					WC_Admin_Notices::add_custom_notice( 'oxygen_invoice_success', '<p>' . __( 'Document created successfully', 'oxygen' ) . '</p>' );
-					$this->send_invoice_email($order);
+					$this->send_invoice_email($order,'invoice');
 
 				} else {
 					WC_Admin_Notices::add_custom_notice( 'oxygen_invoice_error', '<p>' . __( 'Could not create invoice', 'oxygen' ). '</p>' );
@@ -1971,7 +1971,7 @@ class OxygenOrder {
 	 *  @return void of attachments absolute path.
 	 */
 
-	public static function send_invoice_email($order) {
+	public static function send_invoice_email($order , $document_type) {
 
 		OxygenWooSettings::debug( array( '--- in send_invoice_email -- ') );
 
@@ -1980,6 +1980,11 @@ class OxygenOrder {
 		if ($order  && 'yes' === $oxygen_order_attachment) {
 
 			$_oxygen_invoice = $order->get_meta( '_oxygen_invoice', true );
+
+            if($document_type === 'notice') {
+	            $_oxygen_invoice = $order->get_meta( '_oxygen_notice', true );
+            }
+
 			$attachments = [];
 
 			if ( ! empty( $_oxygen_invoice ) ) {
@@ -1987,7 +1992,7 @@ class OxygenOrder {
 				$doc_type    = sanitize_text_field( $_oxygen_invoice['document_type'] );
 				$print_type  = 'a4';
 
-				if ( $doc_type === '' ) {
+				if ( $doc_type === '' && $document_type === 'invoice' ) {
 					WC_Admin_Notices::add_notice( 'error', 'Document type is empty' );
 				} else {
 					$doc_types = array( 'p', 's', 'rs', 'rp' );
@@ -2050,7 +2055,7 @@ class OxygenOrder {
 					}, 10, 3);
 
 					$email->trigger( $order->get_id(), $order );
-					OxygenWooSettings::debug( array( '--- in custom email sent for order ' . $order->get_id(). ' invoice has already sent') );
+					OxygenWooSettings::debug( array( '--- in custom email sent for order ' . $order->get_id() . ' '.$document_type .' has already sent') );
 
 					remove_filter('woocommerce_email_attachments', '__return_empty_array');
 
@@ -2550,11 +2555,24 @@ function print_buttons_for_view_download_pdf($invoice_data,$notice_data){
                 <p>
                     <span class="oxygen_labels_orders"><?php echo esc_html( __( 'Notice', 'oxygen' ) )." - #".esc_html( $notice_data['sequence'] . $notice_data['number'] ); ?></span>
                 </p>
-                <span class="download_pdf_orders doctype_notice" id="<?php echo $notice_data['id'];?>">
-                                <span style="margin-right:5px;" class="dashicons dashicons-download"></span>
-                                <?php esc_html_e( 'PDF Download', 'oxygen' ); ?>
-                                <div class="loader_pdf"></div>
-                            </span>
+                <div style="display:flex; align-items:center;">
+                    <span class="download_pdf_orders doctype_notice" id="<?php echo $notice_data['id'];?>">
+                        <span style="margin-right:5px;" class="dashicons dashicons-download"></span>
+                        <?php esc_html_e( 'PDF Download', 'oxygen' ); ?>
+                        <div class="loader_pdf"></div>
+                    </span>
+                    <div class="send_invoice_email">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 91">
+                            <path d="M 85,10 84,11 83,11 81,13 79,13 78,14 77,14 75,16 74,16 73,17 71,17 70,18 69,18 67,20 66,20 65,21 64,21 63,22 62,22 60,24 59,24 58,25 56,
+                            25 55,26 54,26 52,28 51,28 50,29 49,29 47,31 46,31 45,32 42,32 39,35 38,35 37,36 35,36 34,37 33,37 31,39 29,39 28,40 27,40 26,41 26,42 25,43 22,43 21,
+                            44 20,44 18,46 17,46 17,47 16,48 16,50 17,51 18,51 19,52 21,52 23,54 24,54 25,55 30,55 32,57 33,57 34,58 37,58 40,55 41,55 45,51 46,51 51,46 52,46 52,
+                            45 53,44 54,44 55,43 57,45 57,46 56,47 56,48 54,50 53,50 53,51 52,52 52,53 51,54 50,54 50,55 46,59 46,61 47,61 48,62 49,62 50,63 52,63 53,64 52,65 43,65 43,66 42,67
+                            42,79 44,81 47,81 48,80 49,80 49,79 50,78 50,77 53,74 53,73 54,72 54,69 53,68 53,66 54,65 56,65 57,66 62,66 64,68 65,68 66,69 68,69 69,70 74,70 76,72 80,72 82,70 82,64
+                            83,63 83,56 84,55 84,54 85,53 85,51 86,50 86,42 87,41 87,31 88,30 88,27 89,26 89,22 90,21 90,11 89,10 Z" fill="grey" stroke="grey" stroke-width="1"/>
+                        </svg>
+                        <div class="loader_pdf"></div>
+                    </div>
+                </div>
                 <p style="padding-top:4px;">
                     <a class="oxygen_links_style" href="<?php echo esc_url( $notice_data['iview_url'] ); ?>" target="_blank"><span class="dashicons dashicons-search"></span> <?php esc_html_e( 'View Notice', 'oxygen' ); ?></a><br />
                 </p>
@@ -2578,11 +2596,12 @@ function get_filename_from_disposition($headers) {
 function send_invoice_email_on_click_action() {
 
 	$order_id = $_POST['order_id'] ;
-	if ( !empty( $order_id ) ) {
+    $document_type = $_POST['document_type'] ;
+	if ( !empty( $order_id ) && !empty($document_type)) {
 		$order = wc_get_order( $order_id );
 
 		if($order){
-			OxygenOrder::send_invoice_email($order);
+			OxygenOrder::send_invoice_email($order,$document_type);
 			OxygenWooSettings::debug( array( '------------- email sent by icon oxygen column -------------' ));
 		}else{
 			WC_Admin_Notices::add_notice( 'error', 'Something is wrong with order\'s id. Please try again.' );

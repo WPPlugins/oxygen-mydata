@@ -27,7 +27,7 @@ do_action( 'woocommerce_email_header', $email_heading, $email ); ?>
 <?php /* translators: %s: Customer first name */ ?>
     <p><?php printf( esc_html__( 'Hi %s,', 'woocommerce' ), esc_html( $order->get_billing_first_name() ) ); ?></p>
 <?php /* translators: %s: Order number */ ?>
-    <p><?php printf( esc_html__( 'Your receipt/invoice document is attached on this email.', 'oxygen' ), esc_html( $order->get_order_number() ) ); ?></p>
+    <p><?php printf( esc_html__( 'Your document is attached on this email.', 'oxygen' ), esc_html( $order->get_order_number() ) ); ?></p>
 
 <?php
 

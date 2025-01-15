@@ -8,8 +8,8 @@ class WC_Email_Invoice_Email extends WC_Email {
 		$this->title          = __( 'Invoice Email', 'oxygen' );
 		$this->description    = __( 'You can use this type of email in order to send the document receipt/invoice of the order.', 'oxygen' );
 
-		$this->heading = __( 'Document invoice/receipt for this order.', 'oxygen' );
-		$this->subject = __( 'Document invoice/receipt for this order.', 'oxygen' );
+		$this->heading = __( 'Document invoice/receipt/notice for this order.', 'oxygen' );
+		$this->subject = __( 'Document invoice/receipt/notice for this order.', 'oxygen' );
 
 		// Point to the template within the plugin
 		$this->template_html  = 'templates/invoice-email-template.php';

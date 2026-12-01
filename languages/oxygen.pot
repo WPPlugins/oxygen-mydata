@@ -1,544 +1,690 @@
-#, fuzzy
 msgid ""
 msgstr ""
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "Project-Id-Version: Oxygen MyData for WooCommerce\n"
 "POT-Creation-Date: 2024-03-29 05:16+0200\n"
-"PO-Revision-Date: 2022-07-29 01:36+0300\n"
+"PO-Revision-Date: 2024-10-10 14:21+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: el\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.4\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.5\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: oxygen-mydata.php\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
-"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
-"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;"
+"esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 
-#: inc/class-oxygen.php:105
-msgid "Settings"
+msgid "General"
 msgstr ""
 
-#. Author of the plugin/theme
-#: inc/class-oxygenorder.php:188 inc/class-oxygenorder.php:1394
-#: inc/class-oxygenwoosettings.php:83
-msgid "Oxygen"
+msgid "Receipts"
 msgstr ""
 
-#: inc/class-oxygenorder.php:215
-msgid "Oxygen setup"
+msgid "Invoices"
 msgstr ""
 
-#: inc/class-oxygenorder.php:239
-msgid "View Receipt"
+msgid "Intra-Commnity"
 msgstr ""
 
-#: inc/class-oxygenorder.php:241 inc/class-oxygenorder.php:1423
-#: inc/class-oxygenorder.php:1732
-msgid "View Invoice"
+msgid "Tax & Series"
 msgstr ""
 
-#: inc/class-oxygenorder.php:245 inc/class-oxygenorder.php:1424
-#: inc/class-oxygenorder.php:1733
-msgid "PDF Download"
+msgid "Documents"
 msgstr ""
 
-#: inc/class-oxygenorder.php:249
-msgid "Oxygen Receipt"
+msgid "Orders & Products"
 msgstr ""
 
-#: inc/class-oxygenorder.php:251
-msgid "Oxygen invoice:"
+msgid "Payments"
 msgstr ""
 
-#: inc/class-oxygenorder.php:264
-msgid "Payment Note Type"
+msgid "Settings:"
 msgstr ""
 
-#: inc/class-oxygenorder.php:278
-msgid "Create Invoice"
+msgid "General Settings"
 msgstr ""
 
-#: inc/class-oxygenorder.php:283 inc/class-oxygenorder.php:1441
-#: inc/class-oxygenorder.php:1742
-msgid "View Notice"
+msgid "General settings for Oxygen WooCommerce Plugin."
 msgstr ""
 
-#: inc/class-oxygenorder.php:287
-msgid "Create Notice"
+msgid "Oxygen API Key:"
 msgstr ""
 
-#. translators: %s: URL to Oxygen platform
-#: inc/class-oxygenorder.php:383
-#, php-format
-msgid ""
-"<p>The Oxygen API key is missing. <a href=\"%s\">Click here to add one</a>.</"
-"p>"
+msgid "The API Key is provided by Oxygen Pelatologio."
 msgstr ""
 
-#: inc/class-oxygenorder.php:445
-msgid "Invalid Oxygen action"
+msgid "Environment:"
 msgstr ""
 
-#: inc/class-oxygenorder.php:449 inc/class-oxygenorder.php:546
-#: inc/class-oxygenorder.php:549
-msgid "Payment Note Type has not been defined"
+msgid "<span class=\"alert info\">You are in Sandbox Mode.</span>"
 msgstr ""
 
-#: inc/class-oxygenorder.php:492
-msgid "Could not verify request"
+msgid "<span class=\"alert success\">You are in Live mode.</span>"
 msgstr ""
 
-#: inc/class-oxygenorder.php:529 inc/class-oxygenorder.php:532
-msgid "Invalid Payment Note Type"
+msgid "Invoicing without Shipping Details:"
 msgstr ""
 
-#: inc/class-oxygenorder.php:606 inc/class-oxygenorder.php:609
-msgid "Payment method not found"
+msgid "Enabling this option allows you to create Invoices without any Shipping Details."
 msgstr ""
 
-#: inc/class-oxygenorder.php:657 inc/class-oxygenorder.php:660
-msgid "Invoice details are missing or incomplete"
+msgid "Receipts Only:"
 msgstr ""
 
-#: inc/class-oxygenorder.php:740
-msgid "Could not create contact"
+msgid "Enabling this option allows you to automatically create only Receipts from WooCommerce."
 msgstr ""
 
-#. translators: %s: order ID string
-#: inc/class-oxygenorder.php:760 inc/class-oxygenorder.php:778
-#, php-format
-msgid "Order No %s"
+msgid "Intra-Community Invoicing:"
 msgstr ""
 
-#: inc/class-oxygenorder.php:850
-msgid "Shipping: "
+msgid "Enabling this option allows you to create Intra-Community Invoices."
 msgstr ""
 
-#: inc/class-oxygenorder.php:954
-msgid "Notice Created"
+msgid "Error Logs for Oxygen WooCommerce Plugin:"
 msgstr ""
 
-#: inc/class-oxygenorder.php:977
-msgid "Invoice Created"
+msgid "Enabling this option activates the creation of Error Logging for this plugin, helping us understand and fix any issues that may occur."
 msgstr ""
 
-#: inc/class-oxygenorder.php:981
-msgid "Could not save PDF invoice file in "
+msgid "Receipts Settings"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1013
-msgid "Could not create notice"
+msgid "Default Settings for Receipts. Make sure to click Save after any changes."
 msgstr ""
 
-#: inc/class-oxygenorder.php:1016
-msgid "Could not create invoice"
+msgid "Print Settings:"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1122 inc/class-oxygenorder.php:1182
-#: inc/class-oxygenorder.php:1275 inc/class-oxygenorder.php:1299
-#: inc/class-oxygenorder.php:1355
-msgid "VAT #"
+msgid "Generic print settings for Receipts."
 msgstr ""
 
-#: inc/class-oxygenorder.php:1123
-msgid "ex. EL1234567890"
+msgid "Receipt of Goods Settings:"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1128 inc/class-oxygenorder.php:1192
-#: inc/class-oxygenorder.php:1278 inc/class-oxygenorder.php:1303
-#: inc/class-oxygenorder.php:1360
-msgid "Job Description Field"
+msgid "myDATA Category for Receipt of Goods:"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1129
-msgid "ex. Accountant"
+msgid "Select Category"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1134 inc/class-oxygenorder.php:1201
-#: inc/class-oxygenorder.php:1365
-msgid "Tax Office"
+msgid "Select Type"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1135
-msgid "ex. D"
+msgid "myDATA Classification Type for Receipt of Goods:"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1140
-msgid "I need an invoice"
+msgid "Select Classification Type"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1155
-msgid "Please fill VAT ID"
+msgid "Receipt of Service Settings:"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1158
-msgid "Please fill billing job"
+msgid "myDATA Category for Receipt of Service:"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1161
-msgid "Please fill billing tax office"
+msgid "myDATA Classification Type for Receipt of Service:"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1183
-msgctxt "placeholder"
-msgid "VAT #"
+msgid "Invoice Settings"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1193
-msgctxt "placeholder"
-msgid "Job Description Field"
+msgid "Default Settings for Invoices. Make sure to click Save after any changes."
 msgstr ""
 
-#: inc/class-oxygenorder.php:1202
-msgctxt "placeholder"
-msgid "Tax Office"
+msgid "Customer Facing Fields:"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1211 inc/class-oxygenorder.php:1284
-#: inc/class-oxygenorder.php:1311 inc/class-oxygenorder.php:1370
-msgid "Issue invoice"
+msgid "Use Oxygen WooCommerce Plugin invoice fields:"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1212
-msgctxt "placeholder"
-msgid "Issue invoice"
+msgid "Activating this option will use the plugin’s default invoicing fields, instead of any 3rd party plugin you may have installed."
 msgstr ""
 
-#: inc/class-oxygenorder.php:1281 inc/class-oxygenorder.php:1307
-msgid "Tax office"
+msgid "Fetch invoicing details via Tax ID (VIES) during checkout:"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1314
-msgid "1 is on, 0 is off"
+msgid "The plugin will search via Taxisnet or VIES, depending on the Tax ID’s origin country, and auto-complete all fields necessary for invoicing during checkout."
 msgstr ""
 
-#: inc/class-oxygenorder.php:1428
-msgid "Receipt"
+msgid "Invoice of Goods/Shipping Settings:"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1430
+msgid "myDATA Category for Invoice of Goods:"
+msgstr ""
+
+msgid "myDATA Classification Type for Invoice of Goods:"
+msgstr ""
+
+msgid "Invoice of Service Settings:"
+msgstr ""
+
+msgid "myDATA Category for Invoice of Service:"
+msgstr ""
+
+msgid "myDATA Classification Type for Invoice of Service:"
+msgstr ""
+
+msgid "Intra-Community Settings"
+msgstr ""
+
+msgid "The following settings affect only Intra-Community Invoices."
+msgstr ""
+
+msgid "myDATA Intra-Community Tax:"
+msgstr ""
+
+msgid "Select Tax % for Intra-Community Invoices:"
+msgstr ""
+
+msgid "Invoice of Goods/Intra-Community Shipping Settings:"
+msgstr ""
+
+msgid "myDATA Category for Intra-Community Invoice of Goods:"
+msgstr ""
+
+msgid "myDATA Classification Type for Intra-Community Invoice of Goods:"
+msgstr ""
+
+msgid "Invoice of Service/Intra-Community Services Settings:"
+msgstr ""
+
+msgid "myDATA Category for Intra-Community Invoice of Service:"
+msgstr ""
+
+msgid "myDATA Classification Type for Intra-Community Invoice of Service:"
+msgstr ""
+
+msgid "Documents Settings"
+msgstr ""
+
+msgid "Default Document type:"
+msgstr ""
+
+msgid "Default Invoice Type:"
+msgstr ""
+
+msgid "Default Receipt Type:"
+msgstr ""
+
+msgid "Default Intra-Community Invoice Type:"
+msgstr ""
+
+msgid "Document Logo:"
+msgstr ""
+
+msgid "Document Language:"
+msgstr ""
+
+msgid "Shipping Code:"
+msgstr ""
+
+msgid "Only latin characters and numbers allowed. Do not use spaces and/or special characters."
+msgstr ""
+
+msgid "Attach document in Order Status emails:"
+msgstr ""
+
+msgid "Document will be attached to emails sent to customer."
+msgstr ""
+
+msgid "User Settings:"
+msgstr ""
+
+msgid "Show documents in User Account:"
+msgstr ""
+
+msgid "Check this box if you want the documents to be visible in your customers’ User Accounts."
+msgstr ""
+
+msgid "Taxes & Series Settings"
+msgstr ""
+
+msgid "Taxes & Series"
+msgstr ""
+
+msgid "The following settings are relevant to Taxes & Series of documents that are associated with Oxygen Pelatologio application."
+msgstr ""
+
+msgid "Document Series:"
+msgstr ""
+
+msgid "Invoice of Service:"
+msgstr ""
+
+msgid "Invoice of Goods/Shipping:"
+msgstr ""
+
+msgid "Invoice of Service/Intra-Community Service:"
+msgstr ""
+
+msgid "Invoice of Goods/Intra-Community Shipping:"
+msgstr ""
+
+msgid "Receipt of Service:"
+msgstr ""
+
+msgid "Receipt of Goods:"
+msgstr ""
+
+msgid "Tax Settings:"
+msgstr ""
+
+msgid "Select 24% Tax setting:"
+msgstr ""
+
+msgid "Select 0% Tax setting:"
+msgstr ""
+
+msgid "Orders & Products Settings"
+msgstr ""
+
+msgid "Default Order Status:"
+msgstr ""
+
+msgid "In which status we should create the Invoice/Receipt."
+msgstr ""
+
+msgid "Use Parent’s SKU for product variations:"
+msgstr ""
+
+msgid "Enabling this option will allow variant products to use their parent’s SKU to create receipts/invoices in Oxygen Pelatologio app."
+msgstr ""
+
+
+msgid "Oxygen Payments - Order Status:"
+msgstr ""
+
+msgid "The status of an order after it has been successfully paid via Oxygen Payments."
+msgstr ""
+
+msgid "Payments Settings"
+msgstr ""
+
+msgid "Settings for the available payment methods between the Oxygen Pelatologio application and WooCommerce."
+msgstr ""
+
+msgid "Payment Methods:"
+msgstr ""
+
+msgid "Select the default Payment Method that will appear on Documents for each Payment Method on WooCommerce."
+msgstr ""
+
+msgid "Instant Bank Transfer:"
+msgstr ""
+
+msgid "Cash on Delivery:"
+msgstr ""
+
+msgid "Oxygen Payments (Debit/Credit Card):"
+msgstr ""
+
+msgid "Default Payment Method:"
+msgstr ""
+
+msgid "Document Payment Status:"
+msgstr ""
+
+msgid "Select the default Payment Status (paid/not paid) for Documents for each Payment Method."
+msgstr ""
+
+msgid "Invoice of Service"
+msgstr ""
+
+msgid "Invoice of Goods/Shipping"
+msgstr ""
+
+msgid "Invoice of Service/Intra-Community Service"
+msgstr ""
+
+msgid "Invoice of Goods/Intra-Community Shipping"
+msgstr ""
+
+msgid "Receipt of Service"
+msgstr ""
+
+msgid "Receipt of Goods"
+msgstr ""
+
 msgid "Invoice"
 msgstr ""
 
-#: inc/class-oxygenorder.php:1442 inc/class-oxygenwoosettings.php:288
+msgid "Receipt"
+msgstr ""
+
+msgid "Intra-Community"
+msgstr ""
+
 msgid "Notice"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:103
-msgid "Could not connect to Oxygen."
+msgid "Do not create automatically"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:106
-msgid "Connected to Oxygen"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:191
-msgid "Oxygen Settings"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:193
-msgid "The following options are used to configure the Oxygen Pelatologio"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:198
-msgid "Oxygen API Key"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:199
-msgid "API key provided by Oxygen Pelatologio"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:202
-msgid ""
-"API key provided by <a href=\"https://www.pelatologio.gr/\" target=\"_blank"
-"\" title=\"Oxygen Pelatologio\">Oxygen Pelatologio</a>"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:206
-msgid "Enviroment"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:210
-msgid "Live"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:211
-msgid "Sandbox"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:217
-msgid "<span class=\"alert danger\">You are on SANDBOX mode</span>"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:221
-msgid "<span class=\"alert success\">You are on LIVE mode</span>"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:225
-msgid "Default myData Category"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:231
-msgid "Default myData Classification Type"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:237
-msgid "Default myData Category Receipt"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:243
-msgid "Default myData Classification Type Receipt"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:258
-msgid "Customer VAT/TIN number Key"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:264
-msgid "Customer Job Description Field Key"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:270
-msgid "Customer Tax Office Field Key"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:276
-msgid "Auto-issue an invoice or notice when this field is checked"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:282
-msgid "Default document type"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:287
-msgid "Invoice / Receipt"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:293
-msgid "Documents logo"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:301
-msgid "Create the checkout fields for me"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:302
-msgid ""
-"The Oxygen plugin will create the fields for the customer VAT/TIN number and "
-"Job Description Field for you"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:311
-msgid "Default Document Type"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:315
-msgid "Default Receipt Document Type"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:319
-msgid "Type of receipt document to create when the below order status is met"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:323
-msgid "Default Invoice Document Type"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:327
-msgid "Type of invoice document to create when the below order status is met"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:331
-msgid "Document shipping code"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:334
-msgid ""
-"Please use latin letters and numbers only. Do NOT use spaces and special "
-"characters."
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:338
-msgid "Default Order Status"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:341
-msgid "Do not autocreate"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:342
-msgid "Order status to autocreate the invoice"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:346
-msgid "Attach Invoice/Receipt on order email for the above order status"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:349
-msgid "The document will be auto attached on the order email to the customer"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:353
-msgid "Invoice/Receipt Language"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:357
-msgid "Greek"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:358
-msgid "English"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:360
-msgid "Select the language of your invoices or receipts."
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:364
-msgid "Invoice/Receipt Paid Status"
-msgstr ""
-
-#: inc/class-oxygenwoosettings.php:368
 msgid "Paid"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:369
 msgid "Unpaid"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:371
-msgid "Select the default payment status (paid or not paid)."
+msgid "API key provided by <a href=\"https://www.pelatologio.gr/\" target=\"_blank\" title=\"Oxygen Pelatologio\">Oxygen Pelatologio</a>"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:378
-msgid "Numbering Sequences (Series)"
+msgid "View Receipt"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:398
-msgid "Taxes Configuration"
+msgid "View Invoice"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:419
-msgid "Payment Methods"
+msgid "PDF Download"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:440
-msgid "Developer Settings"
+msgid "Create Document"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:444
-msgid "Enable oxygen debug"
+msgid "Create Invoice"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:451
-msgid "This will add WooCommerce logs for Oxygen plugin actions"
+msgid "Create Receipt"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:568
-msgid "Inactive"
+msgid "View Notice"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:700
-msgctxt "Oxygen product settings"
-msgid "Oxygen options"
+msgid "Create Notice"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:726
-msgid "Product myData Category"
+#: inc/class-skroutz-uploader.php
+msgid "Skroutz Invoice Uploader"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:728
-msgid "This will override the category classification value"
+#: inc/class-skroutz-uploader.php
+msgid "Skroutz Invoice"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:739
-msgid "Product myData Classification Type"
+#: inc/class-skroutz-uploader.php
+msgid "Upload Invoice to Skroutz"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:741
-msgid "This will override the category value"
+#: inc/class-skroutz-uploader.php
+msgid "Invoice uploaded to Skroutz"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:752
-msgid "Product myData Category Receipt"
+#: inc/class-skroutz-uploader.php
+msgid "Invoice uploaded to Skroutz successfully."
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:754
-msgid "This will override the category receipt classification value"
+#: inc/class-skroutz-uploader.php
+msgid "Invoice uploaded manually to Skroutz."
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:765
-msgid "Product myData Classification Type Receipt"
+#: inc/class-skroutz-uploader.php
+msgid "Unauthorized"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:767
-msgid "This will override the category receipt value"
+#: inc/class-skroutz-uploader.php
+msgid "Order not found."
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:788 inc/class-oxygenwoosettings.php:871
-msgid "myData Category"
+#: inc/class-skroutz-uploader.php
+msgid "Invalid order ID."
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:804 inc/class-oxygenwoosettings.php:889
-msgid "myData Type"
+#: inc/class-skroutz-uploader.php
+msgid "No invoice found for this order."
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:820 inc/class-oxygenwoosettings.php:908
-msgid "myData Category Receipt"
+#: inc/class-skroutz-uploader.php
+msgid "Skroutz API token is not configured. Please add it in Skroutz Invoice Uploader → Settings."
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:836 inc/class-oxygenwoosettings.php:926
-msgid "myData Type Receipt"
+#: inc/class-skroutz-uploader.php
+msgid "API token is not configured. Please add your Skroutz API token in Settings."
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:1198
-msgid "The numbering sequences values are empty"
+#: inc/class-skroutz-uploader.php
+msgid "API connection successful!"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:1206
-msgid "The taxes configuration has not been setup"
+#: inc/class-skroutz-uploader.php
+#, php-format
+msgid "API connection failed: %s"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:1212
-msgid "The payment methods have not been setup"
+#: inc/class-skroutz-uploader.php
+#, php-format
+msgid "Failed to download invoice PDF: %s"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:1218
-msgid "The default myData category has not been setup"
+#: inc/class-skroutz-uploader.php
+msgid "Could not retrieve a valid PDF from the Oxygen API. Check your API credentials."
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:1224
-msgid "The default myData classification type has not been setup"
+#: inc/class-skroutz-uploader.php
+#, php-format
+msgid "Failed to upload invoice to Skroutz: %s"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:1230
-msgid "The default myData category receipt has not been setup"
+#: inc/class-skroutz-uploader.php
+#, php-format
+msgid "Skroutz API returned an error (HTTP %1\$s): %2\$s"
 msgstr ""
 
-#: inc/class-oxygenwoosettings.php:1236
-msgid "The default myData classification receipt type has not been setup"
+#: inc/class-skroutz-uploader.php
+#, php-format
+msgid "Queue processing complete. Uploaded: %1$d, Errors: %2$d."
 msgstr ""
 
-#. Plugin Name of the plugin/theme
-msgid "Oxygen MyData"
+#: inc/class-skroutz-uploader.php
+msgid "Cron job rescheduled successfully."
 msgstr ""
 
-#. Plugin URI of the plugin/theme
-msgid "https://wordpress.org/plugins/oxygen-mydata/"
+#: inc/class-skroutz-uploader.php
+#, php-format
+msgid "Cleared %d completed queue items."
 msgstr ""
 
-#. Description of the plugin/theme
-msgid ""
-"A WordPress plugin to connect WooCommerce with Oxygen Pelatologio and MyData"
+#: inc/class-skroutz-uploader.php
+msgid "Queue cleared \xe2\x80\x94 all items removed."
 msgstr ""
 
-#. Author URI of the plugin/theme
-msgid "https://pelatologio.gr/"
+#: inc/class-skroutz-uploader.php
+#, php-format
+msgid "Reset %d failed queue items back to pending."
 msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "No log file found for Skroutz Uploader."
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Settings saved."
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Dashboard"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Settings"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Provided by Oxygen with love"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Total Items"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Pending"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Processing"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Completed"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Manual Upload"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Failed"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Retry"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Quick Actions"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Process Queue Now"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Reschedule Cron"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Test API Connection"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Reset all failed items back to pending and retry?"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+#, php-format
+msgid "Reset Failed (%d)"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "This will permanently delete ALL items from the queue. Continue?"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+#, php-format
+msgid "Clear Queue (%d)"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Recent Queue Activity"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "WC Order"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Skroutz Order"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Status"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Date"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Message"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "No recent activity."
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "API Configuration"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Skroutz API Token"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Your Skroutz API access token for uploading invoices. You can find this in your Skroutz merchant dashboard."
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Environment"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Sandbox (https://api.sandbox.skroutz.dev)"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Live (https://api.skroutz.gr)"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Select Sandbox for testing or Live for production invoice uploads."
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Oxygen API Key"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Read from the Oxygen plugin settings. To change it go to WooCommerce \xe2\x86\x92 Settings \xe2\x86\x92 Oxygen."
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Upload Settings"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Enable Automatic Upload"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Automatically upload invoices when orders reach the configured status."
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Maximum Retries"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "How many times to retry failed uploads before marking them as permanently failed (1-10)."
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Maintenance"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Cleanup After Days"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Delete completed queue items and local PDF files after this many days (1-365)."
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Save Settings"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "Download Log File"
+msgstr ""
+
+#: inc/class-skroutz-uploader.php
+msgid "User Manual"
+msgstr ""
+

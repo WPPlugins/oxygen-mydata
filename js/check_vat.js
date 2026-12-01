@@ -2,7 +2,7 @@
  * Oxygen Payment Js code for handling modal windows of payment
  *
  * @package Oxygen Payments
- * @version 1.0.50
+ * @version 3.0.2
  * @author Oxygen
  * @since 1.0.0
  *
@@ -14,13 +14,12 @@ jQuery( document ).ready(
 
     function ( $ ) {
 
-
-        $('#billing_vat_field span.woocommerce-input-wrapper').append('<div id="vat-check-button" ><div class="loader_vat"></div><img class="div_vat" src="' + window.location.origin + '/wp-content/plugins/oxygen-mydata/assets/icon-search.png" alt="Check VAT"/></div>');
+        $('#billing_vat_field span.woocommerce-input-wrapper').append('<div id="vat-check-button" ><div class="loader_vat"></div><img class="div_vat" src="' + window.location.origin + '/wp-content/plugins/oxygen-mydata/assets/images/icon-search.png" alt="Check VAT"/></div>');
 
         function check_if_is_europe_country(selected_country){
 
             var validEUCountries = ['AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'EL', 'ES', 'FI', 'FR', 'HR', 'HU', 'IE', 'IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK', 'XI'];
-            console.log("vies check " + selected_country);
+            // console.log("vies check not ajax , only country check " + selected_country);
             if (validEUCountries.includes(selected_country) || selected_country === 'GR') {
                 $('#vat-check-button').show();
             }else{
@@ -77,8 +76,18 @@ jQuery( document ).ready(
             $('#billing_vat').val(vat_number);
         });
 
+        $(document).on('keyup', '#billing_job, #billing_tax_office, #billing_company', function() {
+            if ($(this).val().trim() !== '') {
+                $(this).removeClass('error_border');
+            }
+
+        });
+
         function check_vat_ajax(requestData){
 
+            let vat_number = requestData['vat_number'];
+
+            // console.log("here you are " + vat_number);
             if (vat_number !== '') {
 
                 $('#billing_vat').removeClass('error_border');
@@ -118,9 +127,25 @@ jQuery( document ).ready(
                                     job = kad_data[0]['description'];
                                 }
 
-                                $('#billing_job').val( job);
-                                $('#billing_tax_office').val( doy);
-                                $('#billing_company').val( company_name);
+                                $('#billing_job').val(job);
+                                $('#billing_tax_office').val(doy);
+                                $('#billing_company').val(company_name);
+
+                                const requiredFields = ['#billing_job', '#billing_tax_office', '#billing_company'];
+                                const emptyFields = requiredFields.filter(field => $(field).val().trim() === '');
+
+                                // If there are empty fields, show error for each
+                                if (emptyFields.length > 0) {
+                                    emptyFields.forEach(field => {
+                                        showVatError(field, handle_check_vat_action.mandatory_field);
+                                    });
+                                    reverse_prices();
+                                }else {
+                                    requiredFields.forEach(field => $(field.id).removeClass('error_border'));
+                                }
+
+                                change_price_per_vat();
+
                             }
 
                         }else{
@@ -130,17 +155,16 @@ jQuery( document ).ready(
                             $('#billing_company').val( '');
 
                             if(data[0]['message'] === '' && data['code'] !== ''){
-                                $('#billing_vat_field').after('<div class="woocommerce-notices-wrapper vat_field">\n' +
-                                    '    <ul class="woocommerce-error"><div class="woocommerce-invalid woocommerce-invalid-required-field">Κάτι πήγε στραβά.</div></ul></div>');
+                                showVatError('#billing_vat',"Κάτι πήγε στραβά.");
                             }else if(data['code'] !== '' && data[0]['message'] !== ''){
-                                $('#billing_vat_field').after('<div class="woocommerce-notices-wrapper vat_field">\n' +
-                                    '    <ul class="woocommerce-error"><div class="woocommerce-invalid woocommerce-invalid-required-field" style="font-size:14px;">' + data[0]['message'] +'</div></ul></div>');
+                                showVatError('#billing_vat',data[0]['message']);
+
                             }
 
                         }
                     },
                     error: function (error) {
-                        console.log(error);
+                        // console.log(error);
                         $('.loader_vat').removeClass('loading_vat');
                         $('.div_vat').show();
                     }
@@ -156,6 +180,8 @@ jQuery( document ).ready(
 
         $('#vat-check-button').on('click', function () {
 
+            let vat_number = $('#billing_vat').val();
+
             var requestData = {
                 action: 'check_vat_action',
                 vat_number: vat_number
@@ -164,7 +190,7 @@ jQuery( document ).ready(
             if(selected_country === 'GR'){
 
                 check_vat_ajax(requestData);
-                console.log('simple vat');
+                // console.log('simple vat');
 
             }else {
 
@@ -174,10 +200,86 @@ jQuery( document ).ready(
                     country_code: selected_country
                 };
                 check_vat_ajax(requestData);
-                console.log('search in vies');
-
+                // console.log('not GR country - search in vies');
             }
 
         });
+
+        function  change_price_per_vat(){
+
+            if($('#billing_country').val() !== 'GR'){
+
+                $.ajax({
+                    type: 'POST',
+                    url: change_price_per_vat_action.ajax_url,
+                    data: {
+                        action: 'change_price_per_vat_action',
+                        security: change_price_per_vat_action.nonce
+                    },
+                    success: function (response) {
+
+                        // console.log(response);
+                        // Update UI: e.g., refresh total field
+                        $('.woocommerce-Price-amount').each(function() {
+                            $(this).html(response.data.totals.total);
+                        });
+
+                        $('.includes_tax .woocommerce-Price-amount').each(function() {
+                            $(this).html(response.data.totals.total_tax);
+                        });
+                        // Or trigger a WooCommerce checkout update:
+                        $('body').trigger('update_checkout');
+                    },
+                    error: function() {
+                        console.error('Failed to update cart prices.');
+                    }
+                });
+
+            }else{
+                reverse_prices();
+            }
+
+        }
+
+        function reverse_prices(){
+
+
+            $.ajax({
+                type: 'POST',
+                url: restore_price_with_tax_action.ajax_url,
+                data: {
+                    action: 'restore_price_with_tax_action',
+                    security: restore_price_with_tax_action.nonce
+                },
+                success: function (response) {
+                    // console.log("reverse_prices " + response);
+                    if (response.success) {
+                        $('body').trigger('update_checkout');
+                    }
+                },
+                error: function () {
+                    console.error('Failed to update cart prices.');
+                }
+            });
+        }
+
+        function showVatError(fieldID, message) {
+            if(fieldID === '#billing_vat') {
+
+                const errorHtml = `
+                <div class="woocommerce-notices-wrapper vat_field" style="margin-top:2px;">
+                    <ul class="woocommerce-error" style="margin: 6px 0 0!important;">
+                        <div class="woocommerce-invalid woocommerce-invalid-required-field" style="font-size:14px;">
+                            ${message}
+                        </div>
+                    </ul>
+                </div>
+            `;
+                // Show the error message after the specified field
+                $(fieldID).after(errorHtml);
+            }
+            // Add error border to the field
+            $(fieldID).addClass('error_border');
+        }
     }
 );

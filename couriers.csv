@@ -1,0 +1,6 @@
+﻿code,type,branch_code,country_code,vat_number,name,street,number,postal_code,city
+acs_heraklio_1,3,1,GR,123456789,ACS,ΒΙΠΕ ΗΡΑΚΛΕΙΟΥ ΟΔΟΣ Α,125,71400,ΗΡΑΚΛΕΙΟ
+elta_athens_2,3,2,GR,987654321,ΕΛΤΑ,ΚΗΦΙΣΙΑΣ,10,11526,ΑΘΗΝΑ
+dhl_thessaloniki_3,3,3,GR,564738291,DHL,ΕΓΝΑΤΙΑ,45,54625,ΘΕΣΣΑΛΟΝΙΚΗ
+"example_heraklion_4
+",3,4,GR,11345678,EXAMPLE,HERAKLION,1,71305,ΗΡΑΚΛΕΙΟ

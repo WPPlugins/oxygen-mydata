@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skroutz Invoice Uploader — Οδηγός Χρήσης</title>
+<style>
+    * { box-sizing: border-box; }
+    :root {
+        --red: #e53935;
+        --red-dark: #c62828;
+        --text: #202124;
+        --muted: #68707a;
+        --line: #e7e9ec;
+        --bg: #f5f6f8;
+        --blue-bg: #eef6ff;
+        --blue: #1769aa;
+        --green-bg: #edf8f0;
+        --green: #26733b;
+        --orange-bg: #fff7e8;
+        --orange: #a65c00;
+        --purple-bg: #f7effa;
+        --purple: #702985;
+    }
+
+    body {
+        margin: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.6;
+        font-size: 15px;
+    }
+
+    .page {
+        max-width: 900px;
+        margin: 28px auto;
+        background: #fff;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 4px 24px rgba(0,0,0,.08);
+    }
+
+    header {
+        background: linear-gradient(135deg, var(--red), var(--red-dark));
+        color: #fff;
+        padding: 34px 38px;
+    }
+
+    header .eyebrow {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: .08em;
+        opacity: .85;
+        margin-bottom: 7px;
+    }
+
+    h1 {
+        margin: 0 0 6px;
+        font-size: 27px;
+        line-height: 1.25;
+    }
+
+    header p {
+        margin: 0;
+        opacity: .9;
+        font-size: 14px;
+    }
+
+    main { padding: 32px 38px 38px; }
+
+    .intro {
+        border: 1px solid #f0c4c3;
+        background: #fffafa;
+        border-radius: 12px;
+        padding: 18px 20px;
+        margin-bottom: 28px;
+    }
+
+    .intro strong { color: var(--red-dark); }
+
+    .quick-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin: 16px 0 0;
+    }
+
+    .quick-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 13px 14px;
+    }
+
+    .quick-card .label {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        margin-bottom: 2px;
+    }
+
+    section { margin-top: 34px; }
+
+    .section-title {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        border-bottom: 2px solid var(--red);
+        padding-bottom: 8px;
+        margin-bottom: 16px;
+    }
+
+    .section-title .num {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--red);
+        color: #fff;
+        font-weight: 700;
+        font-size: 13px;
+        flex: 0 0 auto;
+    }
+
+    h2 {
+        margin: 0;
+        font-size: 19px;
+        color: var(--red-dark);
+    }
+
+    h3 {
+        margin: 20px 0 8px;
+        font-size: 16px;
+    }
+
+    p { margin: 8px 0 12px; }
+
+    .steps {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .step {
+        display: grid;
+        grid-template-columns: 34px 1fr;
+        gap: 11px;
+        align-items: start;
+        border: 1px solid var(--line);
+        background: #fbfbfc;
+        border-radius: 10px;
+        padding: 13px 15px;
+    }
+
+    .step .sn {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--red);
+        color: #fff;
+        font-weight: 700;
+        font-size: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .ui {
+        display: inline-block;
+        padding: 1px 7px;
+        border-radius: 5px;
+        border: 1px solid #d9dce1;
+        background: #f5f6f8;
+        font-family: Consolas, monospace;
+        font-size: 12px;
+        color: #333;
+        white-space: nowrap;
+    }
+
+    .callout {
+        margin-top: 12px;
+        border-left: 4px solid var(--blue);
+        background: var(--blue-bg);
+        padding: 12px 14px;
+        border-radius: 0 8px 8px 0;
+        font-size: 14px;
+    }
+
+    .callout.ok {
+        border-left-color: var(--green);
+        background: var(--green-bg);
+    }
+
+    .callout.warn {
+        border-left-color: var(--orange);
+        background: var(--orange-bg);
+    }
+
+    .flow {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .flow-item {
+        position: relative;
+        padding: 13px 15px 13px 48px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #fff;
+    }
+
+    .flow-item::before {
+        content: attr(data-n);
+        position: absolute;
+        left: 14px;
+        top: 13px;
+        width: 23px;
+        height: 23px;
+        border-radius: 50%;
+        background: #fce8e8;
+        color: var(--red-dark);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 12px;
+    }
+
+    .status-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .status-card {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 13px 14px;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 11px;
+        margin-bottom: 6px;
+    }
+
+    .pending { background: var(--orange-bg); color: var(--orange); }
+    .completed { background: var(--green-bg); color: var(--green); }
+    .manual { background: var(--purple-bg); color: var(--purple); }
+    .retry { background: #fffbe8; color: #8d6b00; }
+    .failed { background: #fdeeee; color: var(--red-dark); }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        font-size: 14px;
+    }
+
+    th {
+        text-align: left;
+        background: var(--red);
+        color: #fff;
+        padding: 10px 12px;
+    }
+
+    td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+    }
+
+    tr:nth-child(even) td { background: #fafafa; }
+
+    .mini {
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    footer {
+        border-top: 1px solid var(--line);
+        padding: 18px 38px 24px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    .print-button {
+        margin-top: 10px;
+        padding: 8px 14px;
+        border: 0;
+        border-radius: 6px;
+        background: var(--red);
+        color: #fff;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    @media (max-width: 700px) {
+        .page { margin: 0; border-radius: 0; }
+        header, main, footer { padding-left: 20px; padding-right: 20px; }
+        .quick-grid, .status-grid { grid-template-columns: 1fr; }
+        table { font-size: 13px; }
+        .ui { white-space: normal; }
+    }
+
+    @media print {
+        body { background: #fff; }
+        .page { margin: 0; max-width: none; box-shadow: none; border-radius: 0; }
+        .no-print { display: none; }
+        section { break-inside: avoid; }
+    }
+</style>
+</head>
+
+<body>
+<div class="page">
+
+<header>
+    <div class="eyebrow">Oxygen WooCommerce Plugin</div>
+    <h1>Skroutz Invoice Uploader — Οδηγός Χρήσης</h1>
+    <p>Αυτόματη ή χειροκίνητη αποστολή των PDF παραστατικών του Oxygen στο Skroutz</p>
+</header>
+
+<main>
+
+    <div class="intro">
+        <strong>Με λίγα λόγια:</strong> το Skroutz Invoice Uploader αναλαμβάνει να ανεβάζει στο Skroutz το PDF του παραστατικού που έχει εκδοθεί από το Oxygen, ώστε ο πελάτης να μπορεί να το κατεβάσει από την πλατφόρμα του Skroutz.
+
+        <div class="quick-grid">
+            <div class="quick-card">
+                <span class="label">Χρειάζεστε</span>
+                <strong>Skroutz API Token</strong>
+            </div>
+            <div class="quick-card">
+                <span class="label">Χρειάζεστε</span>
+                <strong>Oxygen Api key</strong>
+            </div>
+            <div class="quick-card">
+                <span class="label">Τρόπος λειτουργίας</span>
+                <strong>Αυτόματα ή χειροκίνητα</strong>
+            </div>
+        </div>
+    </div>
+
+    <section>
+        <div class="section-title">
+            <span class="num">1</span>
+            <h2>Τι κάνει το Skroutz Invoice Uploader</h2>
+        </div>
+
+        <p>Μετά την έκδοση ενός παραστατικού στο Oxygen, το plugin μπορεί να πάρει το PDF και να το αποστείλει στο αντίστοιχο Skroutz order.</p>
+
+        <p>Η αποστολή μπορεί να γίνει:</p>
+        <ul>
+            <li><strong>Αυτόματα</strong>, μέσω της ουράς αποστολών (queue).</li>
+            <li><strong>Χειροκίνητα</strong>, από τη σελίδα της συγκεκριμένης παραγγελίας στο WooCommerce.</li>
+        </ul>
+    </section>
+
+    <section>
+        <div class="section-title">
+            <span class="num">2</span>
+            <h2>Αρχική ρύθμιση</h2>
+        </div>
+
+        <p>Η παρακάτω διαδικασία χρειάζεται να γίνει μόνο την πρώτη φορά.</p>
+
+        <div class="steps">
+            <div class="step">
+                <span class="sn">1</span>
+                <div>
+                    Από το WordPress μεταβείτε:
+                    <br><strong>WP Admin → Skroutz Invoice Uploader → Settings</strong>
+                </div>
+            </div>
+
+            <div class="step">
+                <span class="sn">2</span>
+                <div>
+                    Στο πεδίο <strong>Skroutz API Token</strong> εισάγετε το API Token που έχετε από το Skroutz merchant portal.
+                </div>
+            </div>
+
+            <div class="step">
+                <span class="sn">3</span>
+                <div>
+                    Στο πεδίο <strong>Oxygen Api key</strong> εισάγετε το αντίστοιχο token από τις ρυθμίσεις MyData του Oxygen.
+                </div>
+            </div>
+
+            <div class="step">
+                <span class="sn">4</span>
+                <div>
+                    Αν θέλετε οι αποστολές να γίνονται αυτόματα, ενεργοποιήστε την επιλογή
+                    <span class="ui">Enable Automatic Upload</span>.
+                </div>
+            </div>
+
+            <div class="step">
+                <span class="sn">5</span>
+                <div>
+                    Πατήστε <span class="ui">Save Settings</span> και στη συνέχεια
+                    <span class="ui">Test API Connection</span>, ώστε να ελέγξετε ότι η σύνδεση με το Skroutz λειτουργεί σωστά.
+                </div>
+            </div>
+        </div>
+
+        <div class="callout ok">
+            <strong>Έτοιμο.</strong> Εφόσον έχει ενεργοποιηθεί το Automatic Upload, οι νέες παραγγελίες Skroutz θα μπαίνουν αυτόματα στη διαδικασία αποστολής του παραστατικού.
+        </div>
+    </section>
+
+    <section>
+        <div class="section-title">
+            <span class="num">3</span>
+            <h2>Πώς λειτουργεί η αυτόματη αποστολή</h2>
+        </div>
+
+        <div class="flow">
+            <div class="flow-item" data-n="1">
+                Η παραγγελία Skroutz καταχωρείται στο WooCommerce και περιέχει τον κωδικό παραγγελίας Skroutz στο meta key που έχει επιλεγεί στις Ρυθμίσεις.
+            </div>
+
+            <div class="flow-item" data-n="2">
+                Το Oxygen δημιουργεί το παραστατικό και η παραγγελία προστίθεται στην ουρά αποστολών με κατάσταση
+                <span class="badge pending">pending</span>.
+            </div>
+
+            <div class="flow-item" data-n="3">
+                Ο αυτόματος μηχανισμός εκτελείται <strong>κάθε ώρα</strong>, κατεβάζει το PDF από το Oxygen και προσπαθεί να το ανεβάσει στο Skroutz.
+            </div>
+
+            <div class="flow-item" data-n="4">
+                Αν η αποστολή ολοκληρωθεί επιτυχώς, η κατάσταση γίνεται
+                <span class="badge completed">completed</span>.
+            </div>
+        </div>
+
+        <div class="callout">
+            Δεν χρειάζεται να περιμένετε την επόμενη ώρα αν θέλετε άμεση επεξεργασία. Από το Dashboard μπορείτε να χρησιμοποιήσετε το <span class="ui">Process Queue Now</span>.
+        </div>
+    </section>
+
+    <section>
+        <div class="section-title">
+            <span class="num">4</span>
+            <h2>Χειροκίνητη αποστολή παραστατικού</h2>
+        </div>
+
+        <p>Μπορείτε να στείλετε ένα παραστατικό άμεσα, χωρίς να περιμένετε την αυτόματη διαδικασία.</p>
+
+        <div class="steps">
+            <div class="step">
+                <span class="sn">1</span>
+                <div>Ανοίξτε την παραγγελία στο WooCommerce.</div>
+            </div>
+
+            <div class="step">
+                <span class="sn">2</span>
+                <div>
+                    Στη δεξιά πλευρά της σελίδας εντοπίστε το πλαίσιο
+                    <strong>Skroutz Invoice Uploader</strong>.
+                </div>
+            </div>
+
+            <div class="step">
+                <span class="sn">3</span>
+                <div>
+                    Πατήστε <span class="ui">Upload Invoice to Skroutz</span>.
+                </div>
+            </div>
+
+            <div class="step">
+                <span class="sn">4</span>
+                <div>
+                    Η αποστολή εκτελείται άμεσα. Αν ολοκληρωθεί επιτυχώς, προστίθεται σχετικό note στην παραγγελία και η κατάσταση γίνεται
+                    <span class="badge manual">manually_uploaded</span>.
+                </div>
+            </div>
+        </div>
+
+        <div class="callout warn">
+            <strong>Προσοχή:</strong> πριν πατήσετε το κουμπί, πρέπει να έχει ήδη δημιουργηθεί το παραστατικό Oxygen στη συγκεκριμένη παραγγελία.
+        </div>
+
+        <div class="callout">
+            Μια παραγγελία που έχει κατάσταση <span class="badge manual">manually_uploaded</span> δεν αποστέλλεται ξανά από την αυτόματη διαδικασία.
+        </div>
+    </section>
+
+    <section>
+        <div class="section-title">
+            <span class="num">5</span>
+            <h2>Τι σημαίνει κάθε κατάσταση</h2>
+        </div>
+
+        <div class="status-grid">
+            <div class="status-card">
+                <span class="badge pending">pending</span>
+                <div><strong>Σε αναμονή.</strong></div>
+                <div class="mini">Η παραγγελία περιμένει την επόμενη εκτέλεση της αυτόματης διαδικασίας.</div>
+            </div>
+
+            <div class="status-card">
+                <span class="badge completed">completed</span>
+                <div><strong>Ολοκληρώθηκε.</strong></div>
+                <div class="mini">Το PDF ανέβηκε επιτυχώς στο Skroutz μέσω της αυτόματης διαδικασίας.</div>
+            </div>
+
+            <div class="status-card">
+                <span class="badge manual">manually_uploaded</span>
+                <div><strong>Χειροκίνητη αποστολή.</strong></div>
+                <div class="mini">Το παραστατικό στάλθηκε από διαχειριστή και δεν θα επανεκτελεστεί αυτόματα.</div>
+            </div>
+
+            <div class="status-card">
+                <span class="badge retry">retry</span>
+                <div><strong>Θα γίνει νέα προσπάθεια.</strong></div>
+                <div class="mini">Η προηγούμενη προσπάθεια απέτυχε, αλλά το σύστημα θα ξαναδοκιμάσει.</div>
+            </div>
+
+            <div class="status-card">
+                <span class="badge failed">failed</span>
+                <div><strong>Οριστική αποτυχία.</strong></div>
+                <div class="mini">Έχουν εξαντληθεί οι διαθέσιμες προσπάθειες. Χρησιμοποιήστε το Reset Failed για νέα προσπάθεια.</div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-title">
+            <span class="num">6</span>
+            <h2>Κουμπιά του Dashboard</h2>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Κουμπί</th>
+                    <th>Τι κάνει</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Process Queue Now</strong></td>
+                    <td>Εκτελεί άμεσα την ουρά αποστολών, χωρίς να περιμένετε την επόμενη ωριαία εκτέλεση.</td>
+                </tr>
+                <tr>
+                    <td><strong>Reschedule Cron</strong></td>
+                    <td>Διαγράφει και δημιουργεί ξανά το ωριαίο cron schedule. Χρησιμοποιείται όταν η αυτόματη διαδικασία δεν εκτελείται σωστά.</td>
+                </tr>
+                <tr>
+                    <td><strong>Test API Connection</strong></td>
+                    <td>Ελέγχει αν το Skroutz API Token είναι έγκυρο και αν η σύνδεση λειτουργεί.</td>
+                </tr>
+                <tr>
+                    <td><strong>Reset Failed (N)</strong></td>
+                    <td>Επαναφέρει όλες τις παραγγελίες με κατάσταση failed σε pending, ώστε να γίνει νέα προσπάθεια αποστολής.</td>
+                </tr>
+                <tr>
+                    <td><strong>Clear Queue (N)</strong></td>
+                    <td>Διαγράφει όλες τις εγγραφές της ουράς αποστολών.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="callout warn">
+            <strong>Προσοχή στο Clear Queue:</strong> η διαγραφή της ουράς είναι μη αναστρέψιμη.
+        </div>
+    </section>
+
+    <section>
+        <div class="section-title">
+            <span class="num">7</span>
+            <h2>Συχνά προβλήματα και λύσεις</h2>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Πρόβλημα</th>
+                    <th>Τι να ελέγξετε</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Οι παραγγελίες μένουν σε <span class="badge pending">pending</span> για πολλές ώρες</td>
+                    <td>
+                        Ελέγξτε αν λειτουργεί το WP-Cron. Δοκιμάστε πρώτα το
+                        <span class="ui">Process Queue Now</span>.
+                        Αν το cron δεν εκτελείται καθόλου, χρησιμοποιήστε το
+                        <span class="ui">Reschedule Cron</span>.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>HTTP 404 — Order not found</strong></td>
+                    <td>
+                        Ο κωδικός παραγγελίας Skroutz που υπάρχει στο WooCommerce δεν αντιστοιχεί σε υπαρκτή παραγγελία Skroutz.
+                        Ελέγξτε ότι η παραγγελία έχει τιμή στο meta key που έχει επιλεγεί στις Ρυθμίσεις.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>No invoice data</strong></td>
+                    <td>
+                        Δεν έχει δημιουργηθεί ακόμη το παραστατικό Oxygen για τη συγκεκριμένη παραγγελία.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>PDF download failed</strong></td>
+                    <td>
+                        Ελέγξτε το Oxygen Api key στις ρυθμίσεις. Μπορεί να είναι λάθος ή να έχει λήξει.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Οι παραγγελίες πηγαίνουν συνεχώς σε <span class="badge retry">retry</span> ή <span class="badge failed">failed</span></td>
+                    <td>
+                        Κατεβάστε το log file από τα Settings και αναζητήστε γραμμές με την ένδειξη
+                        <span class="ui">ERROR</span>.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Έγινε χειροκίνητη αποστολή αλλά το cron προσπάθησε να στείλει ξανά</td>
+                    <td>
+                        Κανονικά αυτό δεν πρέπει να συμβαίνει. Η χειροκίνητη αποστολή ορίζει την κατάσταση
+                        <span class="ui">manually_uploaded</span>, την οποία το cron παραλείπει.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <div class="section-title">
+            <span class="num">8</span>
+            <h2>Πού θα βρείτε τα Logs</h2>
+        </div>
+
+        <p>Τα logs είναι χρήσιμα όταν θέλετε να εντοπίσετε γιατί μια συγκεκριμένη παραγγελία δεν στάλθηκε.</p>
+
+        <h3>Τρόπος 1 — Από τα Settings</h3>
+        <p>
+            Μεταβείτε στα <strong>Settings</strong> του Skroutz Invoice Uploader και πατήστε
+            <span class="ui">Download Log File</span>.
+            Θα κατέβει στον υπολογιστή σας το πιο πρόσφατο αρχείο
+            <span class="ui">skroutz-uploader-*.log</span>.
+        </p>
+
+        <h3>Τρόπος 2 — Από το WooCommerce</h3>
+        <p>
+            Μεταβείτε:
+            <br><strong>WooCommerce → Status → Logs</strong>
+            <br>και επιλέξτε <strong>skroutz-uploader</strong> από τη λίστα.
+        </p>
+
+        <div class="callout">
+            Στα logs εμφανίζονται και οι δύο κωδικοί της παραγγελίας, π.χ.
+            <span class="ui">WC#1433 / Skroutz#260818-9607017</span>.
+            Μπορείτε να αναζητήσετε οποιονδήποτε από τους δύο για να δείτε το ιστορικό της συγκεκριμένης παραγγελίας.
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    Skroutz Invoice Uploader — Oxygen WooCommerce Plugin · August 2026
+    <div class="no-print">
+        <button class="print-button" onclick="window.print()">Εκτύπωση / Αποθήκευση ως PDF</button>
+    </div>
+</footer>
+
+</div>
+</body>
+</html>

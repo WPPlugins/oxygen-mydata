@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Icons/Actions/Chevron/Right</title>
+    <g id="Icons/Actions/Chevron/Right" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="chevron-down-regular">
+            <rect id="container" x="0" y="0" width="24" height="24" rx="3"></rect>
+            <g id="chevron-down" transform="translate(13, 12) rotate(-90) translate(-13, -12)translate(7, 8.5)" fill="#191516" fill-rule="nonzero">
+                <path d="M5.52582765,6.79446064 C5.78696139,7.06851312 6.20922022,7.06851312 6.46757595,6.79446064 L11.8041497,1.196793 C12.0652834,0.922740525 12.0652834,0.479591837 11.8041497,0.20845481 C11.5430159,-0.0626822157 11.1207571,-0.0655976676 10.8624014,0.20845481 L6.00086883,5.31049563 L1.13655825,0.205539359 C0.875424505,-0.0685131195 0.453165677,-0.0685131195 0.194809947,0.205539359 C-0.0635457828,0.479591837 -0.0663238014,0.922740525 0.194809947,1.19387755 L5.52582765,6.79446064 Z" id="Path"></path>
+            </g>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skroutz Invoice Uploader — Documentation</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 13px;
+            color: #1a1a1a;
+            background: #fff;
+            padding: 40px;
+            max-width: 960px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ── Cover ───────────────────────────── */
+        .cover {
+            text-align: center;
+            padding: 60px 0 50px;
+            border-bottom: 3px solid #e53935;
+            margin-bottom: 40px;
+            page-break-after: always;
+        }
+        .cover .logo-badge {
+            display: inline-block;
+            background: #e53935;
+            color: #fff;
+            border-radius: 50%;
+            width: 72px; height: 72px;
+            line-height: 72px;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+        .cover h1 { font-size: 28px; color: #e53935; margin-bottom: 8px; }
+        .cover .subtitle { font-size: 15px; color: #555; margin-bottom: 30px; }
+        .cover .meta { font-size: 12px; color: #888; }
+
+        /* ── TOC ─────────────────────────────── */
+        .toc {
+            background: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 24px 30px;
+            margin-bottom: 40px;
+            page-break-after: always;
+        }
+        .toc h2 { font-size: 16px; margin-bottom: 14px; color: #333; border-bottom: 1px solid #ddd; padding-bottom: 8px; }
+        .toc ol { padding-left: 20px; }
+        .toc li { margin-bottom: 5px; font-size: 13px; }
+        .toc a { color: #1565c0; text-decoration: none; }
+
+        /* ── Headings ────────────────────────── */
+        h2 {
+            font-size: 18px;
+            color: #e53935;
+            border-bottom: 2px solid #e53935;
+            padding-bottom: 6px;
+            margin: 36px 0 16px;
+        }
+        h3 { font-size: 14px; color: #333; margin: 20px 0 10px; }
+        h4 { font-size: 13px; color: #555; margin: 14px 0 8px; font-weight: 600; }
+
+        /* ── Paragraphs / lists ──────────────── */
+        p { margin-bottom: 10px; }
+        ul, ol { padding-left: 22px; margin-bottom: 12px; }
+        li { margin-bottom: 4px; }
+
+        /* ── Tables ──────────────────────────── */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 18px;
+            font-size: 12.5px;
+        }
+        th {
+            background: #e53935;
+            color: #fff;
+            padding: 7px 10px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td { padding: 6px 10px; border-bottom: 1px solid #e8e8e8; vertical-align: top; }
+        tr:nth-child(even) td { background: #fafafa; }
+
+        /* ── Code ────────────────────────────── */
+        code {
+            background: #f4f4f4;
+            border: 1px solid #e0e0e0;
+            border-radius: 3px;
+            padding: 1px 5px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 12px;
+            color: #c62828;
+        }
+        pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            border-radius: 6px;
+            padding: 16px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+        pre .c  { color: #6a9955; }
+        pre .k  { color: #569cd6; }
+        pre .s  { color: #ce9178; }
+        pre .f  { color: #dcdcaa; }
+
+        /* ── Flow boxes ──────────────────────── */
+        .flow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0;
+            margin-bottom: 20px;
+            align-items: stretch;
+        }
+        .flow-step {
+            background: #fff3e0;
+            border: 1px solid #ffb74d;
+            border-radius: 4px;
+            padding: 10px 14px;
+            font-size: 12px;
+            flex: 1;
+            min-width: 120px;
+            position: relative;
+        }
+        .flow-step .num {
+            display: inline-block;
+            background: #e65100;
+            color: #fff;
+            border-radius: 50%;
+            width: 18px; height: 18px;
+            line-height: 18px;
+            text-align: center;
+            font-size: 10px;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        .flow-arrow {
+            display: flex;
+            align-items: center;
+            padding: 0 4px;
+            font-size: 18px;
+            color: #999;
+        }
+
+        /* ── Callout boxes ───────────────────── */
+        .callout {
+            border-left: 4px solid #1565c0;
+            background: #e3f2fd;
+            padding: 12px 16px;
+            border-radius: 0 4px 4px 0;
+            margin-bottom: 14px;
+            font-size: 12.5px;
+        }
+        .callout.warning { border-color: #f57f17; background: #fffde7; }
+        .callout.success { border-color: #2e7d32; background: #e8f5e9; }
+        .callout.error   { border-color: #c62828; background: #ffebee; }
+        .callout strong  { display: block; margin-bottom: 4px; }
+
+        /* ── Status badges ───────────────────── */
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .badge-pending           { background:#fff3e0; color:#e65100; border:1px solid #ffb74d; }
+        .badge-processing        { background:#e0f7fa; color:#00838f; border:1px solid #80deea; }
+        .badge-completed         { background:#e8f5e9; color:#2e7d32; border:1px solid #a5d6a7; }
+        .badge-retry             { background:#fffde7; color:#f57f17; border:1px solid #ffe082; }
+        .badge-failed            { background:#ffebee; color:#c62828; border:1px solid #ef9a9a; }
+        .badge-manually-uploaded { background:#f3e5f5; color:#6a1b9a; border:1px solid #ce93d8; }
+
+        /* ── Log levels ──────────────────────── */
+        .log-debug   { color: #888; }
+        .log-info    { color: #1565c0; font-weight: 600; }
+        .log-warning { color: #e65100; font-weight: 600; }
+        .log-error   { color: #c62828; font-weight: 600; }
+
+        /* ── Print ───────────────────────────── */
+        @media print {
+            body { padding: 20px; font-size: 12px; }
+            .cover { page-break-after: always; }
+            .toc   { page-break-after: always; }
+            h2     { page-break-before: auto; }
+            pre    { white-space: pre-wrap; word-wrap: break-word; }
+            .no-print { display: none; }
+        }
+
+        .section { margin-bottom: 30px; }
+        hr { border: none; border-top: 1px solid #eee; margin: 30px 0; }
+    </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════ COVER -->
+<div class="cover">
+    <div class="logo-badge">&#9652;</div>
+    <h1>Skroutz Invoice Uploader</h1>
+    <p class="subtitle">Technical Documentation — How it works, flows &amp; requirements</p>
+    <p class="meta">Plugin: <strong>oxygen-woocommerce-plugin</strong> &nbsp;|&nbsp; File: <code>inc/class-skroutz-uploader.php</code></p>
+    <p class="meta" style="margin-top:8px;">Generated: <strong>August 2026</strong></p>
+</div>
+
+
+<!-- ══════════════════════════════════════════ TOC -->
+<div class="toc">
+    <h2>Table of Contents</h2>
+    <ol>
+        <li><a href="#overview">System Overview</a></li>
+        <li><a href="#requirements">Requirements &amp; Configuration</a></li>
+        <li><a href="#flow-auto">Flow A — Auto Invoice Creation (Queue)</a></li>
+        <li><a href="#flow-manual">Flow B — Manual Upload (Immediate)</a></li>
+        <li><a href="#queue">Queue System</a></li>
+        <li><a href="#cron">WP-Cron Worker</a></li>
+        <li><a href="#upload-logic">Core Upload Logic</a></li>
+        <li><a href="#retry">Retry &amp; Failure Handling</a></li>
+        <li><a href="#dashboard">Dashboard &amp; Quick Actions</a></li>
+        <li><a href="#logs">Log Files</a></li>
+        <li><a href="#database">Database Table</a></li>
+        <li><a href="#functions">Function Reference</a></li>
+        <li><a href="#hooks">Hook Reference</a></li>
+    </ol>
+</div>
+
+
+<!-- ══════════════════════════════════════════ 1. OVERVIEW -->
+<div class="section" id="overview">
+<h2>1. System Overview</h2>
+
+<p>The <strong>Skroutz Invoice Uploader</strong> is a WordPress/WooCommerce plugin module that automatically or manually uploads Oxygen (Pelatologio) invoices to the Skroutz Marketplace API after an order is placed through Skroutz.</p>
+
+<p>The module bridges two external APIs:</p>
+
+<table>
+    <tr><th>API</th><th>Purpose</th><th>Used for</th></tr>
+    <tr><td><strong>Oxygen / Pelatologio API</strong></td><td>Greek accounting platform</td><td>Retrieve the invoice PDF for a WooCommerce order</td></tr>
+    <tr><td><strong>Skroutz Marketplace API</strong></td><td>Greek e-commerce marketplace</td><td>Upload the invoice PDF so the buyer can download it</td></tr>
+</table>
+
+<p>There are <strong>two distinct upload flows</strong> depending on how the upload is triggered:</p>
+
+<table>
+    <tr><th>Flow</th><th>Trigger</th><th>Method</th></tr>
+    <tr><td><strong>A — Auto</strong></td><td>Oxygen invoice auto-created on order status change</td><td>Added to a <strong>database queue</strong>, processed by WP-Cron</td></tr>
+    <tr><td><strong>B — Manual</strong></td><td>Admin clicks "Upload Invoice to Skroutz" on order edit page</td><td><strong>Immediate upload</strong>, records result in queue as <code>manually_uploaded</code></td></tr>
+</table>
+</div>
+
+
+<!-- ══════════════════════════════════════════ 2. REQUIREMENTS -->
+<div class="section" id="requirements">
+<h2>2. Requirements &amp; Configuration</h2>
+
+<h3>Plugin Settings to Enable</h3>
+<table>
+    <tr><th>Option key</th><th>Where to set</th><th>Required value</th></tr>
+    <tr><td><code>oxygen_skroutz_uploader_enabled</code></td><td>Plugin options</td><td><code>yes</code> — enables the entire module</td></tr>
+    <tr><td><code>skroutz_api_token</code></td><td>Skroutz Uploader → Settings</td><td>Bearer token from Skroutz Merchant API</td></tr>
+    <tr><td><code>skroutz_iview_token</code></td><td>Skroutz Uploader → Settings</td><td>Token for iView PDF access (Oxygen MyData)</td></tr>
+    <tr><td><code>skroutz_auto_upload</code></td><td>Skroutz Uploader → Settings</td><td><code>1</code> — enables auto-queue after invoice creation</td></tr>
+    <tr><td><code>skroutz_max_retries</code></td><td>Skroutz Uploader → Settings</td><td>Number of retry attempts (default: 3, range: 1–10)</td></tr>
+    <tr><td><code>skroutz_cleanup_days</code></td><td>Skroutz Uploader → Settings</td><td>Days before deleting completed items (default: 365, range: 1–365)</td></tr>
+</table>
+
+<h3>External Dependencies</h3>
+<ul>
+    <li><strong>WooCommerce</strong> — order management, HPOS compatibility</li>
+    <li><strong>Oxygen Plugin</strong> — provides <code>OxygenApi</code> class and fires <code>oxygen_invoice_created</code> action</li>
+    <li><strong>WP-Cron</strong> — must be active; runs the queue worker hourly</li>
+    <li><strong>PHP cURL extension</strong> — required for multipart PDF upload to Skroutz API</li>
+</ul>
+
+<h3>Order Meta Required on WooCommerce Order</h3>
+<table>
+    <tr><th>Meta key</th><th>Set by</th><th>Contains</th></tr>
+    <tr><td><code>_oxygen_invoice</code></td><td>Oxygen plugin after invoice creation</td><td>Invoice data array including <code>id</code> and <code>iview_url</code></td></tr>
+    <tr><td><em>Meta key selected in Settings</em> (<code>skroutz_order_code_meta_key</code>)</td><td>Third-party Skroutz plugin / integration that creates the WooCommerce order</td><td>Skroutz marketplace order code (e.g. <code>260818-9607017</code>). Orders without it are never queued.</td></tr>
+    <tr><td><code>_skroutz_invoice_uploaded</code></td><td>Set on successful upload (auto or manual)</td><td>MySQL datetime of successful upload</td></tr>
+</table>
+
+<div class="callout warning">
+    <strong>&#9888; Important</strong>
+    The Oxygen invoice (<code>_oxygen_invoice</code>) must exist on the WooCommerce order <em>before</em> the queue worker tries to upload it. If the invoice hasn't been created yet the upload will fail and go to retry.
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════ 3. FLOW A -->
+<div class="section" id="flow-auto">
+<h2>3. Flow A — Auto Invoice Creation (Queue)</h2>
+
+<p>This flow is triggered when an Oxygen invoice is <strong>automatically created</strong> because the order's WooCommerce status changed to the configured trigger status (e.g. <em>processing</em>).</p>
+
+<h3>Step-by-step sequence</h3>
+
+<div class="flow">
+    <div class="flow-step"><span class="num">1</span><strong>Order Arrives</strong><br>A WooCommerce order is created (e.g. by a Skroutz integration plugin)</div>
+    <div class="flow-arrow">&#8594;</div>
+    <div class="flow-step"><span class="num">2</span><strong>Skroutz Order Detected</strong><br>The order carries the Skroutz order code in the meta key selected in Settings</div>
+    <div class="flow-arrow">&#8594;</div>
+    <div class="flow-step"><span class="num">3</span><strong>Status Changed</strong><br>Order reaches the Oxygen invoice trigger status</div>
+</div>
+<div class="flow" style="margin-top:4px;">
+    <div class="flow-step"><span class="num">4</span><strong>Oxygen Invoice Created</strong><br><code>create_invoice()</code> fires on status change hook</div>
+    <div class="flow-arrow">&#8594;</div>
+    <div class="flow-step"><span class="num">5</span><strong>Meta Saved</strong><br><code>_oxygen_invoice</code> set on order</div>
+    <div class="flow-arrow">&#8594;</div>
+    <div class="flow-step"><span class="num">6</span><strong>Hook Fires</strong><br><code>do_action('oxygen_invoice_created', $order_id)</code></div>
+</div>
+<div class="flow" style="margin-top:4px;">
+    <div class="flow-step"><span class="num">7</span><strong>Enqueue</strong><br>Order + Skroutz order code added to <code>wp_skroutz_upload_queue</code> with status <code>pending</code></div>
+    <div class="flow-arrow">&#8594;</div>
+    <div class="flow-step"><span class="num">8</span><strong>Cron Runs</strong><br><code>oxygen_skroutz_cron_hook</code> fires hourly (or manual trigger)</div>
+    <div class="flow-arrow">&#8594;</div>
+    <div class="flow-step"><span class="num">9</span><strong>Worker Processes</strong><br>Downloads PDF from Oxygen API, uploads to Skroutz API</div>
+</div>
+
+<h3>Key hooks involved</h3>
+<table>
+    <tr><th>Hook</th><th>File</th><th>Purpose</th></tr>
+    <tr><td><code>woocommerce_order_status_{status}</code></td><td>class-oxygenorder.php</td><td>Triggers <code>create_invoice()</code> when order reaches configured status</td></tr>
+    <tr><td><code>oxygen_invoice_created</code></td><td>class-oxygenorder.php (fires)<br>class-skroutz-uploader.php (listens)</td><td>Custom action fired after invoice successfully saved to order meta</td></tr>
+    <tr><td><code>oxygen_skroutz_cron_hook</code></td><td>class-skroutz-uploader.php</td><td>WP-Cron event that runs the queue worker</td></tr>
+</table>
+
+<div class="callout success">
+    <strong>&#10003; Why the queue?</strong>
+    Uploading to Skroutz is an HTTP request that can fail due to network timeouts, API rate limits, or temporary errors. The queue allows automatic retries without any manual intervention.
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════ 4. FLOW B -->
+<div class="section" id="flow-manual">
+<h2>4. Flow B — Manual Upload (Immediate)</h2>
+
+<p>This flow is triggered when an admin clicks <strong>"Upload Invoice to Skroutz"</strong> in the order edit page meta box. It runs synchronously — no delay, no cron needed.</p>
+
+<h3>Prerequisites before clicking the button</h3>
+<ol>
+    <li>The order must have an Oxygen invoice already created (<code>_oxygen_invoice</code> meta must exist)</li>
+    <li>The Skroutz API token must be configured in Settings</li>
+    <li>The order should have a Skroutz order code (in the meta key selected in Settings)</li>
+</ol>
+
+<h3>Step-by-step sequence</h3>
+
+<div class="flow">
+    <div class="flow-step"><span class="num">1</span><strong>Button Clicked</strong><br>"Upload Invoice to Skroutz" in order meta box</div>
+    <div class="flow-arrow">&#8594;</div>
+    <div class="flow-step"><span class="num">2</span><strong>Nonce + Auth Check</strong><br>Security validation, capability check</div>
+    <div class="flow-arrow">&#8594;</div>
+    <div class="flow-step"><span class="num">3</span><strong>Validate</strong><br>Order exists, invoice meta exists, API token set</div>
+</div>
+<div class="flow" style="margin-top:4px;">
+    <div class="flow-step"><span class="num">4</span><strong>Download PDF</strong><br><code>OxygenApi::get_invoice_pdf()</code></div>
+    <div class="flow-arrow">&#8594;</div>
+    <div class="flow-step"><span class="num">5</span><strong>Upload to Skroutz</strong><br>Multipart POST with PDF to Skroutz API</div>
+    <div class="flow-arrow">&#8594;</div>
+    <div class="flow-step"><span class="num">6</span><strong>Record Result</strong><br>Order note added, queue row set to <code>manually_uploaded</code></div>
+</div>
+
+<h3>What happens after a successful manual upload</h3>
+<ul>
+    <li><code>_skroutz_invoice_uploaded</code> meta saved on the order with a datetime stamp</li>
+    <li>A WooCommerce order note is added: <em>"Invoice uploaded manually to Skroutz."</em></li>
+    <li>An <span class="log-info">INFO</span> log entry is written identifying both WC and Skroutz order IDs</li>
+    <li>The queue row for this order is set to <span class="badge badge-manually-uploaded">manually_uploaded</span> — preventing the cron worker from re-uploading it</li>
+    <li>If the order has no queue row yet, one is inserted with status <span class="badge badge-manually-uploaded">manually_uploaded</span></li>
+</ul>
+
+<div class="callout">
+    <strong>&#8505; Cron protection</strong>
+    Because the manual upload sets the queue status to <code>manually_uploaded</code>, the cron worker (which only picks up <code>pending</code> and <code>retry</code> rows) will never attempt to upload this order again automatically.
+</div>
+
+<h3>Admin post handler</h3>
+<p>URL pattern: <code>admin-post.php?action=skroutz_upload_invoice&amp;order_id={ID}</code></p>
+<p>Function: <code>skroutz_handle_upload_invoice()</code></p>
+</div>
+
+
+<!-- ══════════════════════════════════════════ 5. QUEUE -->
+<div class="section" id="queue">
+<h2>5. Queue System</h2>
+
+<p>The queue is a custom database table <code>wp_skroutz_upload_queue</code> that holds one row per order. Each row tracks both the WooCommerce order ID and the Skroutz order code for easy cross-referencing.</p>
+
+<h3>Queue item lifecycle</h3>
+
+<table>
+    <tr><th>Status</th><th>Meaning</th><th>Next action</th></tr>
+    <tr><td><span class="badge badge-pending">pending</span></td><td>Newly added, waiting to be picked up by the worker</td><td>Worker picks it up on next run</td></tr>
+    <tr><td><span class="badge badge-processing">processing</span></td><td>Currently being uploaded (in-flight)</td><td>Moves to <em>completed</em>, <em>retry</em>, or <em>failed</em></td></tr>
+    <tr><td><span class="badge badge-completed">completed</span></td><td>Successfully uploaded to Skroutz by the cron worker</td><td>No further action; can be cleared from dashboard</td></tr>
+    <tr><td><span class="badge badge-manually-uploaded">manually_uploaded</span></td><td>Successfully uploaded by an admin via the order edit page</td><td>No further action; cron worker skips this row permanently</td></tr>
+    <tr><td><span class="badge badge-retry">retry</span></td><td>Failed but under the retry limit</td><td>Worker picks it up again on next run</td></tr>
+    <tr><td><span class="badge badge-failed">failed</span></td><td>Failed and exhausted all retry attempts</td><td>Requires manual "Reset Failed" action from dashboard</td></tr>
+</table>
+
+<div class="callout warning">
+    <strong>&#9888; Uniqueness constraint</strong>
+    The <code>order_id</code> column has a UNIQUE KEY. An order can only appear once in the queue. If it is already queued, <code>skroutz_queue_enqueue()</code> returns false silently (idempotent).
+</div>
+
+<h3>Skroutz order code resolution</h3>
+<p>When an order is enqueued, <code>skroutz_queue_enqueue()</code> immediately resolves and stores the Skroutz order code:</p>
+<ol>
+    <li>Read the Skroutz order code from the meta key selected in Settings</li>
+    <li>If empty, fall back to <code>$order->get_order_number()</code></li>
+    <li>Store the resolved code in the <code>skroutz_order_code</code> column</li>
+</ol>
+<p>This means the dashboard always shows both IDs side-by-side for easier debugging.</p>
+
+<h3>Key queue functions</h3>
+<table>
+    <tr><th>Function</th><th>Purpose</th></tr>
+    <tr><td><code>skroutz_queue_enqueue($order_id)</code></td><td>Add order to queue; resolves and stores Skroutz order code; idempotent</td></tr>
+    <tr><td><code>skroutz_queue_run_worker($batch)</code></td><td>Process up to N <code>pending</code>/<code>retry</code> items</td></tr>
+    <tr><td><code>skroutz_queue_get_stats()</code></td><td>Count items per status for the dashboard stat cards</td></tr>
+    <tr><td><code>skroutz_queue_get_recent($limit)</code></td><td>Fetch the most recent rows for the activity table</td></tr>
+    <tr><td><code>skroutz_queue_clear_completed()</code></td><td>Delete all rows with status <code>completed</code></td></tr>
+    <tr><td><code>skroutz_queue_clear_all()</code></td><td>Truncate the entire queue table (all statuses)</td></tr>
+    <tr><td><code>skroutz_queue_reset_failed()</code></td><td>Reset all <code>failed</code> rows back to <code>pending</code> (attempts = 0)</td></tr>
+    <tr><td><code>skroutz_queue_update_row($id, $status, $msg, $attempts)</code></td><td>Update a single row's status, message, and attempt count</td></tr>
+</table>
+</div>
+
+
+<!-- ══════════════════════════════════════════ 6. CRON -->
+<div class="section" id="cron">
+<h2>6. WP-Cron Worker</h2>
+
+<p>The queue is processed automatically by a WP-Cron scheduled event named <code>oxygen_skroutz_cron_hook</code>, which runs <strong>hourly</strong>.</p>
+
+<h3>Cron schedule</h3>
+<table>
+    <tr><th>Property</th><th>Value</th></tr>
+    <tr><td>Event name</td><td><code>oxygen_skroutz_cron_hook</code></td></tr>
+    <tr><td>Interval</td><td>Hourly</td></tr>
+    <tr><td>Batch size</td><td>20 items per run</td></tr>
+    <tr><td>Worker function</td><td><code>skroutz_queue_run_worker(20)</code></td></tr>
+    <tr><td>Item selection</td><td>Status <code>IN ('pending', 'retry')</code>, ordered by <code>created_at ASC</code> (oldest first)</td></tr>
+</table>
+
+<h3>What the cron worker does per run</h3>
+<ol>
+    <li>Check Skroutz API token is configured — abort if missing</li>
+    <li>Fetch up to 20 rows with status <code>pending</code> or <code>retry</code></li>
+    <li>For each row: mark as <code>processing</code>, read <code>skroutz_order_code</code> from the row, call <code>skroutz_do_upload_invoice()</code></li>
+    <li>On success: mark as <code>completed</code></li>
+    <li>On failure: increment attempts; mark as <code>retry</code> if under max, or <code>failed</code> if exhausted</li>
+    <li>Log a summary line when finished</li>
+</ol>
+
+<div class="callout">
+    <strong>&#8505; manually_uploaded rows are never touched by the worker</strong>
+    The worker's SQL query explicitly filters for <code>pending</code> and <code>retry</code> only. Orders uploaded manually are permanently safe from re-upload.
+</div>
+
+<h3>Manual trigger</h3>
+<p>The worker can also be triggered immediately from the dashboard via <strong>"Process Queue Now"</strong> (Quick Actions panel), without waiting for the next hourly cron.</p>
+
+<h3>If cron stops working</h3>
+<p>Use <strong>"Reschedule Cron"</strong> from the Quick Actions panel. This unschedules any existing event and registers a new hourly schedule starting immediately.</p>
+</div>
+
+
+<!-- ══════════════════════════════════════════ 7. UPLOAD LOGIC -->
+<div class="section" id="upload-logic">
+<h2>7. Core Upload Logic</h2>
+
+<p>Both flows (auto queue and manual) ultimately use the same upload steps. The queue worker calls <code>skroutz_do_upload_invoice(int $order_id, string $api_token)</code>; the manual handler performs equivalent steps inline.</p>
+
+<h3>Upload steps inside <code>skroutz_do_upload_invoice()</code></h3>
+
+<table>
+    <tr><th>#</th><th>Step</th><th>Details</th></tr>
+    <tr><td>1</td><td>Load WC order</td><td>Validate order exists via <code>wc_get_order()</code></td></tr>
+    <tr><td>2</td><td>Read invoice meta</td><td>Get <code>_oxygen_invoice</code> — must contain <code>id</code> and <code>iview_url</code></td></tr>
+    <tr><td>3</td><td>Resolve Skroutz order code</td><td>Read the order code from the meta key selected in Settings</td></tr>
+    <tr><td>4</td><td>Build order reference</td><td>Combines both IDs: <code>WC#1433 / Skroutz#260818-9607017</code> — used in all log messages</td></tr>
+    <tr><td>5</td><td>Call Oxygen API</td><td><code>OxygenApi::get_invoice_pdf(invoice_id)</code> — downloads raw PDF bytes</td></tr>
+    <tr><td>6</td><td>Validate PDF</td><td>Check response is not empty and starts with <code>%PDF-</code></td></tr>
+    <tr><td>7</td><td>Write temp file</td><td><code>wp_tempnam()</code> + <code>file_put_contents()</code> — needed for cURL multipart</td></tr>
+    <tr><td>8</td><td>Upload to Skroutz</td><td>cURL multipart POST to <code>https://api.sandbox.skroutz.dev/merchants/ecommerce/orders/{code}/invoices</code></td></tr>
+    <tr><td>9</td><td>Clean up</td><td>Delete temp file with <code>@unlink()</code></td></tr>
+    <tr><td>10</td><td>Parse response</td><td>HTTP 2xx → success; otherwise parse JSON errors and return message string</td></tr>
+    <tr><td>11</td><td>Save timestamp</td><td>On success: <code>_skroutz_invoice_uploaded</code> meta set on order</td></tr>
+</table>
+
+<h3>Return value</h3>
+<table>
+    <tr><th>Return</th><th>Meaning</th></tr>
+    <tr><td><code>true</code></td><td>Upload succeeded</td></tr>
+    <tr><td><code>string</code></td><td>Error message (e.g. <code>HTTP 404: Order not found</code>)</td></tr>
+</table>
+
+<h3>Skroutz API endpoint</h3>
+<pre>POST https://api.sandbox.skroutz.dev/merchants/ecommerce/orders/{skroutz_order_code}/invoices
+
+Headers:
+  Authorization: Bearer {api_token}
+  Accept: application/vnd.skroutz+json; version=3.0
+
+Body (multipart/form-data):
+  invoice_file: [PDF binary]</pre>
+
+<h3>Error response format from Skroutz API</h3>
+<pre>{
+  "errors": [
+    {
+      "code": "order_error",
+      "messages": ["Order not found"]
+    }
+  ]
+}</pre>
+<p>The plugin parses this JSON and stores the human-readable messages (e.g. <code>HTTP 404: Order not found</code>) in the queue's <code>message</code> column and in the log file.</p>
+</div>
+
+
+<!-- ══════════════════════════════════════════ 8. RETRY -->
+<div class="section" id="retry">
+<h2>8. Retry &amp; Failure Handling</h2>
+
+<h3>Automatic retry flow</h3>
+
+<table>
+    <tr><th>Scenario</th><th>Result</th></tr>
+    <tr><td>Upload succeeds (cron)</td><td>Status → <span class="badge badge-completed">completed</span></td></tr>
+    <tr><td>Upload succeeds (manual)</td><td>Status → <span class="badge badge-manually-uploaded">manually_uploaded</span></td></tr>
+    <tr><td>Upload fails, attempts &lt; max_retries</td><td>Status → <span class="badge badge-retry">retry</span>, picked up next cron run</td></tr>
+    <tr><td>Upload fails, attempts ≥ max_retries</td><td>Status → <span class="badge badge-failed">failed</span>, no more automatic retries</td></tr>
+</table>
+
+<h3>Manual recovery for failed items</h3>
+<p>When items reach <span class="badge badge-failed">failed</span> status they will <strong>not</strong> be retried automatically. The cron worker only queries for <code>pending</code> and <code>retry</code> rows.</p>
+
+<p>To re-queue failed items:</p>
+<ol>
+    <li>Go to <strong>Skroutz Invoice Uploader → Dashboard</strong></li>
+    <li>Click the red <strong>"Reset Failed (N)"</strong> button (only visible when failed count &gt; 0)</li>
+    <li>Confirm the dialog</li>
+    <li>All failed rows are reset to <span class="badge badge-pending">pending</span> with <code>attempts = 0</code></li>
+    <li>Click <strong>"Process Queue Now"</strong> or wait for the next cron run</li>
+</ol>
+
+<div class="callout error">
+    <strong>&#9888; Common failure reasons</strong>
+    <ul style="margin-top:6px;">
+        <li><strong>HTTP 404 — Order not found:</strong> The Skroutz order code on the WC order does not match a live order in the Skroutz system.</li>
+        <li><strong>No invoice data:</strong> The Oxygen invoice was not yet created when the worker ran. Wait for invoice creation or create it manually first.</li>
+        <li><strong>PDF download failed:</strong> Oxygen API credentials are incorrect or expired.</li>
+        <li><strong>cURL error:</strong> Network issue or server firewall blocking outbound HTTPS.</li>
+    </ul>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════ 9. DASHBOARD -->
+<div class="section" id="dashboard">
+<h2>9. Dashboard &amp; Quick Actions</h2>
+
+<p>Accessible at <strong>WP Admin → Skroutz Invoice Uploader</strong>. Two tabs: <strong>Dashboard</strong> and <strong>Settings</strong>.</p>
+
+<h3>Stat cards</h3>
+<p>Shows live counts from the queue table (7 cards total):</p>
+<table>
+    <tr><th>Card</th><th>Color</th><th>Description</th></tr>
+    <tr><td>Total Items</td><td style="color:#1565c0;">&#9632; Blue</td><td>All rows in the queue</td></tr>
+    <tr><td>Pending</td><td style="color:#e65100;">&#9632; Orange</td><td>Waiting for next cron run</td></tr>
+    <tr><td>Processing</td><td style="color:#0097a7;">&#9632; Cyan</td><td>Currently being uploaded (in-flight)</td></tr>
+    <tr><td>Completed</td><td style="color:#2e7d32;">&#9632; Green</td><td>Successfully uploaded by cron</td></tr>
+    <tr><td>Manual Upload</td><td style="color:#6a1b9a;">&#9632; Purple</td><td>Successfully uploaded by admin manually</td></tr>
+    <tr><td>Failed</td><td style="color:#c62828;">&#9632; Red</td><td>Exhausted all retry attempts</td></tr>
+    <tr><td>Retry</td><td style="color:#f57f17;">&#9632; Yellow</td><td>Failed temporarily, will retry next run</td></tr>
+</table>
+
+<h3>Quick Actions (Dashboard tab)</h3>
+<table>
+    <tr><th>Button</th><th>Visibility</th><th>Action</th></tr>
+    <tr><td>Process Queue Now</td><td>Always</td><td>Runs the worker immediately (batch of 20)</td></tr>
+    <tr><td>Reschedule Cron</td><td>Always</td><td>Unschedules + re-registers the hourly cron event</td></tr>
+    <tr><td>Test API Connection</td><td>Always</td><td>Pings the Skroutz API to verify the token works</td></tr>
+    <tr><td>Reset Failed (N) <em>(red)</em></td><td>Only when failed &gt; 0</td><td>Resets all failed rows to <code>pending</code> with attempts = 0</td></tr>
+    <tr><td>Clear Queue (N) <em>(dark red)</em></td><td>Only when queue has items</td><td>Truncates the entire queue table — <strong>irreversible</strong></td></tr>
+</table>
+
+<h3>Recent Queue Activity table</h3>
+<p>Shows the 20 most recently updated queue rows with columns:</p>
+<ul>
+    <li><strong>WC Order</strong> — linked to WC order edit page; shows attempt count</li>
+    <li><strong>Skroutz Order</strong> — the Skroutz order code stored at enqueue time</li>
+    <li><strong>Status</strong> — colour-coded badge</li>
+    <li><strong>Date</strong> — last <code>updated_at</code> timestamp</li>
+    <li><strong>Message</strong> — last result message (truncated with tooltip on hover)</li>
+</ul>
+
+<h3>Settings tab</h3>
+<table>
+    <tr><th>Section</th><th>Fields</th></tr>
+    <tr><td>API Configuration</td><td>Skroutz API Token (password), iView Token (password)</td></tr>
+    <tr><td>Upload Settings</td><td>Enable Automatic Upload (checkbox), Maximum Retries (1–10)</td></tr>
+    <tr><td>Maintenance</td><td>Cleanup After Days (1–365)</td></tr>
+    <tr><td>Actions</td><td>Save Settings button, Test API Connection button, <strong>Download Log File</strong> button</td></tr>
+</table>
+
+<h3>Download Log File button (Settings tab)</h3>
+<p>Serves the most recently modified <code>wc-logs/skroutz-uploader-*.log</code> file as a direct browser download. If no log file exists, an error notice is shown.</p>
+
+<h3>Order edit page meta box</h3>
+<p>On every WooCommerce order edit page, a <strong>"Skroutz Invoice Uploader"</strong> meta box shows:</p>
+<ul>
+    <li>Green tick + timestamp if the invoice was already uploaded (<code>_skroutz_invoice_uploaded</code> meta exists)</li>
+    <li>"No invoice found" if the order has no Oxygen invoice yet</li>
+    <li><strong>"Upload Invoice to Skroutz"</strong> button — triggers Flow B (immediate manual upload)</li>
+</ul>
+</div>
+
+
+<!-- ══════════════════════════════════════════ 10. LOGS -->
+<div class="section" id="logs">
+<h2>10. Log Files</h2>
+
+<p>All logging goes through WooCommerce's logger (<code>wc_get_logger()</code>) with source tag <code>skroutz-uploader</code>.</p>
+
+<table>
+    <tr><th>Location</th><th>Value</th></tr>
+    <tr><td>WC Admin path</td><td>WooCommerce → Status → Logs → <em>skroutz-uploader</em></td></tr>
+    <tr><td>Physical path</td><td><code>wp-content/uploads/wc-logs/skroutz-uploader-YYYY-MM-DD-{hash}.log</code></td></tr>
+    <tr><td>Download</td><td>Skroutz Uploader → Settings → <strong>Download Log File</strong> button</td></tr>
+</table>
+
+<h3>Log identifier format</h3>
+<p>Since the recent update, all log messages that reference an order use the combined format:</p>
+<pre>WC#{woocommerce_order_id} / Skroutz#{skroutz_order_code}</pre>
+<p>Example: <code>WC#1433 / Skroutz#260818-9607017</code></p>
+<p>This makes it easy to search for either ID in the log file and immediately see the corresponding other ID.</p>
+
+<h3>Log message reference</h3>
+<table>
+    <tr><th>Level</th><th>Message pattern</th><th>When</th></tr>
+    <tr><td><span class="log-info">INFO</span></td><td>Cron event fired — launching queue worker</td><td>Cron hook triggered</td></tr>
+    <tr><td><span class="log-info">INFO</span></td><td>Cron event complete — processed: N, errors: N, total: N</td><td>After cron run finishes</td></tr>
+    <tr><td><span class="log-info">INFO</span></td><td>Queue worker started — found N item(s) (batch_size=20, max_retries=N)</td><td>Worker start</td></tr>
+    <tr><td><span class="log-debug">DEBUG</span></td><td>Queue worker: nothing to do, exiting</td><td>Queue is empty</td></tr>
+    <tr><td><span class="log-info">INFO</span></td><td>Queue worker finished — processed: N, errors: N, total: N</td><td>Worker end</td></tr>
+    <tr><td><span class="log-debug">DEBUG</span></td><td>Queue item #N — WC#N / Skroutz#XXX, attempt N/N: starting</td><td>Before each upload attempt</td></tr>
+    <tr><td><span class="log-info">INFO</span></td><td>Queue item #N — WC#N / Skroutz#XXX: completed on attempt N</td><td>Successful upload by cron</td></tr>
+    <tr><td><span class="log-warning">WARNING</span></td><td>Queue item #N — WC#N / Skroutz#XXX: will retry (attempt N/N) — {error}</td><td>Failed but will retry</td></tr>
+    <tr><td><span class="log-error">ERROR</span></td><td>Queue item #N — WC#N / Skroutz#XXX: permanently failed after N attempt(s) — {error}</td><td>Max retries reached</td></tr>
+    <tr><td><span class="log-debug">DEBUG</span></td><td>WC#N / Skroutz#XXX: downloading PDF from Oxygen API (invoice_id=N)</td><td>Before PDF download</td></tr>
+    <tr><td><span class="log-debug">DEBUG</span></td><td>WC#N / Skroutz#XXX: PDF downloaded OK (N bytes)</td><td>After PDF downloaded</td></tr>
+    <tr><td><span class="log-debug">DEBUG</span></td><td>WC#N / Skroutz#XXX: uploading to Skroutz</td><td>Before Skroutz cURL call</td></tr>
+    <tr><td><span class="log-debug">DEBUG</span></td><td>WC#N / Skroutz#XXX: Skroutz API responded HTTP NNN</td><td>After cURL response</td></tr>
+    <tr><td><span class="log-info">INFO</span></td><td>WC#N / Skroutz#XXX: invoice uploaded successfully to Skroutz</td><td>Upload OK (cron)</td></tr>
+    <tr><td><span class="log-info">INFO</span></td><td>WC#N: invoice uploaded manually to Skroutz (Skroutz#XXX)</td><td>Upload OK (manual)</td></tr>
+    <tr><td><span class="log-error">ERROR</span></td><td>WC#N / Skroutz#XXX: upload failed — HTTP NNN: message</td><td>API error response</td></tr>
+    <tr><td><span class="log-info">INFO</span></td><td>Order #N enqueued for Skroutz upload after invoice creation</td><td>Auto-enqueue hook</td></tr>
+    <tr><td><span class="log-warning">WARNING</span></td><td>Order #N could not be enqueued (already in queue or DB error)</td><td>Duplicate enqueue attempt</td></tr>
+    <tr><td><span class="log-error">ERROR</span></td><td>Queue worker: API token not configured — aborting</td><td>Token missing at worker start</td></tr>
+    <tr><td><span class="log-info">INFO</span></td><td>Reset N failed queue item(s) back to pending via manual action</td><td>Reset Failed button clicked</td></tr>
+    <tr><td><span class="log-info">INFO</span></td><td>Entire upload queue cleared via manual action</td><td>Clear Queue button clicked</td></tr>
+</table>
+</div>
+
+
+<!-- ══════════════════════════════════════════ 11. DATABASE -->
+<div class="section" id="database">
+<h2>11. Database Table</h2>
+
+<h3>Table: <code>wp_skroutz_upload_queue</code></h3>
+<table>
+    <tr><th>Column</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    <tr><td><code>id</code></td><td>bigint(20) AUTO_INCREMENT</td><td>—</td><td>Row identifier (primary key)</td></tr>
+    <tr><td><code>order_id</code></td><td>bigint(20)</td><td>—</td><td>WooCommerce order ID — one row per order (unique)</td></tr>
+    <tr><td><code>skroutz_order_code</code></td><td>varchar(100)</td><td><code>''</code></td><td>Skroutz marketplace order code, resolved at enqueue time</td></tr>
+    <tr><td><code>status</code></td><td>varchar(20)</td><td><code>'pending'</code></td><td>pending / processing / completed / manually_uploaded / retry / failed</td></tr>
+    <tr><td><code>attempts</code></td><td>int(11)</td><td><code>0</code></td><td>Number of upload attempts made so far</td></tr>
+    <tr><td><code>message</code></td><td>text</td><td>NULL</td><td>Last result message (success text or API error)</td></tr>
+    <tr><td><code>created_at</code></td><td>datetime</td><td>—</td><td>When the row was first inserted</td></tr>
+    <tr><td><code>updated_at</code></td><td>datetime</td><td>—</td><td>Last status change timestamp</td></tr>
+</table>
+
+<h3>Indexes</h3>
+<table>
+    <tr><th>Index</th><th>Columns</th><th>Purpose</th></tr>
+    <tr><td>PRIMARY KEY</td><td><code>id</code></td><td>Row identity</td></tr>
+    <tr><td>UNIQUE KEY</td><td><code>order_id</code></td><td>Prevent duplicate queue entries per order</td></tr>
+    <tr><td>KEY</td><td><code>status</code></td><td>Fast filtering by status in worker query</td></tr>
+</table>
+
+<p>The table is created/upgraded automatically on every WordPress <code>init</code> request via <code>dbDelta()</code>. It is safe to call repeatedly — it only modifies the schema if it has changed. The <code>skroutz_order_code</code> column was added in August 2026 and will be added to existing installs automatically on the next page load.</p>
+</div>
+
+
+<!-- ══════════════════════════════════════════ 12. FUNCTION REFERENCE -->
+<div class="section" id="functions">
+<h2>12. Function Reference</h2>
+
+<table>
+    <tr><th>Function</th><th>Purpose</th></tr>
+    <tr><td><code>oxygen_add_new_feature_menu()</code></td><td>Register admin menu page for the uploader</td></tr>
+    <tr><td><code>skroutz_page_url($tab)</code></td><td>Build admin page URL with a tab parameter</td></tr>
+    <tr><td><code>skroutz_get_option($key, $default)</code></td><td>Read a <code>skroutz_</code>-prefixed option from the database</td></tr>
+    <tr><td><code>skroutz_auto_enqueue_after_invoice_created($order_id)</code></td><td>Hook: enqueue order after invoice is created</td></tr>
+    <tr><td><code>skroutz_order_meta_box_html($post_or_order)</code></td><td>Render the meta box on the order edit page</td></tr>
+    <tr><td><code>skroutz_handle_process_queue()</code></td><td>Admin-post: manually trigger queue worker</td></tr>
+    <tr><td><code>skroutz_handle_reschedule_cron()</code></td><td>Admin-post: reschedule the hourly cron event</td></tr>
+    <tr><td><code>skroutz_handle_test_api()</code></td><td>Admin-post: test Skroutz API token</td></tr>
+    <tr><td><code>skroutz_handle_clear_completed()</code></td><td>Admin-post: delete all completed queue rows</td></tr>
+    <tr><td><code>skroutz_handle_clear_all_queue()</code></td><td>Admin-post: truncate the entire queue table</td></tr>
+    <tr><td><code>skroutz_handle_reset_failed()</code></td><td>Admin-post: reset failed rows back to pending</td></tr>
+    <tr><td><code>skroutz_handle_download_log()</code></td><td>Admin-post: serve most recent log file as download</td></tr>
+    <tr><td><code>skroutz_handle_upload_invoice()</code></td><td>Admin-post: manual immediate upload from order edit page</td></tr>
+    <tr><td><code>skroutz_handle_save_settings()</code></td><td>Admin-post: save Settings form values</td></tr>
+    <tr><td><code>oxygen_skroutz_uploader_page()</code></td><td>Render the full admin page (tabs, notices, content)</td></tr>
+    <tr><td><code>skroutz_render_dashboard_tab()</code></td><td>Render dashboard tab: stat cards + quick actions + activity table</td></tr>
+    <tr><td><code>skroutz_render_settings_tab()</code></td><td>Render settings tab: form fields + action buttons</td></tr>
+    <tr><td><code>skroutz_uploader_log($level, $message)</code></td><td>Write to WC logger with source <code>skroutz-uploader</code></td></tr>
+    <tr><td><code>skroutz_queue_table()</code></td><td>Return the full queue table name</td></tr>
+    <tr><td><code>skroutz_queue_maybe_create_table()</code></td><td>Create or upgrade queue table via <code>dbDelta()</code></td></tr>
+    <tr><td><code>skroutz_queue_enqueue($order_id)</code></td><td>Add order to queue; resolves Skroutz code; idempotent</td></tr>
+    <tr><td><code>skroutz_queue_get_stats()</code></td><td>Return counts per status plus total</td></tr>
+    <tr><td><code>skroutz_queue_get_recent($limit)</code></td><td>Return most recently updated rows (newest first)</td></tr>
+    <tr><td><code>skroutz_queue_clear_all()</code></td><td>Truncate entire queue table</td></tr>
+    <tr><td><code>skroutz_queue_clear_completed()</code></td><td>Delete rows with status = completed</td></tr>
+    <tr><td><code>skroutz_queue_reset_failed()</code></td><td>Reset failed rows to pending (attempts = 0)</td></tr>
+    <tr><td><code>skroutz_queue_update_row($id, $status, $msg, $attempts)</code></td><td>Update a single queue row</td></tr>
+    <tr><td><code>skroutz_do_upload_invoice($order_id, $api_token)</code></td><td>Execute the upload: download PDF, POST to Skroutz, parse response</td></tr>
+    <tr><td><code>skroutz_queue_run_worker($batch_size)</code></td><td>Process a batch of pending/retry items</td></tr>
+</table>
+</div>
+
+
+<!-- ══════════════════════════════════════════ 13. HOOK REFERENCE -->
+<div class="section" id="hooks">
+<h2>13. Hook Reference</h2>
+
+<table>
+    <tr><th>Hook / Action</th><th>Handler</th><th>Purpose</th></tr>
+    <tr><td><code>admin_menu</code></td><td><code>oxygen_add_new_feature_menu</code></td><td>Register admin menu page</td></tr>
+    <tr><td><code>oxygen_invoice_created</code></td><td><code>skroutz_auto_enqueue_after_invoice_created</code></td><td>Auto-enqueue after Oxygen invoice creation</td></tr>
+    <tr><td><code>init</code></td><td><code>skroutz_queue_maybe_create_table</code></td><td>Create/upgrade DB table on every request</td></tr>
+    <tr><td><code>oxygen_skroutz_cron_hook</code></td><td>inline closure</td><td>Run queue worker hourly via WP-Cron</td></tr>
+    <tr><td><code>admin_post_skroutz_process_queue</code></td><td><code>skroutz_handle_process_queue</code></td><td>Process queue manually</td></tr>
+    <tr><td><code>admin_post_skroutz_reschedule_cron</code></td><td><code>skroutz_handle_reschedule_cron</code></td><td>Reschedule cron event</td></tr>
+    <tr><td><code>admin_post_skroutz_test_api</code></td><td><code>skroutz_handle_test_api</code></td><td>Test API token</td></tr>
+    <tr><td><code>admin_post_skroutz_clear_completed</code></td><td><code>skroutz_handle_clear_completed</code></td><td>Delete completed queue rows</td></tr>
+    <tr><td><code>admin_post_skroutz_clear_all_queue</code></td><td><code>skroutz_handle_clear_all_queue</code></td><td>Truncate entire queue</td></tr>
+    <tr><td><code>admin_post_skroutz_reset_failed</code></td><td><code>skroutz_handle_reset_failed</code></td><td>Reset failed → pending</td></tr>
+    <tr><td><code>admin_post_skroutz_download_log</code></td><td><code>skroutz_handle_download_log</code></td><td>Download log file</td></tr>
+    <tr><td><code>admin_post_skroutz_save_settings</code></td><td><code>skroutz_handle_save_settings</code></td><td>Save settings form</td></tr>
+    <tr><td><code>admin_post_skroutz_upload_invoice</code></td><td><code>skroutz_handle_upload_invoice</code></td><td>Manual immediate upload from order edit</td></tr>
+</table>
+</div>
+
+
+<hr>
+<p style="text-align:center;color:#999;font-size:11px;margin-top:20px;">
+    Skroutz Invoice Uploader — oxygen-woocommerce-plugin &nbsp;|&nbsp; Documentation regenerated August 2026
+</p>
+
+<div class="no-print" style="text-align:center;margin-top:30px;">
+    <button onclick="window.print()" style="padding:10px 28px;background:#e53935;color:#fff;border:none;border-radius:4px;font-size:14px;cursor:pointer;">
+        &#128438; Print / Save as PDF
+    </button>
+</div>
+
+</body>
+</html>

@@ -20,693 +20,1207 @@ msgstr ""
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 
-#: inc/class-oxygen.php:105
-msgid "Settings"
-msgstr "Ρυθμίσεις"
+msgid "General"
+msgstr "Γενικά"
 
-#. Author of the plugin/theme
-#: inc/class-oxygenorder.php:188 inc/class-oxygenorder.php:1394 inc/class-oxygenwoosettings.php:83
-msgid "Oxygen"
-msgstr "Oxygen"
+msgid "Receipts"
+msgstr "Αποδείξεις"
 
-#: inc/class-oxygenorder.php:215
-msgid "Oxygen setup"
-msgstr "Ρυθμίσεις Oxygen"
+msgid "Invoices"
+msgstr "Τιμολόγια"
 
-#: inc/class-oxygenorder.php:239
-msgid "View Receipt"
-msgstr "Προβολή απόδειξης"
+msgid "Intra-Commnity"
+msgstr "Ενδοκοινοτικά"
 
-#: inc/class-oxygenorder.php:241 inc/class-oxygenorder.php:1423 inc/class-oxygenorder.php:1732
-msgid "View Invoice"
-msgstr "Προβολή Τιμολογίου"
+msgid "Tax & Series"
+msgstr "Φόροι & Σειρές"
 
-#: inc/class-oxygenorder.php:245 inc/class-oxygenorder.php:1424 inc/class-oxygenorder.php:1733
-msgid "PDF Download"
-msgstr "Λήψη PDF"
+msgid "Documents"
+msgstr "Έγγραφα"
 
-#: inc/class-oxygenorder.php:249
-msgid "Oxygen Receipt"
-msgstr "Απόδειξη Oxygen"
+msgid "Orders & Products"
+msgstr "Παραγγελίες & Προϊόντα"
 
-#: inc/class-oxygenorder.php:251
-msgid "Oxygen invoice:"
-msgstr "Τιμολόγιο Oxygen:"
+msgid "Payments"
+msgstr "Πληρωμές"
 
-#: inc/class-oxygenorder.php:264
-msgid "Payment Note Type"
-msgstr "Τύπος Εγγράφου"
+msgid "Settings:"
+msgstr "Ρυθμίσεις:"
 
-#: inc/class-oxygenorder.php:278
-msgid "Create Document"
-msgstr "Δημιουργία παραστατικού"
+msgid "General Settings"
+msgstr "Γενικές Ρυθμίσεις"
 
-#: inc/class-oxygenorder.php:278
-msgid "Create Invoice"
-msgstr "Δημιουργία τιμολογίου"
+msgid "General settings for Oxygen MyData Plugin."
+msgstr "Γενικές ρυθμίσεις για το Oxygen MyData Plugin."
 
-#: inc/class-oxygenorder.php:279
-msgid "Create Receipt"
-msgstr "Δημιουργία απόδειξης"
+msgid "Oxygen API Key:"
+msgstr "Oxygen API Key:"
 
-#: inc/class-oxygenorder.php:283 inc/class-oxygenorder.php:1441 inc/class-oxygenorder.php:1742
-msgid "View Notice"
-msgstr "Προβολή ειδοποίησης"
+msgid "The API Key is provided by Oxygen Pelatologio."
+msgstr "Το API Key παρέχεται από το Oxygen Pelatologio."
 
-#: inc/class-oxygenorder.php:287
-msgid "Create Notice"
-msgstr "Δημιουργία ειδοποίησης"
+msgid "Environment:"
+msgstr "Περιβάλλον:"
 
-#. translators: %s: URL to Oxygen platform
-#: inc/class-oxygenorder.php:383
-#, php-format
-msgid "<p>The Oxygen API key is missing. <a href=\"%s\">Click here to add one</a>.</p>"
-msgstr "<p>Το κλειδί API του Oxygen δεν υπάρχει. <a href=\"%s\">Κάντε κλικ εδώ για να προσθέσετε ένα</a>.</p>"
+msgid "<span class=\"alert oxy_info\">You are in Sandbox Mode.</span>"
+msgstr "<span class=\"alert oxy_info\">Βρίσκεστε σε Δοκιμαστικό Περιβάλλον</span>"
 
-#: inc/class-oxygenorder.php:445
-msgid "Invalid Oxygen action"
-msgstr "Μη έγκυρη λειτουργία"
+msgid "<span class=\"alert oxy_success\">You are in Live mode.</span>"
+msgstr "<span class=\"alert oxy_success\">Βρίσκεστε σε Παραγωγικό Περιβάλλον.</span>"
 
-#: inc/class-oxygenorder.php:449 inc/class-oxygenorder.php:546 inc/class-oxygenorder.php:549
-msgid "Payment Note Type has not been defined"
-msgstr "Ο τύπος εγγράφου δεν έχει καθοριστεί"
+msgid "Invoicing without Shipping Details:"
+msgstr "Τιμολόγηση χωρίς Στοιχεία Διακίνησης:"
 
-#: inc/class-oxygenorder.php:492
-msgid "Could not verify request"
-msgstr "Δεν ήταν δυνατή η επαλήθευση του αιτήματος"
+msgid "Enabling this option allows you to create Invoices without any Shipping Details."
+msgstr "Ενεργοποιήστε την επιλογή για να εκδίδετε Τιμολόγια χωρίς Στοιχεία Διακίνησης."
 
-#: inc/class-oxygenorder.php:529 inc/class-oxygenorder.php:532
-msgid "Invalid Payment Note Type"
-msgstr "Μη έγκυρος τύπος εγγράφου"
+msgid "Receipts Only:"
+msgstr "Μόνο Αποδείξεις:"
 
-#: inc/class-oxygenorder.php:606 inc/class-oxygenorder.php:609
-msgid "Payment method not found"
-msgstr "Ο τρόπος πληρωμής δεν βρέθηκε"
+msgid "Enabling this option allows you to automatically create only Receipts from WooCommerce."
+msgstr "Ενεργοποιώντας αυτή την επιλογή, θα εκδίδετε αυτόματα μόνο Αποδείξεις από το WooCommerce."
 
-#: inc/class-oxygenorder.php:657 inc/class-oxygenorder.php:660
-msgid "Invoice details are missing or incomplete"
-msgstr "Τα στοιχεία του τιμολογίου λείπουν ή είναι ελλιπή"
+msgid "Intra-Community Invoicing:"
+msgstr "Ενδοκοινοτικές Συναλλαγές:"
 
-#: inc/class-oxygenorder.php:740
-msgid "Could not create contact"
-msgstr "Δεν ήταν δυνατή η δημιουργία επαφής"
+msgid "Enabling this option allows you to create Intra-Community Invoices."
+msgstr "Ενεργοποιήστε την επιλογή για να εκδίδετε Τιμολόγια Ενδοκοινοτικών Συναλλαγών."
 
-#. translators: %s: order ID string
-#: inc/class-oxygenorder.php:760 inc/class-oxygenorder.php:778
-#, php-format
-msgid "Order No %s"
-msgstr "Παραγγελία No %s"
+msgid "Error Logs for Oxygen WooCommerce Plugin:"
+msgstr "Καταγραφή Σφαλμάτων για το Oxygen WooCommerce Plugin:"
 
-#: inc/class-oxygenorder.php:850
-msgid "Shipping: "
-msgstr "Μεταφορικά: "
+msgid "Enabling this option activates the creation of Error Logging for this plugin, helping us understand and fix any issues that may occur."
+msgstr "Ενεργοποιήστε την επιλογή για να επιτρέψετε την καταγραφή σφαλμάτων για το plugin, βοηθώντας μας να εντοπίσουμε και να διορθώσουμε όποια προβλήματα προκύψουν."
 
-#: inc/class-oxygenorder.php:954
-msgid "Notice Created"
-msgstr "Η ειδοποίηση δημιουργήθηκε"
+msgid "Receipts Settings"
+msgstr "Ρυθμίσεις Αποδείξεων"
 
-#: inc/class-oxygenorder.php:977
-msgid "Document created successfully"
-msgstr "Το παραστατικό δημιουργήθηκε επιτυχώς"
+msgid "Default Settings for Receipts. Make sure to click Save after any changes."
+msgstr "Προεπιλεγμένες ρυθμίσεις για τις Αποδείξεις. Παρακαλούμε πατήστε Αποθήκευση μετά από όποια αλλαγή."
 
-#: inc/class-oxygenorder.php:981
-msgid "Could not save PDF invoice file in "
-msgstr "Δεν ήταν δυνατή η αποθήκευση του αρχείου τιμολογίου PDF στο "
+msgid "Print Settings:"
+msgstr "Ρυθμίσεις Εκτύπωσης:"
 
-#: inc/class-oxygenorder.php:1013
-msgid "Could not create notice"
-msgstr "Δεν ήταν δυνατή η δημιουργία ειδοποίησης"
+msgid "Generic print settings for Receipts."
+msgstr "Γενικές ρυθμίσεις εκτύπωσης για Αποδείξεις."
 
-#: inc/class-oxygenorder.php:1016
-msgid "Could not create invoice"
-msgstr "Δεν ήταν δυνατή η δημιουργία τιμολογίου"
+msgid "Default Print Mode:"
+msgstr "Προεπιλεγμένη Ρύθμιση Εκτύπωσης:"
 
-#: inc/class-oxygenorder.php:1122 inc/class-oxygenorder.php:1182 inc/class-oxygenorder.php:1275
-#: inc/class-oxygenorder.php:1299 inc/class-oxygenorder.php:1355
-msgid "VAT #"
-msgstr "ΑΦΜ"
+msgid "Select mode"
+msgstr "Επιλέξτε ρύθμιση"
 
-#: inc/class-oxygenorder.php:1123
-msgid "ex. EL1234567890"
-msgstr "π.χ. EL1234567890"
+msgid "Receipt of Goods Settings:"
+msgstr "Ρυθμίσεις για Αποδείξεις Λιανικής Πώλησης (ΑΛΠ):"
 
-#: inc/class-oxygenorder.php:1128 inc/class-oxygenorder.php:1192 inc/class-oxygenorder.php:1278
-#: inc/class-oxygenorder.php:1303 inc/class-oxygenorder.php:1360
-msgid "Job Description Field"
-msgstr "Πεδίο Επαγγέλματος"
+msgid "myDATA classification Category for Receipt of Goods:"
+msgstr "Κατηγορία χαρακτηρισμού για Αποδείξεις Λιανικής Πώλησης (ΑΛΠ):"
 
-#: inc/class-oxygenorder.php:1129
-msgid "ex. Accountant"
-msgstr "πχ. Λογιστής"
+msgid "myDATA classification Type for Receipt of Goods:"
+msgstr "Τύπος χαρακτηρισμού myDATA για Αποδείξεις Λιανικής Πώλησης (ΑΛΠ):"
 
-#: inc/class-oxygenorder.php:1134 inc/class-oxygenorder.php:1201 inc/class-oxygenorder.php:1365
-msgid "Tax Office"
-msgstr "ΔΟΥ"
+msgid "Receipt of Service Settings:"
+msgstr "Ρυθμίσεις για Αποδείξεις Παροχής Υπηρεσιών (ΑΠΥ):"
 
-#: inc/class-oxygenorder.php:1135
-msgid "ex. D"
-msgstr "πχ. Α Αθήνας"
+msgid "myDATA classification Category for Receipt of Service:"
+msgstr "Κατηγορία χαρακτηρισμού για Αποδείξεις Παροχής Υπηρεσιών (ΑΠΥ):"
 
-#: inc/class-oxygenorder.php:1140
-msgid "I need an invoice"
-msgstr "Να εκδοθεί τιμολόγιο"
+msgid "myDATA classification Type for Receipt of Service:"
+msgstr "Τύπος χαρακτηρισμού myDATA για Αποδείξεις Παροχής Υπηρεσιών (ΑΠΥ):"
 
-#: inc/class-oxygenorder.php:1155
-msgid "Please fill VAT ID"
-msgstr "Παρακαλώ συμπληρώστε το ΑΦΜ"
+msgid "Invoice Settings"
+msgstr "Ρυθμίσεις Τιμολογίων"
 
-#: inc/class-oxygenorder.php:1158
-msgid "Please fill billing job"
-msgstr "Παρακαλώ συμπληρώστε το αντικείμενο εργασίας"
+msgid "Default Settings for Invoices. Make sure to click Save after any changes."
+msgstr "Προεπιλεγμένες ρυθμίσεις για Τιμολόγια. Παρακαλούμε πατήστε Αποθήκευση μετά από όποια αλλαγή."
 
-#: inc/class-oxygenorder.php:1161
-msgid "Please fill billing tax office"
-msgstr "Παρακαλώ συμπληρώστε τη ΔΟΥ"
+msgid "Customer Facing Fields:"
+msgstr "Πεδία ορατά στους πελάτες:"
 
-#: inc/class-oxygenorder.php:1161
-msgid "Please fill the billing company name"
-msgstr "Παρακαλώ συμπληρώστε την επωνυμία της εταιρείας"
+msgid "Use Oxygen WooCommerce Plugin invoice fields:"
+msgstr "Χρήση των πεδίων του Oxygen WooCommerce Plugin:"
 
-#: inc/class-oxygenorder.php:1183
-msgctxt "placeholder"
-msgid "VAT #"
-msgstr "ΑΦΜ"
+msgid "Activating this option will use the plugin’s default invoicing fields, instead of any 3rd party plugin you may have installed."
+msgstr "Ενεργοποιήστε για να χρησιμοποιείτε τα προεπιλεγμένα πεδία τιμολόγησης του plugin, αντί 3ου πρόσθετου που μπορεί να έχετε εγκατεστημένο."
 
-#: inc/class-oxygenorder.php:1193
-msgctxt "placeholder"
-msgid "Job Description Field"
-msgstr "Πεδίο Επαγγέλματος"
+msgid "Fetch invoicing details via Tax ID (VIES) during checkout:"
+msgstr "Άντληση στοιχείων τιμολόγησης μέσω ΑΦΜ (VIES) στη σελίδα του ταμείου:"
 
-#: inc/class-oxygenorder.php:1202
-msgctxt "placeholder"
-msgid "Tax Office"
-msgstr "ΔΟΥ"
+msgid "The plugin will search via Taxisnet or VIES, depending on the Tax ID’s origin country, and auto-complete all fields necessary for invoicing during checkout."
+msgstr "Το plugin θα αναζητήσει μέσω Taxisnet ή VIES για ελληνικά ή ξένα ΑΦΜ αντίστοιχα και θα συμπληρώσει αυτόματα τα απαραίτητα για την τιμολόγηση πεδία στη σελίδα του ταμείου."
 
-#: inc/class-oxygenorder.php:1211 inc/class-oxygenorder.php:1284 inc/class-oxygenorder.php:1311
-#: inc/class-oxygenorder.php:1370
-msgid "Issue invoice"
-msgstr "Έκδοση τιμολογίου"
+msgid "Invoice of Goods/Shipping Settings:"
+msgstr "Ρυθμίσεις για Τιμολόγια Πώλησης/Δελτία Αποστολής (ΤΠΔΑ):"
 
-#: inc/class-oxygenorder.php:1212
-msgctxt "placeholder"
-msgid "Issue invoice"
-msgstr "Έκδοση τιμολογίου"
+msgid "myDATA classification Category for Invoice of Goods:"
+msgstr "Κατηγορία χαρακτηρισμού για Τιμολόγια Πώλησης/Δελτία Αποστολής (ΤΠΔΑ):"
 
-#: inc/class-oxygenorder.php:1281 inc/class-oxygenorder.php:1307
-msgid "Tax office"
-msgstr "ΔΟΥ"
+msgid "myDATA classification Type for Invoice of Goods:"
+msgstr "Τύπος χαρακτηρισμού για Τιμολόγια Πώλησης/Δελτία Αποστολής (ΤΠΔΑ):"
 
-#: inc/class-oxygenorder.php:1314
-msgid "1 is on, 0 is off"
-msgstr "Το 1 είναι ενεργοποιημένο, το 0 είναι απενεργοποιημένο"
+msgid "Invoice of Service Settings:"
+msgstr "Ρυθμίσεις για Τιμολόγια Παροχής Υπηρεσιών (ΤΠΥ):"
 
-#: inc/class-oxygenorder.php:1428
-msgid "Receipt"
-msgstr "Απόδειξη"
+msgid "myDATA classification Category for Invoice of Service:"
+msgstr "Κατηγορία χαρακτηρισμού για Τιμολόγια Παροχής Υπηρεσιών (ΤΠΥ):"
 
-#: inc/class-oxygenorder.php:1430
+msgid "myDATA classification Type for Invoice of Service:"
+msgstr "Τύπος χαρακτηρισμού για Τιμολόγια Παροχής Υπηρεσιών (ΤΠΥ):"
+
+msgid "Intra-Community Settings"
+msgstr "Ρυθμίσεις Ενδοκοινοτικών Συναλλαγών"
+
+msgid "The following settings affect only Intra-Community Invoices."
+msgstr "Οι παρακάτω ρυθμίσεις αφορούν αποκλειστικά τα Τιμολόγια Ενδοκοινοτικών συναλλαγών."
+
+msgid "myDATA Intra-Community Tax:"
+msgstr "Φόρος Ενδοκοινοτικών Συναλλαγών myDATA:"
+
+msgid "Select Tax % for Intra-Community Invoices:"
+msgstr "Επιλέξτε Φόρο % για Ενδοκοινοτικές Συναλλαγές:"
+
+msgid "Invoice of Goods/Intra-Community Shipping Settings:"
+msgstr "Ρυθμίσεις για Τιμολόγιο Πώλησης/Ενδοκοινοτικές Παραδόσεις:"
+
+msgid "myDATA classification Category for Intra-Community Invoice of Goods:"
+msgstr "Κατηγορία χαρακτηρισμού για Ενδοκοινοτικά Τιμολόγια Πώλησης:"
+
+msgid "myDATA classification Type for Intra-Community Invoice of Goods:"
+msgstr "Τύπος χαρακτηρισμού για Ενδοκοινοτικά Τιμολόγια Πώλησης:"
+
+msgid "Invoice of Service/Intra-Community Services Settings:"
+msgstr "Ρυθμίσεις για Τιμολόγιο Παροχής/Ενδοκοινοτική Παροχή Υπηρεσιών:"
+
+msgid "myDATA classification Category for Intra-Community Invoice of Service:"
+msgstr "Κατηγορία χαρακτηρισμού για Ενδοκοινοτικά Τιμολόγια Παροχής Υπηρεσιών:"
+
+msgid "myDATA classification Type for Intra-Community Invoice of Service:"
+msgstr "Τύπος χαρακτηρισμού για Ενδοκοινοτικά Τιμολόγια Παροχής Υπηρεσιών:"
+
+msgid "Documents Settings"
+msgstr "Ρυθμίσεις Παραστατικών"
+
+msgid "Default Document type:"
+msgstr "Προεπιλεγμένος Τύπος Παραστατικού:"
+
+msgid "Default Invoice Type:"
+msgstr "Προεπιλεγμένος Τύπος Τιμολογίου:"
+
+msgid "Default Receipt Type:"
+msgstr "Προεπιλεγμένος Τύπος Απόδειξης:"
+
+msgid "Default Intra-Community Invoice Type:"
+msgstr "Προεπιλεγμένος Τύπος Ενδοκοινοτικού Τιμολογίου:"
+
+msgid "Document Logo:"
+msgstr "Λογότυπο παραστατικού:"
+
+msgid "Document Language:"
+msgstr "Γλώσσα παραστατικού:"
+
+msgid "Same as order language"
+msgstr "Χρήση γλώσσας παραγγελίας"
+
+msgid "Shipping Code:"
+msgstr "Κωδικός Μεταφορικών:"
+
+msgid "Check the accepted transport designations, listed in the file of Combinations of designations (xls), on the official website of %s."
+msgstr "Ελέγξτε τους αποδεκτούς χαρακτηρισμούς των μεταφορικών , που αναγράφονται  στο αρχείο των Συνδυασμών χαρακτηρισμών (xls), στον επίσημο ιστότοπο της %s."
+
+msgid "myDATA classification Type for Shipping:"
+msgstr "Τύπος χαρακτηρισμού για Μεταφορικά:"
+
+msgid "Only latin characters and numbers allowed. Do not use spaces and/or special characters."
+msgstr "Δεκτοί μόνο λατινικοί χαρακτήρες και νούμερα. Μην χρησιμοποιείτε ειδικούς χαρακτήρες και/ή κενά."
+
+msgid "Email document to customer"
+msgstr "Αποστολή παραστατικού με email"
+
+msgid "Send the document to your customer via email once it’s created."
+msgstr "Το παραστατικό θα αποσταλεί με email στον πελάτη κατά τη δημιουργία του."
+
+msgid "User Settings:"
+msgstr "Ρυθμίσεις Χρήστη:"
+
+msgid "Show documents in User Account:"
+msgstr "Προβολή παραστατικών στο Λογαριασμό Χρήστη:"
+
+msgid "Check this box if you want the documents to be visible in your customers’ User Accounts."
+msgstr "Επιλέξτε αν θέλετε τα παραστατικά να είναι εμφανή στον Λογαριασμό Χρήστη των πελατών σας."
+
+msgid "Taxes & Series Settings"
+msgstr "Ρυθμίσεις Φόρων & Σειρών"
+
+msgid "Taxes & Series"
+msgstr "Φόροι & Σειρές"
+
+msgid "The following settings are relevant to Taxes & Series of documents that are associated with Oxygen Pelatologio application."
+msgstr "Οι παρακάτω ρυθμίσεις αφορούν τους Φόρους & Σειρές παραστατικών που συσχετίζονται με την εφαρμογή Oxygen Pelatologio."
+
+msgid "Document Series:"
+msgstr "Σειρές Παραστατικών:"
+
+msgid "Invoice of Service:"
+msgstr "Τιμολόγιο Παροχής Υπηρεσιών (ΤΠΥ):"
+
+msgid "Invoice of Goods/Shipping:"
+msgstr "Τιμολόγιο Πώλησης/Δελτίο Αποστολής (ΤΠΔΑ):"
+
+msgid "Invoice of Service/Intra-Community Service:"
+msgstr "Ενδοκοινοτικό Τιμολόγιο Παροχής Υπηρεσιών:"
+
+msgid "Invoice of Goods/Intra-Community Shipping:"
+msgstr "Ενδοκοινοτικό Τιμολόγιο Πώλησης Αγαθών:"
+
+msgid "Receipt of Service:"
+msgstr "Απόδειξη Παροχής Υπηρεσιών (ΑΠΥ):"
+
+msgid "Receipt of Goods:"
+msgstr "Απόδειξη Λιανικής Πώλησης (ΑΛΠ):"
+
+msgid "Tax Settings:"
+msgstr "Ρυθμίσεις Φόρων:"
+
+msgid "Select 24% Tax setting:"
+msgstr "Επιλέξτε ρύθμιση για Φόρο 24%:"
+
+msgid "Select 0% Tax setting:"
+msgstr "Επιλέξτε ρύθμιση για Φόρο 0%:"
+
+msgid "Orders & Products Settings"
+msgstr "Ρυθμίσεις Παραγγελιών & Προϊόντων"
+
+msgid "Default Order Status:"
+msgstr "Προεπιλεγμένη Κατάσταση Παραγγελίας:"
+
+msgid "The status in which we should create the Invoice/Receipt."
+msgstr "Σε ποια κατάσταση θα δημιουργηθεί το παραστατικό."
+
+msgid "Use Parent’s SKU for product variations:"
+msgstr "Χρήση SKU μητρικού προϊόντος για παραλλαγές:"
+
+msgid "Enabling this option will allow variant products to use their parent’s SKU to create receipts/invoices in Oxygen Pelatologio app."
+msgstr "Ενεργοποιήστε ώστε οι παραλλαγές να λαμβάνουν το SKU του μητρικού προϊόντος για τα παραστατικά στην εφαρμογή Oxygen Pelatologio."
+
+msgid "Oxygen Payments - Order Status:"
+msgstr "Oxygen Payments - Κατάσταση Παραγγελίας:"
+
+msgid "Order Status after Oxygen Payment:"
+msgstr "Κατάσταση παραγγελίας εξοφλημένης με Oxygen Payments:"
+
+msgid "The default status of an order after it has been successfully paid via Oxygen Payments."
+msgstr "Η προεπιλεγμένη κατάσταση παραγγελίας μετά την επιτυχημένη εξόφλησή της μέσω Oxygen Payments."
+
+msgid "Payments Settings"
+msgstr "Ρυθμίσεις Πληρωμών"
+
+msgid "Settings for the available payment methods between the Oxygen Pelatologio application and WooCommerce."
+msgstr "Ρυθμίσεις για τους διαθέσιμους τρόπους πληρωμής μεταξύ της εφαρμογής Oxygen Pelatologio και του WooCommerce."
+
+msgid "Payment Methods:"
+msgstr "Τρόποι Πληρωμής:"
+
+msgid "Select the default Payment Method that will appear on Documents for each Payment Method on WooCommerce."
+msgstr "Επιλέξτε προεπιλεγμένο Τρόπο Πληρωμής που εμφανίζεται στα παραστατικά για κάθε έναν Τρόπο Πληρωμής του WooCommerce."
+
+msgid "Instant Bank Transfer:"
+msgstr "Άμεση Μεταφορά σε Τράπεζα:"
+
+msgid "Cash on Delivery:"
+msgstr "Αντικαταβολή:"
+
+msgid "Oxygen Payments (Debit/Credit Card):"
+msgstr "Oxygen Payments (Χρεωστική/Πιστωτική Κάρτα):"
+
+msgid "Default Payment Method:"
+msgstr "Προεπιλεγμένος Τρόπος Πληρωμής:"
+
+msgid "Document Payment Status:"
+msgstr "Κατάσταση Πληρωμής Παραστατικού:"
+
+msgid "Select the default Payment Status (paid/not paid) for Documents for each Payment Method."
+msgstr "Επιλέξτε προεπιλεγμένη Κατάσταση Πληρωμής (εξοφλημένο/μη εξοφλημένο) Παραστατικών για κάθε έναν Τρόπο Πληρωμής."
+
+msgid "Invoice of Service"
+msgstr "Τιμολόγιο Παροχής Υπηρεσιών (ΤΠΥ)"
+
+msgid "Invoice of Goods/Shipping"
+msgstr "Τιμολόγιο Πώλησης/Δελτίο Αποστολής (ΤΠΔΑ)"
+
+msgid "Invoice of Service/Intra-Community Service"
+msgstr "Ενδοκοινοτικό Τιμολόγιο Παροχής Υπηρεσιών"
+
+msgid "Invoice of Goods/Intra-Community Shipping"
+msgstr "Ενδοκοινοτικό Τιμολόγιο Πώλησης Αγαθών"
+
+msgid "Receipt of Service"
+msgstr "Απόδειξη Παροχής Υπηρεσιών (ΑΠΥ)"
+
+msgid "Receipt of Goods"
+msgstr "Απόδειξη Λιανικής Πώλησης (ΑΛΠ)"
+
 msgid "Invoice"
 msgstr "Τιμολόγιο"
 
-#: inc/class-oxygenorder.php:1458
-msgid "The following errors were found when creating a new contact:"
-msgstr "Βρέθηκαν τα παρακάτω σφάλματα κατά τη δημιουργία νέας επαφής:"
+msgid "Receipt"
+msgstr "Απόδειξη"
 
-#: inc/class-oxygenorder.php:1442 inc/class-oxygenwoosettings.php:288
+msgid "Intra-Community"
+msgstr "Ενδοκοινοτικά"
+
 msgid "Notice"
 msgstr "Ειδοποίηση"
 
-#: inc/class-oxygenwoosettings.php:103
-msgid "Could not connect to Oxygen."
-msgstr "Δεν ήταν δυνατή η σύνδεση με το Oxygen."
+msgid "Notice:"
+msgstr "Ειδοποίηση:"
 
-#: inc/class-oxygenwoosettings.php:106
-msgid "Connected to Oxygen"
-msgstr "Έγινε σύνδεση με το Oxygen"
-
-#: inc/class-oxygenwoosettings.php:191
-msgid "Oxygen Settings"
-msgstr "Ρυθμίσεις Oxygen"
-
-#: inc/class-oxygenwoosettings.php:193
-msgid "The following options are used to configure the Oxygen Pelatologio"
-msgstr "Οι ακόλουθες επιλογές χρησιμοποιούνται για τη ρύθμιση παραμέτρων του Oxygen Πελατολόγιο"
-
-#: inc/class-oxygenwoosettings.php:193
-msgid "Plugin Settings Instructions (PDF)"
-msgstr "Οδηγίες για τις ρυθμίσεις του Plugin (PDF)"
-
-#: inc/class-oxygenwoosettings.php:338
-msgid "Products settings receipt/invoice creating"
-msgstr "Ρυθμίσεις προϊόντων για τη δημιουργία παραστατικών"
-
-#: inc/class-oxygenwoosettings.php:342
-msgid "Use parent product SKU code for variations products"
-msgstr "Χρησιμοποιήστε τον κωδικό SKU του μητρικού προϊόντος για παραλλαγές προϊόντων"
-
-#: inc/class-oxygenwoosettings.php:343
-msgid "By enabling this option , variations products will use always the parent SKU code for receipt/invoice creation in pelatologio app."
-msgstr "Με την ενεργοποίηση αυτής της επιλογής, τα προϊόντα παραλλαγών θα χρησιμοποιούν πάντα τον γονικό κωδικό SKU για τη δημιουργία αποδείξεων/τιμολογίων στην εφαρμογή pelatologio."
-
-#: inc/class-oxygenwoosettings.php:198
-msgid "Oxygen API Key"
-msgstr "Κλειδί API Oxygen"
-
-#: inc/class-oxygenwoosettings.php:199
-msgid "API key provided by Oxygen Pelatologio"
-msgstr "Το κλειδί API παρέχεται από το Oxygen Πελατολόγιο"
-
-#: inc/class-oxygenwoosettings.php:202
-msgid ""
-"API key provided by <a href=\"https://www.pelatologio.gr/\" target=\"_blank\" title=\"Oxygen "
-"Pelatologio\">Oxygen Pelatologio</a>"
-msgstr ""
-"To κλειδί API παρέχεται από το <a href=\"https://www.pelatologio.gr/\" target=\"_blank\" title=\"Oxygen "
-"Pelatologio\">Oxygen Pelatologio</a>"
-
-#: inc/class-oxygenwoosettings.php:206
-msgid "Enviroment"
-msgstr "Περιβάλλον"
-
-#: inc/class-oxygenwoosettings.php:210
-msgid "Live"
-msgstr "Σε λειτουργία"
-
-#: inc/class-oxygenwoosettings.php:211
-msgid "Sandbox"
-msgstr "Δοκιμαστικό"
-
-#: inc/class-oxygenwoosettings.php:217
-msgid "<span class=\"alert danger\">You are on SANDBOX mode</span>"
-msgstr "<span class=\"alert danger\">Βρίσκεστε σε ΔΟΚΙΜΑΣΤΙΚΗ λειτουργία</span>"
-
-#: inc/class-oxygenwoosettings.php:221
-msgid "<span class=\"alert success\">You are on LIVE mode</span>"
-msgstr "<span class=\"alert success\">Βρίσκεστε σε ΚΑΝΟΝΙΚΗ λειτουργία</span>"
-
-#: inc/class-oxygenwoosettings.php:225
-msgid "Default myData Category"
-msgstr "Προεπιλεγμένη κατηγορία myData"
-
-#: inc/class-oxygenwoosettings.php:231
-msgid "Default myData Classification Type"
-msgstr "Προεπιλεγμένος τύπος ταξινόμησης myData"
-
-#: inc/class-oxygenwoosettings.php:237
-msgid "Default myData Category Receipt"
-msgstr "Προεπιλεγμένη κατηγορία myData για αποδείξεις"
-
-#: inc/class-oxygenwoosettings.php:243
-msgid "Default myData Classification Type Receipt"
-msgstr "Προεπιλεγμένος τύπος ταξινόμησης myData για αποδείξεις"
-
-#: inc/class-oxygenwoosettings.php:258
-msgid "Customer VAT/TIN number Key"
-msgstr "Υπάρχουσα τιμή για το ΑΦΜ"
-
-#: inc/class-oxygenwoosettings.php:264
-msgid "Customer Job Description Field Key"
-msgstr "Υπάρχουσα τιμή για το αντικείμενο εργασίας"
-
-#: inc/class-oxygenwoosettings.php:270
-msgid "Customer Tax Office Field Key"
-msgstr "Υπάρχουσα τιμή για τη ΔΟΥ"
-
-#: inc/class-oxygenwoosettings.php:276
-msgid "Auto-issue an invoice or notice when this field is checked"
-msgstr "Έκδοση τιμολογίου κατά την επιλογή αυτού του πεδίου"
-
-#: inc/class-oxygenwoosettings.php:282
-msgid "Default document type"
-msgstr "Προεπιλεγμένος τύπος εγγράφου"
-
-#: inc/class-oxygenwoosettings.php:287
-msgid "Invoice / Receipt"
-msgstr "Τιμολόγιο / Απόδειξη"
-
-#: inc/class-oxygenwoosettings.php:293
-msgid "Documents logo"
-msgstr "Λογότυπο εγγράφων"
-
-#: inc/class-oxygenwoosettings.php:301
-msgid "Create the checkout fields for me"
-msgstr "Δημιουργία των πεδίων τιμολόγησης κατά την παραγγελία"
-
-#: inc/class-oxygenwoosettings.php:302
-msgid ""
-"The Oxygen plugin will create the fields for the customer VAT/TIN number and Job Description Field for you"
-msgstr "Το πρόσθετο θα δημιουργήσει τα αναγκαία πεδία για την τιμολόγηση"
-
-#: inc/class-oxygenwoosettings.php:302
-msgid ""
-"Fetch invoice data via vat number (VIES) on checkout page"
-msgstr "Άντληση στοιχείων για τη τιμολόγηση μέσω ΑΦΜ (VIES) στη σελίδα του ταμείου"
-
-#: inc/class-oxygenwoosettings.php:302
-msgid ""
-"The Oxygen plugin will search through TAXISNET for Greek vat numbers or through VIES for intra-EU vat numbers and fill in the necessary fields for pricing on the checkout page"
-msgstr "Το πρόσθετο θα πραγματοποιήσει αναζήτηση μέσω TAXISNET για Ελληνικά ΑΦΜ ή μέσω VIES για ενδοκοινοτικά ΑΦΜ και θα συμπληρώσει αυτόματα τα απαραίτητα πεδία για την τιμολόγηση στη σελίδα του ταμείου"
-
-#: inc/class-oxygenwoosettings.php:311
-msgid "Default Document Type"
-msgstr "Προεπιλεγμένος τύπος εγγράφου"
-
-#: inc/class-oxygenwoosettings.php:315
-msgid "Default Receipt Document Type"
-msgstr "Προεπιλεγμένος τύπος εγγράφου απόδειξης"
-
-#: inc/class-oxygenwoosettings.php:319
-msgid "Type of receipt document to create when the below order status is met"
-msgstr "Δημιουργία αυτού του τύπου εγγράφου για την έκδοση απόδειξης κατά την παρακάτω κατάσταση παραγγελίας"
-
-#: inc/class-oxygenwoosettings.php:321
-msgid "Select print type for receipts"
-msgstr "Επιλέξτε τύπο εκτύπωσης για αποδείξεις"
-
-#: inc/class-oxygenwoosettings.php:321
-msgid "80mm ( for thermal printer)"
-msgstr "80mm ( για θερμικό εκτυπωτή)"
-
-#: inc/class-oxygenwoosettings.php:320
-msgid "Oxygen print type for receipts"
-msgstr "Τύπος εκτύπωσης για αποδείξεις"
-
-#: inc/class-oxygenwoosettings.php:321
-msgid "Select print type (optional)"
-msgstr "Επιλέξτε τύπο εκτύπωσης (προαιρετικό)"
-
-#: inc/class-oxygenwoosettings.php:322
-msgid "Select 80mm if you want to print your receipts exclusive on 80mm (thermal printer)"
-msgstr "Επιλέξτε 80mm εάν θέλετε να εκτυπώσετε τις αποδείξεις σας αποκλειστικά σε 80mm (θερμικός εκτυπωτής)"
-
-#: inc/class-oxygenwoosettings.php:323
-msgid "Default Invoice Document Type"
-msgstr "Προεπιλεγμένος τύπος εγγράφου τιμολογίου"
-
-#: inc/class-oxygenwoosettings.php:327
-msgid "Type of invoice document to create when the below order status is met"
-msgstr "Δημιουργία αυτού του τύπου εγγράφου για την έκδοση τιμολογίου κατά την παρακάτω κατάσταση παραγγελίας"
-
-#: inc/class-oxygenwoosettings.php:331
-msgid "Document shipping code"
-msgstr "Κωδικός αποστολής εγγράφων"
-
-#: inc/class-oxygenwoosettings.php:334
-msgid "Please use latin letters and numbers only. Do NOT use spaces and special characters."
-msgstr "Επιτρέπονται μόνο λατινικοί χαρακτήρες και αριθμοί. Μην χρησιμοποιείτε κενά και ειδικούς χαρακτήρες."
-
-#: inc/class-oxygenwoosettings.php:338
-msgid "Default Order Status"
-msgstr "Προεπιλεγμένη κατάσταση παραγγελίας"
-
-#: inc/class-oxygenwoosettings.php:341
-msgid "Do not autocreate"
-msgstr "Να μην δημιουργείται αυτόματα"
-
-#: inc/class-oxygenwoosettings.php:342
-msgid "Order status to autocreate the invoice"
-msgstr "Κατάσταση παραγγελίας για την αυτόματη δημιουργία του τιμολογίου"
-
-#: inc/class-oxygenwoosettings.php:346
-msgid "Attach Invoice/Receipt on order email for the above order status"
-msgstr "Επισύναψη εγγράφου στα email των παραγγελιών για την παραπάνω κατάσταση"
-
-#: inc/class-oxygenwoosettings.php:349
-msgid "The document will be auto attached on the order email to the customer"
-msgstr "Θα γίνει επισύναψη του εγγράφου στο email προς τον πελάτη"
-
-#: inc/class-oxygenwoosettings.php:353
-msgid "Invoice/Receipt Language"
-msgstr "Γλώσσα παραστατικού"
-
-#: inc/class-oxygenwoosettings.php:354
-msgid "Use order's language"
-msgstr "Χρησιμοποιήστε τη γλώσσα της παραγγελίας"
-
-#: inc/class-oxygenwoosettings.php:357
-msgid "Greek"
-msgstr "Ελληνικά"
-
-#: inc/class-oxygenwoosettings.php:358
-msgid "English"
-msgstr "Αγγλικά"
-
-#: inc/class-oxygenwoosettings.php:360
-msgid "Select the language of your invoices or receipts."
-msgstr "Επιλέξτε τη γλώσσα των παραστατικών σας."
-
-#: inc/class-oxygenwoosettings.php:364
-msgid "Invoice/Receipt Paid Status"
-msgstr "Κατάσταση πληρωμής παραστατικού"
-
-#: inc/class-oxygenwoosettings.php:368
 msgid "Paid"
-msgstr "Εξωφληθέν"
+msgstr "Εξοφληθέν"
 
-#: inc/class-oxygenwoosettings.php:369
 msgid "Unpaid"
 msgstr "Μη Εξοφλημένο"
 
-#: inc/class-oxygenwoosettings.php:371
-msgid "Select the default payment status (paid or not paid)."
-msgstr "Επιλέξτε την προεπιλεγμένη κατάσταση πληρωμής των παραστατικών."
+msgid "API key provided by <a href=\"https://www.pelatologio.gr/\" target=\"_blank\" title=\"Oxygen Pelatologio\">Oxygen Pelatologio</a>"
+msgstr "To κλειδί API παρέχεται από το <a href=\"https://www.pelatologio.gr/\" target=\"_blank\" title=\"Oxygen Pelatologio\">Oxygen Pelatologio</a>"
 
-#: inc/class-oxygenwoosettings.php:378
-msgid "Numbering Sequences (Series)"
-msgstr "Σειρές"
+msgid "View Receipt"
+msgstr "Προβολή απόδειξης"
 
-#: inc/class-oxygenwoosettings.php:398
-msgid "Taxes Configuration"
-msgstr "Ρυθμίσεις φόρων"
+msgid "View Invoice"
+msgstr "Προβολή Τιμολογίου"
 
-#: inc/class-oxygenwoosettings.php:419
-msgid "Payment Methods"
-msgstr "Τρόποι Πληρωμής"
+msgid "PDF Download"
+msgstr "Λήψη PDF"
 
-#: inc/class-oxygenwoosettings.php:440
-msgid "Developer Settings"
-msgstr "Ρυθμίσεις προγραμματιστή"
+msgid "Create Document"
+msgstr "Δημιουργία παραστατικού"
 
-#: inc/class-oxygenwoosettings.php:444
-msgid "Enable oxygen debug"
-msgstr "Ενεργοποίηση εντοπισμού σφαλμάτων του Oχygen"
+msgid "Create Invoice"
+msgstr "Δημιουργία τιμολογίου"
 
-#: inc/class-oxygenwoosettings.php:451
-msgid "Default Oxygen Payment order status"
-msgstr "Προεπιλεγμένη κατάσταση παραγγελίας"
+msgid "Create Receipt"
+msgstr "Δημιουργία απόδειξης"
 
-#: inc/class-oxygenwoosettings.php:445
-msgid "Oxygen Payments - Order Status"
-msgstr "Oxygen Payments - Κατάσταση παραγγελίας"
+msgid "View Notice"
+msgstr "Προβολή ειδοποίησης"
 
-#: inc/class-oxygenwoosettings.php:456
-msgid "Order status after the successful payment with Oxygen Payments"
-msgstr "Κατάσταση παραγγελίας μετά από την επιτυχημένη πληρωμή μέσω Oxygen Payments"
+msgid "Create Notice"
+msgstr "Δημιουργία ειδοποίησης"
 
-#: inc/class-oxygenwoosettings.php:465
-msgid "This will add WooCommerce logs for Oxygen plugin actions"
-msgstr "Ενεργοποιεί αρχεία καταγραφής σφαλμάτων για το πρόσθετο Oxygen"
-
-#: inc/class-oxygenwoosettings.php:496
-msgid "Default payment method"
-msgstr "Προκαθορισμένος τρόπος πληρωμής"
-
-#: inc/class-oxygenwoosettings.php:497
-msgid "In case of an empty payment method in the order details, the selected payment method will be executed."
-msgstr "Σε περίπτωση κενού τρόπου πληρωμής στα στοιχεία της παραγγελίας , θα εφαρμόζεται ο επιλεγμένος τρόπος πληρωμής."
-
-
-#: inc/class-oxygenwoosettings.php:568
-msgid "Inactive"
-msgstr "Ανενεργό"
-
-#: inc/class-oxygenwoosettings.php:700
-msgctxt "Oxygen product settings"
-msgid "Oxygen options"
-msgstr "Επιλογές Oxygen"
-
-#: inc/class-oxygenwoosettings.php:726
-msgid "Product myData Category"
-msgstr "Κατηγορία myData του προϊόντος"
-
-#: inc/class-oxygenwoosettings.php:728
-msgid "This will override the category classification value"
-msgstr "Αυτό θα αντικαταστήσει την τιμή της κατηγορίας"
-
-#: inc/class-oxygenwoosettings.php:739
-msgid "Product myData Classification Type"
-msgstr "Τύπος ταξινόμησης myData του προϊόντος"
-
-#: inc/class-oxygenwoosettings.php:741
-msgid "This will override the category value"
-msgstr "Αυτό θα αντικαταστήσει την τιμή της κατηγορίας"
-
-#: inc/class-oxygenwoosettings.php:752
-msgid "Product myData Category Receipt"
-msgstr "Κατηγορία myData του προϊόντος για αποδείξεις"
-
-#: inc/class-oxygenwoosettings.php:754
-msgid "This will override the category receipt classification value"
-msgstr "Αυτό θα αντικαταστήσει την τιμή της κατηγορίας"
-
-#: inc/class-oxygenwoosettings.php:765
-msgid "Product myData Classification Type Receipt"
-msgstr "Τύπος ταξινόμησης myData του προϊόντος για αποδείξεις"
-
-#: inc/class-oxygenwoosettings.php:767
-msgid "This will override the category receipt value"
-msgstr "Αυτό θα αντικαταστήσει την τιμή της κατηγορίας για αποδείξεις"
-
-#: inc/class-oxygenwoosettings.php:788 inc/class-oxygenwoosettings.php:871
-msgid "myData Category"
-msgstr "Κατηγορία myData"
-
-#: inc/class-oxygenwoosettings.php:804 inc/class-oxygenwoosettings.php:889
-msgid "myData Type"
-msgstr "Τύπος myData"
-
-#: inc/class-oxygenwoosettings.php:820 inc/class-oxygenwoosettings.php:908
-msgid "myData Category Receipt"
-msgstr "Κατηγορία myData για αποδείξεις"
-
-#: inc/class-oxygenwoosettings.php:836 inc/class-oxygenwoosettings.php:926
-msgid "myData Type Receipt"
-msgstr "Τύπος myData για αποδείξεις"
-
-#: inc/class-oxygenwoosettings.php:1198
-msgid "The numbering sequences values are empty"
-msgstr "Οι τιμές των σειρών δεν έχουν οριστεί"
-
-#: inc/class-oxygenwoosettings.php:1206
-msgid "The taxes configuration has not been setup"
-msgstr "Η παράμετροι των φόρων δεν έχει ρυθμιστεί"
-
-#: inc/class-oxygenwoosettings.php:1212
-msgid "The payment methods have not been setup"
-msgstr "Οι τρόποι πληρωμής δεν έχουν ρυθμιστεί"
-
-#: inc/class-oxygenwoosettings.php:1218
-msgid "The default myData category has not been setup"
-msgstr "Η προεπιλεγμένη κατηγορία myData δεν έχει ρυθμιστεί"
-
-#: inc/class-oxygenwoosettings.php:1224
-msgid "The default myData classification type has not been setup"
-msgstr "Ο προεπιλεγμένος τύπος ταξινόμησης myData δεν έχει ρυθμιστεί"
-
-#: inc/class-oxygenorder.php:1608
-msgid "The VAT number field is mandatory for issuing an invoice."
-msgstr "Το πεδίο ΑΦΜ είναι υποχρεωτικό για την έκδοση τιμολογίου."
-
-#: inc/class-oxygenorder.php:1612
-msgid "The VAT number is incorrect."
-msgstr "Το ΑΦΜ που έχετε συμπληρώσει δεν είναι σωστό."
-
-#: inc/class-oxygenorder.php:1617
-msgid "The Profession field is mandatory for invoicing."
-msgstr "Το πεδίο Επαγγέλματος είναι υποχρεωτικό για την έκδοση τιμολογίου."
-
-#: inc/class-oxygenorder.php:1621
-msgid "The DOU field is mandatory for issuing an invoice."
-msgstr "Το πεδίο ΔΟΥ είναι υποχρεωτικό για την έκδοση τιμολογίου."
-
-#: inc/class-oxygenwoosettings.php:1230
-msgid "The default myData category receipt has not been setup"
-msgstr "Η προεπιλεγμένη κατηγορία myData για αποδείξεις δεν έχει ρυθμιστεί"
-
-#: inc/class-oxygenwoosettings.php:1236
-msgid "The default myData classification receipt type has not been setup"
-msgstr "Ο προεπιλεγμένος τύπος ταξινόμησης myData για αποδείξεις δεν έχει ρυθμιστεί"
-
-#: inc/class-wc-oxygenpayment-gateway.php:96
 msgid "Oxygen Payments are not activated. Sign up here to enable them."
 msgstr "Δεν έχετε ενεργή την υπηρεσία Oxygen Payments. Για να ενεργοποιήσετε το plugin, εγγραφείτε εδώ:"
 
-#: inc/class-wc-oxygenpayment-gateway.php:139
+msgid "Oxygen Payments enabled successfully."
+msgstr "Τα Oxygen Payments ενεργοποιήθηκαν επιτυχώς."
+
 msgid "Enable or Disable Oxygen Payment Gateway"
 msgstr "Ενεργοποίηση ή απενεργοποίηση της πύλης πληρωμής Oxygen"
 
-#: inc/class-wc-oxygenpayment-gateway.php:145
 msgid "Add a new title for Oxygen Payments (Debit/Credit card)"
 msgstr "Προσθέστε νέο τίτλο για τα Oxygen Payments (Χρεωστική/Πιστωτική κάρτα)"
 
-#: inc/class-wc-oxygenpayment-gateway.php:146
 msgid "Oxygen Payments (Debit/Credit card)"
 msgstr "Oxygen Payments (Χρεωστική/Πιστωτική κάρτα)"
 
-#: inc/class-wc-oxygenpayment-gateway.php:153
 msgid "You will be redirected to a secure payment environment. Please wait until the transaction is completed."
 msgstr "Θα οδηγηθείτε σε ασφαλές περιβάλλον πληρωμής. Παραμείνετε μέχρι να ολοκληρωθεί η συναλλαγή."
 
-#: inc/class-wc-oxygenpayment-gateway.php:155
 msgid "Add a description for the Oxygen Payment Gateway that will be displayed to customers at checkout."
 msgstr "Προσθέστε περιγραφή για την Πύλη Πληρωμών Oxygen που θα δουν οι πελάτες στη σελίδα ολοκλήρωσης αγοράς."
 
-#: inc/class-wc-oxygenpayment-gateway.php:163
 msgid "Instructions on how to pay via Oxygen Payments"
 msgstr "Οδηγίες για το πώς να πληρώσετε μέσω Oxygen Payments"
 
-#: inc/class-wc-oxygenpayment-gateway.php:52
 msgid "Enable Oxygen Payments plugin for processing online card payments."
 msgstr "Ενεργοποίηση Oxygen Payments plugin για την online χρέωση κάρτας."
 
-#: inc/class-wc-oxygenpayment-gateway.php:279
 msgid "Order's Number:"
 msgstr "Αρ. Παραγγελίας:"
 
-#: inc/class-wc-oxygenpayment-gateway.php:282
 msgid "Total"
 msgstr "Σύνολο"
 
-#: inc/class-wc-invoice-email-template.php:282
+msgid "Shipping"
+msgstr "Μεταφορικά"
+
+msgid "Subtotal (incl. VAT)"
+msgstr "Υποσύνολο (συμπ. ΦΠΑ)"
+
+msgid "Payment by IRIS"
+msgstr "Πληρωμή με IRIS"
+
+msgid "Payment by card"
+msgstr "Πληρωμή με κάρτα"
+
+msgid "Instant payment"
+msgstr "Άμεση πληρωμή"
+
 msgid "Invoice Email"
 msgstr "Αποστολή παραστατικού"
 
-#: inc/class-wc-invoice-email-template.php:282
 msgid "You can use this type of email in order to send the document receipt/invoice of the order."
 msgstr "Μπορείτε να χρησιμοποιήσετε αυτόν τον τύπο email για να στείλετε την απόδειξη/τιμολόγιο της παραγγελίας."
 
-#: inc/class-wc-invoice-email-template.php:282
 msgid "Document invoice/receipt/notice for this order."
 msgstr "Αποδεικτικό παραγγελίας απόδειξη/τιμολόγιο/ειδοποίηση."
 
-#: inc/class-wc-invoice-email-template.php:282
 msgid "Your document is attached on this email."
 msgstr "Το έγγραφο της παραγγελίας σας, επισυνάπτεται σε αυτό το email."
 
-#. Plugin Name of the plugin/theme
-msgid "Oxygen MyData"
-msgstr "Oxygen MyData"
+msgid "We could not automatically create the invoice, as the document type is different from the default type for automatic invoice creation."
+msgstr "Δεν είναι δυνατή η αυτόματη έκδοση του εγγράφου καθώς ο τύπος του δε συμφωνεί με τον προκαθορισμένο τύπο έκδοσης εγγράφου."
 
-#. Plugin URI of the plugin/theme
-msgid "https://wordpress.org/plugins/oxygen-mydata/"
-msgstr "https://wordpress.org/plugins/oxygen-mydata/"
+msgid "The vat number field is mandatory for issuing an invoice."
+msgstr "Το πεδίο ΑΦΜ είναι υποχρεωτικό για την έκδοση τιμολογίου."
 
-#. Description of the plugin/theme
-msgid "A WordPress plugin to connect WooCommerce with Oxygen Pelatologio and MyData"
-msgstr "Ένα πρόσθετο για το WordPress για τον συγχρονισμό του Oxygen Πελατολόγιο και του WooCommerce"
+msgid "The vat number is incorrect."
+msgstr "Το ΑΦΜ που έχετε συμπληρώσει δεν είναι σωστό."
 
-#. Author URI of the plugin/theme
-msgid "https://pelatologio.gr/"
-msgstr "https://pelatologio.gr/"
+msgid "This Tax id does not match selected country."
+msgstr "Το ΑΦΜ που εισάγατε δεν αντιστοιχεί στην επιλεγμένη χώρα."
 
-#~ msgid "Not paid"
-#~ msgstr "Ανεξόφλητο"
+msgid "The job field is mandatory for invoicing."
+msgstr "Το πεδίο Επαγγέλματος είναι υποχρεωτικό για την έκδοση τιμολογίου."
 
-#~ msgid "Default Customer"
-#~ msgstr "Προεπιλεγμένος πελάτης"
+msgid "The tax office field is mandatory for issuing an invoice."
+msgstr "Το πεδίο ΔΟΥ είναι υποχρεωτικό για την έκδοση τιμολογίου."
 
-#~ msgid "Work Field"
-#~ msgstr "Αντικείμενο εργασίας"
+msgid "The company name field is mandatory for issuing an invoice."
+msgstr "Το πεδίο επωνυμία εταιρείας είναι υποχρεωτικό για την έκδοση τιμολογίου."
 
-#~ msgctxt "placeholder"
-#~ msgid "Work Field"
-#~ msgstr "Αντικείμενο εργασίας"
+msgid "Please fill VAT ID"
+msgstr "Παρακαλώ συμπληρώστε το ΑΦΜ"
 
-#~ msgid "Work field"
-#~ msgstr "Αντικείμενο εργασίας"
+msgid "Please fill billing job"
+msgstr "Παρακαλώ συμπληρώστε το αντικείμενο εργασίας"
 
-#~ msgid "Test"
-#~ msgstr "Δοκιμαστικό"
+msgid "Please fill billing tax office"
+msgstr "Παρακαλώ συμπληρώστε τη ΔΟΥ"
 
-#~ msgid "Oxygen MyData for WooCommerce"
-#~ msgstr "Oxygen MyData για το WooCommerce"
+msgid "Please fill the billing company name"
+msgstr "Παρακαλώ συμπληρώστε την επωνυμία της εταιρείας"
+
+msgid "VAT Number"
+msgstr "ΑΦΜ"
+
+msgid "Job Description"
+msgstr "Επάγγελμα"
+
+msgid "Tax Office"
+msgstr "ΔΟΥ"
+
+msgid "Company Name"
+msgstr "Επωνυμία εταιρείας"
+
+msgid "ex. MyCompany"
+msgstr "πχ. Η εταιρεία μου"
+
+msgid "I need an invoice"
+msgstr "Να εκδοθεί τιμολόγιο"
+
+msgid "The following errors were found when creating a new contact:"
+msgstr "Βρέθηκαν τα παρακάτω σφάλματα κατά τη δημιουργία νέας επαφής:"
+
+msgid "Could not create contact"
+msgstr "Δεν μπόρεσε να δημιουργηθεί επαφή"
+
+msgid "<p>Oxygen API Κey not found. <a href=\"%s\">Click here to create one.</a>.</p>"
+msgstr "<p>Δεν βρέθηκε Oxygen API Key.<a href=\"%s\">Πατήστε εδώ για δημιουργία νέου.</a>.</p>"
+
+msgid "Could not verify request"
+msgstr "Αδυναμία επαλήθευσης αιτήματος"
+
+msgid "Invalid Document Type"
+msgstr "Μη έγκυρος Τύπος Παραστατικού"
+
+msgid "Document Type has not been defined"
+msgstr "Δεν έχει οριστεί Τύπος Παραστατικού"
+
+msgid "Payment Method not found"
+msgstr "Δε βρέθηκε Τρόπος Πληρωμής"
+
+msgid "Invoice Details are missing or incomplete"
+msgstr "Τα Στοιχεία Τιμολόγησης είναι κενά ή ελλιπή"
+
+msgid "Notice created successfully"
+msgstr "Η ειδοποίηση δημιουργήθηκε επιτυχώς"
+
+msgid "Document created successfully"
+msgstr "Το παραστατικό δημιουργήθηκε επιτυχώς"
+
+msgid "Could not create invoice"
+msgstr "Δεν μπορέσαμε να δημιουργήσουμε το παραστατικό"
+
+msgid "Could not create notice"
+msgstr "Δεν μπορέσαμε να δημιουργήσουμε την ειδοποίηση"
+
+msgid "Document sent successfully to customer\'s email address."
+msgstr "Το παραστατικό εστάλη επιτυχώς στην διεύθυνση email του πελάτη."
+
+msgid "An error occurred while sending document via email."
+msgstr "Παρουσιάστηκε σφάλμα κατά την αποστολή του εγγράφου μέσω email."
+
+msgid "Document has no name."
+msgstr "Το έγγραφο δεν έχει όνομα."
+
+msgid "PDF document downloaded successfully."
+msgstr "Έγινε επιτυχής λήψη του αρχείου PDF."
+
+msgid "An error occurred while downloading the file."
+msgstr "Παρουσιάστηκε σφάλμα κατά τη λήψη του αρχείου."
+
+msgid "Something went wrong."
+msgstr "Κάτι πήγε στραβά."
+
+msgid "Your payment failed."
+msgstr "Η πληρωμή απέτυχε."
+
+msgid "Please do not refresh the page to complete the payment."
+msgstr "Παρακαλούμε μην ανανεώνετε τη σελίδα για την ολοκλήρωση της πληρωμής."
+
+msgid "An error occurred while changing option."
+msgstr "Παρουσιάστηκε σφάλμα κατά την αλλαγή επιλογής."
+
+msgid "The gateway has been disabled successfully."
+msgstr "Η πύλη έχει απενεργοποιηθεί επιτυχώς."
+
+msgid "One or more fields mandatory for invoice creation are empty."
+msgstr "Ένα ή περισσότερα υποχρεωτικά πεδία για την έκδοση του τιμολογίου, είναι κενά."
+
+msgid "One or more fields mandatory for invoice creation are empty or invalid according to VIES."
+msgstr "Ένα ή περισσότερα υποχρεωτικά πεδία για την έκδοση του τιμολογίου, είναι κενά ή μη έγκυρα σύμφωνα με το VIES."
+
+msgid "This will override the classification Category value"
+msgstr "Η ρύθμιση αυτή θα αναιρέσει την επιλεγμένη Κατηγορία χαρακτηρισμού"
+
+msgid "This will override the classification Type value"
+msgstr "Η ρύθμιση αυτή θα αναιρέσει τον επιλεγμένο Τύπο χαρακτηρισμού"
+
+msgid "myDATA classification Category for Invoice of Goods/Shipping is empty."
+msgstr "Η Κατηγορία χαρακτηρισμού myDATA για Τιμολόγιο Πώλησης/Δελτίο Αποστολής (ΤΠΔΑ) είναι κενή."
+
+msgid "myDATA classification Type for Invoice of Goods/Shipping is empty."
+msgstr "Ο Τύπος χαρακτηρισμού myDATA για Τιμολόγιο Πώλησης/Δελτίο Αποστολής (ΤΠΔΑ) είναι κενός."
+
+msgid "myDATA classification Category for Invoice of Service is empty."
+msgstr "Η Κατηγορία χαρακτηρισμού myDATA για Τιμολόγιο Παροχής Υπηρεσιών (ΤΠΥ) είναι κενή."
+
+msgid "myDATA classification Type for Invoice of Service is empty."
+msgstr "Ο Τύπος χαρακτηρισμού myDATA για Τιμολόγιο Παροχής Υπηρεσιών (ΤΠΥ) είναι κενός."
+
+msgid "Document Series for Invoice of Service has not been set. If you don’t set it, then all invoices will be created without one."
+msgstr "Η Σειρά για Τιμολόγιο Παροχής Υπηρεσιών (ΤΠΥ) δεν έχει οριστεί. Αν δεν την ορίσετε τα παραστατικά θα δημιουργούνται χωρίς αυτή."
+
+msgid "Document Series for Invoice of Goods/Shipping has not been set. If you don’t set it, then all invoices will be created without one."
+msgstr "Η Σειρά για Τιμολόγιο Πώλησης/Δελτίο Αποστολής (ΤΠΔΑ) δεν έχει οριστεί. Αν δεν την ορίσετε τα παραστατικά θα δημιουργούνται χωρίς αυτή."
+
+msgid "myDATA classification Category for Receipt of Goods is empty."
+msgstr "Η Κατηγορία χαρακτηρισμού myDATA για Απόδειξη Λιανικής Πώλησης (ΑΛΠ) είναι κενή."
+
+msgid "myDATA classification Type for Receipt of Goods is empty."
+msgstr "Ο Τύπος χαρακτηρισμού myDATA για Απόδειξη Λιανικής Πώλησης (ΑΛΠ) είναι κενός."
+
+msgid "myDATA classification Category for Receipt of Service is empty."
+msgstr "Η Κατηγορία χαρακτηρισμού myDATA για Απόδειξη Παροχής Υπηρεσιών (ΑΠΥ) είναι κενή."
+
+msgid "myDATA classification Type for Receipt of Service is empty."
+msgstr "Ο Τύπος χαρακτηρισμού myDATA για Απόδειξη Παροχής Υπηρεσιών (ΑΠΥ) είναι κενός."
+
+msgid "Document Series for Receipt of Service has not been set. If you don’t set it, then all invoices will be created without one."
+msgstr "Η Σειρά για Απόδειξη Παροχής Υπηρεσιών (ΑΠΥ) δεν έχει οριστεί. Αν δεν την ορίσετε τα παραστατικά θα δημιουργούνται χωρίς αυτή."
+
+msgid "Document Series for Receipt of Goods has not been set. If you don’t set it, then all invoices will be created without one."
+msgstr "Η Σειρά για Απόδειξη Λιανικής Πώλησης (ΑΛΠ) δεν έχει οριστεί. Αν δεν την ορίσετε τα παραστατικά θα δημιουργούνται χωρίς αυτή."
+
+msgid "myDATA classification Category for Invoice of Goods/Intra-Community Shipping is empty."
+msgstr "Η Κατηγορία χαρακτηρισμού myDATA για Τιμολόγιο Πώλησης/Ενδοκοινοτικές Παραδόσεις είναι κενή."
+
+msgid "myDATA classification Type for Invoice of Goods/Intra-Community Shipping is empty."
+msgstr "Ο Τύπος χαρακτηρισμού myDATA για Τιμολόγιο Πώλησης/Ενδοκοινοτικές Παραδόσεις είναι κενός."
+
+msgid "myDATA classification Category for Invoice of Service/Intra-Community Services is empty."
+msgstr "Η Κατηγορία χαρακτηρισμού myDATA για Τιμολόγιο Παροχής/Ενδοκοινοτική Παροχή Υπηρεσιών είναι κενή."
+
+msgid "myDATA classification Type for Invoice of Service/Intra-Community Services is empty."
+msgstr "Ο Τύπος χαρακτηρισμού myDATA για Τιμολόγιο Παροχής/Ενδοκοινοτική Παροχή Υπηρεσιών είναι κενός."
+
+
+msgid "No Tax selected for Intra-Community Invoices."
+msgstr "Δεν έχει επιλεχθεί Φόρος για τα Ενδοκοινοτικά Τιμολόγια."
+
+msgid "Select Type"
+msgstr "Επιλέξτε Τύπο"
+
+msgid "Select Category"
+msgstr "Επιλέξτε Κατηγορία"
+
+msgid "Product classification Category for Invoice of Goods/Shipping"
+msgstr "Κατηγορία χαρακτηρισμού προϊόντος για Τιμολόγιο Πώλησης/Δελτίο Αποστολής (ΤΠΔΑ)"
+
+msgid "Product classification Type for Invoice of Goods/Shipping"
+msgstr "Τύπος χαρακτηρισμού προϊόντος για Τιμολόγιο Πώλησης/Δελτίο Αποστολής (ΤΠΔΑ)"
+
+msgid "Product classification Category for Invoice of Service"
+msgstr "Κατηγορία χαρακτηρισμού προϊόντος για Τιμολόγιο Παροχής Υπηρεσιών (ΤΠΥ)"
+
+msgid "Product classification Type for Invoice of Service"
+msgstr "Τύπος χαρακτηρισμού προϊόντος για Τιμολόγιο Παροχής Υπηρεσιών (ΤΠΥ)"
+
+msgid "Product classification Category for Receipt of Goods"
+msgstr "Κατηγορία χαρακτηρισμού προϊόντος για Απόδειξη Λιανικής Πώλησης (ΑΛΠ)"
+
+msgid "Product classification Type for Receipt of Goods"
+msgstr "Τύπος χαρακτηρισμού προϊόντος για Απόδειξη Λιανικής Πώλησης (ΑΛΠ)"
+
+msgid "Product classification Category for Receipt of Service"
+msgstr "Κατηγορία χαρακτηρισμού προϊόντος για Απόδειξη Παροχής Υπηρεσιών (ΑΠΥ)"
+
+msgid "Product classification Type for Receipt of Service"
+msgstr "Τύπος χαρακτηρισμού προϊόντος για Απόδειξη Παροχής Υπηρεσιών (ΑΠΥ)"
+
+msgid "Product classification Category for Invoice of Goods/Intra-Community Shipping"
+msgstr "Κατηγορία χαρακτηρισμού προϊόντος για Τιμολόγιο Πώλησης/Ενδοκοινοτικές Παραδόσεις"
+
+msgid "Product classification Type for Invoice of Goods/Intra-Community Shipping"
+msgstr "Τύπος χαρακτηρισμού προϊόντος για Τιμολόγιο Πώλησης/Ενδοκοινοτικές Παραδόσεις"
+
+msgid "Product classification Category for Invoice of Service/Intra-Community Services"
+msgstr "Κατηγορία χαρακτηρισμού προϊόντος για Τιμολόγιο Παροχής/Ενδοκοινοτική Παροχή Υπηρεσιών"
+
+msgid "Product classification Type for Invoice of Service/Intra-Community Services"
+msgstr "Τύπος χαρακτηρισμού προϊόντος για Τιμολόγιο Παροχής/Ενδοκοινοτική Παροχή Υπηρεσιών"
+
+msgid "Enter your api key to complete the settings."
+msgstr "Εισάγετε το api key σας για να μπορέσετε να ολοκληρώσετε τις ρυθμίσεις."
+
+msgid "80mm ( for thermal printer)"
+msgstr "80mm ( για θερμικό εκτυπωτή)"
+
+msgid "Document Type"
+msgstr "Τύπος Εγγράφου"
+
+msgid "Select document type"
+msgstr "Επιλέξτε τύπο παραστατικού"
+
+msgid "Create invoice"
+msgstr "Δημιουργία παραστατικού"
+
+msgid "Create notice"
+msgstr "Δημιουργία ειδοποίησης"
+
+msgid "Select print mode (optional)"
+msgstr "Επιλέξτε μέγεθος εκτύπωσης (προαιρετικό)"
+
+msgid "Customer VAT/TIN number"
+msgstr "Υπάρχουσα τιμή ΑΦΜ"
+
+msgid "Customer Job Description"
+msgstr "Υπάρχουσα τιμή για το αντικείμενο εργασίας"
+
+msgid "Customer Tax Office"
+msgstr "Υπάρχουσα τιμή ΔΟΥ"
+
+msgid "Auto-issue an invoice or notice when this field is checked"
+msgstr "Έκδοση τιμολογίου κατά την επιλογή αυτού του πεδίου"
+
+msgid "There are no active settings for Taxes. Navigate to WooCommerce -> Tax to set up your e-shop taxes."
+msgstr "Δεν έχει γίνει καμία ρύθμιση φόρων. Πηγαίνετε εδώ WooCommerce -> Tax για να ρυθμίσετε τους φόρους του e-shop σας."
+
+msgid "Select"
+msgstr "Επιλέξτε"
+
+msgid "Do not create automatically"
+msgstr "Να μην δημιουργείται αυτόματα"
+
+msgid "Download Oxygen Settings"
+msgstr "Λήψη Ρυθμίσεων Oxygen"
+
+msgid "Download Oxygen Log File"
+msgstr "Λήψη Καταγραφής Oxygen"
+
+msgid "Download most recent Oxygen Log"
+msgstr "Λήψη πιο πρόσφατης καταγραφής"
+
+msgid "Issue Invoice"
+msgstr "Έκδοση τιμολογίου"
+
+msgid "VAT #"
+msgstr "ΑΦΜ"
+
+msgid "1 is on, 0 is off"
+msgstr "Το 1 είναι ενεργοποιημένο, το 0 είναι απενεργοποιημένο"
+
+msgid "Greek"
+msgstr "Ελληνικά"
+
+msgid "English"
+msgstr "Αγγλικά"
+
+msgid "Mandatory field"
+msgstr "Υποχρεωτικό πεδίο"
+
+msgid "Oxygen MyData Plugin Manual"
+msgstr "Οδηγίες για τις ρυθμίσεις του Oxygen MyData Plugin"
+
+msgid "Could not create invoice: Empty field %1$s in products line item #%2$d"
+msgstr "Δεν ήταν δυνατή η δημιουργία του παραστατικού: Το πεδίο %1$s στις γραμμές προϊόντων στη γραμμή #%2$d είναι κενό."
+
+msgid "Could not create invoice: Empty field %1$s for shipping data."
+msgstr "Δεν ήταν δυνατή η δημιουργία του παραστατικού: Το πεδίο %1$s που αφορά τα στοιχεία διακίνησης είναι κενό."
+
+msgid "Enabling this option allows you to add shipping details on documents like Invoice of Goods/Receipts of Goods."
+msgstr "Ενεργοποιώντας αυτή την επιλογή θα μπορείτε να εισάγετε στοιχεία διακίνησης σε παραστατικά πώλησης αγαθών."
+
+msgid "Use Shipping Data:"
+msgstr "Χρήση Στοιχείων Διακίνησης"
+
+msgid "Shipping Data"
+msgstr "Στοιχεία Διακίνησης"
+
+msgid "Transfer Data"
+msgstr "Στοιχεία Μεταφοράς"
+
+msgid "Settings Shipping Data"
+msgstr "Ρυθμίσεις Στοιχείων Διακίνησης"
+
+msgid "Move purpose"
+msgstr "Σκοπός μεταφοράς"
+
+msgid "Other move purpose title"
+msgstr "Άλλος σκοπός μεταφοράς"
+
+msgid "Vehicle number"
+msgstr "Αριθμός οχήματος"
+
+msgid "Comments"
+msgstr "Σχόλια"
+
+msgid "Pick up details"
+msgstr "Τόπος φόρτωσης"
+
+msgid "Pick up branch code"
+msgstr "Κωδικός υποκαταστήματος"
+
+msgid "Pick up street"
+msgstr "Οδός"
+
+msgid "Pick up address number"
+msgstr "Αριθμός"
+
+msgid "Pick up postal_code"
+msgstr "Τ.Κ."
+
+msgid "Pick up city"
+msgstr "Πόλη"
+
+msgid "Pick up country"
+msgstr "Χώρα"
+
+msgid "Correlated entities"
+msgstr "Συσχετιζόμενες οντότητες (π.χ. Μεταφορική)"
+
+msgid "Transport company"
+msgstr "Μεταφορική εταιρεία"
+
+msgid "Entities table"
+msgstr "Πίνακας οντοτήτων"
+
+msgid "Upload CSV"
+msgstr "Μεταφόρτωση CSV"
+
+#. translators: %s: example CSV download link
+#, php-format
+msgid "Upload a CSV file with the transport companies. Download an example file: %s"
+msgstr "Μεταφορτώστε ένα αρχείο CSV με τις μεταφορικές εταιρείες. Κατεβάστε ένα παράδειγμα αρχείου: %s"
+
+msgid "When enabled, the transport company (correlated entity) is matched to the order shipping method and transmitted with the shipping data."
+msgstr "Όταν είναι ενεργοποιημένο, η μεταφορική εταιρεία (συσχετιζόμενη οντότητα) αντιστοιχίζεται με τον τρόπο αποστολής της παραγγελίας και διαβιβάζεται μαζί με τα στοιχεία αποστολής."
+
+msgid "Enable correlated entities"
+msgstr "Ενεργοποίηση συσχετιζόμενων οντοτήτων (μεταφορική)"
+
+msgid "Add Company"
+msgstr "Προσθήκη μεταφορικής"
+
+msgid "Set as default"
+msgstr "Προεπιλογή"
+
+msgid "Default"
+msgstr "Προεπιλεγμένο"
+
+msgid "Edit"
+msgstr "Επεξεργασία"
+
+msgid "Delete"
+msgstr "Διαγραφή"
+
+msgid "Oxygen - Shipping Data"
+msgstr "Oxygen - Στοιχεία Διακίνησης"
+
+msgid "Load from general settings Oxygen"
+msgstr "Φόρτωση από γενικές ρυθμίσεις Oxygen"
+
+msgid "Click here for more about the mandatory transport documents"
+msgstr "Δείτε εδώ για την υποχρεωτικότητα των στοιχείων διακίνησης"
+
+msgid "Select default measurement unit to applied for products with empty measurement unit."
+msgstr "Επιλέξτε την προεπιλεγμένη μονάδα μέτρησης που θα εφαρμοστεί για προϊόντα με κενή μονάδα μέτρησης."
+
+msgid "Measurement Unit"
+msgstr "Μονάδα μέτρησης"
+
+msgid "Product Description"
+msgstr "Περιγραφή Προϊόντος"
+
+msgid "Quantity"
+msgstr "Ποσότητα"
+
+msgid "Unit Net Value"
+msgstr "Καθαρή Τιμή Μονάδας"
+
+msgid "Tax ID"
+msgstr "Κωδικός Φόρου"
+
+msgid "VAT Amount"
+msgstr "Ποσό ΦΠΑ"
+
+msgid "Net Amount"
+msgstr "Καθαρό Ποσό"
+
+msgid "myDATA Classification Category"
+msgstr "Κατηγορία Χαρακτηρισμού myDATA"
+
+msgid "myDATA Classification Type"
+msgstr "Τύπος Χαρακτηρισμού myDATA"
+
+msgid "Transmit the above shipping data during automatic creation of document"
+msgstr "Διαβίβαση των παραπάνω στοιχείων διακίνησης κατά την αυτόματη δημιουργία παραστατικού"
+
+msgid "Could not auto create invoice , because of shipping data. Check <a href=\"%s\">here</a> , if last option is enabled and try again."
+msgstr "Δεν ήταν δυνατή η αυτόματη δημιουργία τιμολογίου, λόγω στοιχείων διακίνησης. Ελέγξτε <a href=\"%s\">εδώ</a>, εάν η τελευταία επιλογή είναι ενεργοποιημένη και προσπαθήστε ξανά."
+
+msgid "By choosing to transmit the above information, documents will be automatically issued with the specified shipping details."
+msgstr "Επιλέγοντας να διαβιβάζονται τα παραπάνω στοιχεία, θα εκδίδονται αυτόματα παραστατικά με τα συγκεκριμένα στοιχεία διακίνησης."
+
+msgid  "Could not auto create invoice , because of shipping data. Check fields <a href=\"%s\">here</a>."
+msgstr "Δεν ήταν δυνατή η αυτόματη δημιουργία τιμολογίου, λόγω στοιχείων διακίνησης. Ελέγξτε τα στοιχεία διακίνησης <a href=\"%s\">εδώ</a>."
+
+msgid "Your transaction is in progress, please wait."
+msgstr "Η συναλλαγή σας βρίσκεται σε εξέλιξη , παρακαλώ περιμένετε."
+
+msgid "Your transaction failed."
+msgstr "Η συναλλαγή σας απέτυχε."
+
+msgid "IRIS payment: Success"
+msgstr "Πληρωμή IRIS: Επιτυχής"
+
+msgid "IRIS payment: Failed"
+msgstr "Πληρωμή IRIS: Αποτυχία"
+
+msgid "Payment by card: Success"
+msgstr "Πληρωμή με κάρτα: Επιτυχής"
+
+msgid "Payment by card: Failed"
+msgstr "Πληρωμή με κάρτα: Αποτυχία"
+
+msgid "IRIS Transfer: Completed"
+msgstr "Μεταφορά IRIS: Ολοκληρώθηκε"
+
+msgid "IRIS Transfer: Failed"
+msgstr "Μεταφορά IRIS: Αποτυχία"
+
+#: inc/class-skroutz-uploader.php
+msgid "Skroutz Invoice Uploader"
+msgstr "Μεταφόρτωση Παραστατικών Skroutz"
+
+#: inc/class-skroutz-uploader.php
+msgid "Skroutz Invoice"
+msgstr "Τιμολόγιο Skroutz"
+
+#: inc/class-skroutz-uploader.php
+msgid "Upload Invoice to Skroutz"
+msgstr "Μεταφόρτωση Τιμολογίου στο Skroutz"
+
+#: inc/class-skroutz-uploader.php
+msgid "Invoice uploaded to Skroutz"
+msgstr "Το τιμολόγιο μεταφορτώθηκε στο Skroutz"
+
+#: inc/class-skroutz-uploader.php
+msgid "Invoice uploaded to Skroutz successfully."
+msgstr "Το τιμολόγιο μεταφορτώθηκε επιτυχώς στο Skroutz."
+
+#: inc/class-skroutz-uploader.php
+msgid "Invoice uploaded manually to Skroutz."
+msgstr "Το τιμολόγιο μεταφορτώθηκε χειροκίνητα στο Skroutz."
+
+#: inc/class-skroutz-uploader.php
+msgid "Unauthorized"
+msgstr "Μη εξουσιοδοτημένο"
+
+#: inc/class-skroutz-uploader.php
+msgid "Order not found."
+msgstr "Η παραγγελία δεν βρέθηκε."
+
+#: inc/class-skroutz-uploader.php
+msgid "Invalid order ID."
+msgstr "Μη έγκυρος κωδικός παραγγελίας."
+
+#: inc/class-skroutz-uploader.php
+msgid "No invoice found for this order."
+msgstr "Δεν βρέθηκε τιμολόγιο για αυτή την παραγγελία."
+
+#: inc/class-skroutz-uploader.php
+msgid "Skroutz API token is not configured. Please add it in Skroutz Invoice Uploader → Settings."
+msgstr "Το API token Skroutz δεν έχει ρυθμιστεί. Παρακαλώ προσθέστε το στο Μεταφόρτωση Τιμολογίων Skroutz → Ρυθμίσεις."
+
+#: inc/class-skroutz-uploader.php
+msgid "API token is not configured. Please add your Skroutz API token in Settings."
+msgstr "Το API token δεν έχει ρυθμιστεί. Παρακαλώ προσθέστε το Skroutz API token στις Ρυθμίσεις."
+
+#: inc/class-skroutz-uploader.php
+msgid "API connection successful!"
+msgstr "Η σύνδεση API ήταν επιτυχής!"
+
+#: inc/class-skroutz-uploader.php
+#, php-format
+msgid "API connection failed: %s"
+msgstr "Η σύνδεση API απέτυχε: %s"
+
+#: inc/class-skroutz-uploader.php
+#, php-format
+msgid "Failed to download invoice PDF: %s"
+msgstr "Αποτυχία λήψης PDF τιμολογίου: %s"
+
+#: inc/class-skroutz-uploader.php
+msgid "Could not retrieve a valid PDF from the Oxygen API. Check your API credentials."
+msgstr "Δεν ήταν δυνατή η λήψη έγκυρου PDF από το Oxygen API. Ελέγξτε τα διαπιστευτήρια API."
+
+#: inc/class-skroutz-uploader.php
+#, php-format
+msgid "Failed to upload invoice to Skroutz: %s"
+msgstr "Αποτυχία μεταφόρτωσης τιμολογίου στο Skroutz: %s"
+
+#: inc/class-skroutz-uploader.php
+#, php-format
+msgid "Skroutz API returned an error (HTTP %1$s): %2$s"
+msgstr "Το Skroutz API επέστρεψε σφάλμα (HTTP %1$s): %2$s"
+
+#: inc/class-skroutz-uploader.php
+#, php-format
+msgid "Queue processing complete. Uploaded: %1$d, Errors: %2$d."
+msgstr "Η επεξεργασία ουράς ολοκληρώθηκε. Μεταφορτώθηκαν: %1$d, Σφάλματα: %2$d."
+
+#: inc/class-skroutz-uploader.php
+msgid "Cron job rescheduled successfully."
+msgstr "Η χρονοπρογραμματισμένη εργασία αναπρογραμματίστηκε επιτυχώς."
+
+#: inc/class-skroutz-uploader.php
+#, php-format
+msgid "Cleared %d completed queue items."
+msgstr "Διαγράφηκαν %d ολοκληρωμένα στοιχεία ουράς."
+
+#: inc/class-skroutz-uploader.php
+msgid "Queue cleared — all items removed."
+msgstr "Η ουρά εκκαθαρίστηκε — όλα τα στοιχεία διαγράφηκαν."
+
+#: inc/class-skroutz-uploader.php
+#, php-format
+msgid "Reset %d failed queue items back to pending."
+msgstr "Επαναφέρθηκαν %d αποτυχημένα στοιχεία ουράς σε αναμονή."
+
+#: inc/class-skroutz-uploader.php
+msgid "No log file found for Skroutz Uploader."
+msgstr "Δεν βρέθηκε αρχείο καταγραφής για το Skroutz Uploader."
+
+#: inc/class-skroutz-uploader.php
+msgid "Settings saved."
+msgstr "Οι ρυθμίσεις αποθηκεύτηκαν."
+
+#: inc/class-skroutz-uploader.php
+msgid "Dashboard"
+msgstr "Πίνακας Ελέγχου"
+
+#: inc/class-skroutz-uploader.php
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+#: inc/class-skroutz-uploader.php
+msgid "Provided by Oxygen with love"
+msgstr "Παρέχεται από το Oxygen με αγάπη"
+
+#: inc/class-skroutz-uploader.php
+msgid "Total Items"
+msgstr "Σύνολο Εγγραφών"
+
+#: inc/class-skroutz-uploader.php
+msgid "Pending"
+msgstr "Σε Αναμονή"
+
+#: inc/class-skroutz-uploader.php
+msgid "Processing"
+msgstr "Σε Επεξεργασία"
+
+#: inc/class-skroutz-uploader.php
+msgid "Completed"
+msgstr "Ολοκληρωμένα"
+
+#: inc/class-skroutz-uploader.php
+msgid "Manual Upload"
+msgstr "Χειροκίνητη Μεταφόρτωση"
+
+#: inc/class-skroutz-uploader.php
+msgid "Failed"
+msgstr "Αποτυχημένα"
+
+#: inc/class-skroutz-uploader.php
+msgid "Retry"
+msgstr "Επανάληψη"
+
+#: inc/class-skroutz-uploader.php
+msgid "Quick Actions"
+msgstr "Γρήγορες Ενέργειες"
+
+#: inc/class-skroutz-uploader.php
+msgid "Process Queue Now"
+msgstr "Επεξεργασία Ουράς Τώρα"
+
+#: inc/class-skroutz-uploader.php
+msgid "Reschedule Cron"
+msgstr "Αναπρογραμματισμός Cron"
+
+#: inc/class-skroutz-uploader.php
+msgid "Test API Connection"
+msgstr "Δοκιμή Σύνδεσης API"
+
+#: inc/class-skroutz-uploader.php
+msgid "Reset all failed items back to pending and retry?"
+msgstr "Επαναφορά όλων των αποτυχημένων εγγραφών σε αναμονή και επανάληψη;"
+
+#: inc/class-skroutz-uploader.php
+#, php-format
+msgid "Reset Failed (%d)"
+msgstr "Επαναφορά Αποτυχημένων (%d)"
+
+#: inc/class-skroutz-uploader.php
+msgid "This will permanently delete ALL items from the queue. Continue?"
+msgstr "Αυτό θα διαγράψει οριστικά ΟΛΕΣ τις εγγραφές από την ουρά. Συνέχεια;"
+
+#: inc/class-skroutz-uploader.php
+#, php-format
+msgid "Clear Queue (%d)"
+msgstr "Εκκαθάριση Ουράς (%d)"
+
+#: inc/class-skroutz-uploader.php
+msgid "Recent Queue Activity"
+msgstr "Πρόσφατη Δραστηριότητα Ουράς"
+
+#: inc/class-skroutz-uploader.php
+msgid "WC Order"
+msgstr "Παραγγελία WC"
+
+#: inc/class-skroutz-uploader.php
+msgid "Skroutz Order"
+msgstr "Παραγγελία Skroutz"
+
+#: inc/class-skroutz-uploader.php
+msgid "Status"
+msgstr "Κατάσταση"
+
+#: inc/class-skroutz-uploader.php
+msgid "Date"
+msgstr "Ημερομηνία"
+
+#: inc/class-skroutz-uploader.php
+msgid "Message"
+msgstr "Μήνυμα"
+
+#: inc/class-skroutz-uploader.php
+msgid "No recent activity."
+msgstr "Δεν υπάρχει πρόσφατη δραστηριότητα."
+
+#: inc/class-skroutz-uploader.php
+msgid "API Configuration"
+msgstr "Ρύθμιση API"
+
+#: inc/class-skroutz-uploader.php
+msgid "Skroutz API Token"
+msgstr "Skroutz API Token"
+
+#: inc/class-skroutz-uploader.php
+msgid "Your Skroutz API access token for uploading invoices. You can find this in your Skroutz merchant dashboard."
+msgstr "Το Skroutz API token για τη μεταφόρτωση τιμολογίων. Μπορείτε να το βρείτε στον πίνακα διαχείρισης Skroutz."
+
+#: inc/class-skroutz-uploader.php
+msgid "Environment"
+msgstr "Περιβάλλον"
+
+#: inc/class-skroutz-uploader.php
+msgid "Sandbox (https://api.sandbox.skroutz.dev)"
+msgstr "Δοκιμαστικό (https://api.sandbox.skroutz.dev)"
+
+#: inc/class-skroutz-uploader.php
+msgid "Live (https://api.skroutz.gr)"
+msgstr "Παραγωγικό (https://api.skroutz.gr)"
+
+#: inc/class-skroutz-uploader.php
+msgid "Select Sandbox for testing or Live for production invoice uploads."
+msgstr "Επιλέξτε Δοκιμαστικό για δοκιμές ή Παραγωγικό για πραγματικές μεταφορτώσεις τιμολογίων."
+
+#: inc/class-skroutz-uploader.php
+msgid "Oxygen API Key"
+msgstr "Oxygen API Key"
+
+#: inc/class-skroutz-uploader.php
+msgid "Read from the Oxygen plugin settings. To change it go to WooCommerce → Settings → Oxygen."
+msgstr "Διαβάζεται από τις ρυθμίσεις του Oxygen plugin. Για αλλαγή πηγαίνετε στο WooCommerce → Ρυθμίσεις → Oxygen."
+
+#: inc/class-skroutz-uploader.php
+msgid "Upload Settings"
+msgstr "Ρυθμίσεις Μεταφόρτωσης"
+
+#: inc/class-skroutz-uploader.php
+msgid "Enable Automatic Upload"
+msgstr "Ενεργοποίηση Αυτόματης Μεταφόρτωσης"
+
+#: inc/class-skroutz-uploader.php
+msgid "Automatically upload invoices when orders reach the configured status."
+msgstr "Αυτόματη μεταφόρτωση τιμολογίων όταν οι παραγγελίες φτάσουν στην ρυθμισμένη κατάσταση."
+
+#: inc/class-skroutz-uploader.php
+msgid "Maximum Retries"
+msgstr "Μέγιστος Αριθμός Επαναλήψεων"
+
+#: inc/class-skroutz-uploader.php
+msgid "How many times to retry failed uploads before marking them as permanently failed (1-10)."
+msgstr "Πόσες φορές να επαναληφθεί η αποτυχημένη μεταφόρτωση πριν επισημανθεί ως οριστικά αποτυχημένη (1-10)."
+
+#: inc/class-skroutz-uploader.php
+msgid "Maintenance"
+msgstr "Συντήρηση"
+
+#: inc/class-skroutz-uploader.php
+msgid "Cleanup After Days"
+msgstr "Εκκαθάριση μετά από Ημέρες"
+
+#: inc/class-skroutz-uploader.php
+msgid "Delete completed queue items and local PDF files after this many days (1-365)."
+msgstr "Διαγραφή ολοκληρωμένων εγγραφών ουράς και τοπικών αρχείων PDF μετά από τόσες ημέρες (1-365)."
+
+#: inc/class-skroutz-uploader.php
+msgid "Save Settings"
+msgstr "Αποθήκευση Ρυθμίσεων"
+
+#: inc/class-skroutz-uploader.php
+msgid "Download Log File"
+msgstr "Λήψη Αρχείου Καταγραφής"
+
+#: inc/class-skroutz-uploader.php
+msgid "User Manual"
+msgstr "Εγχειρίδιο Χρήστη"
+
+msgid "Download Oxygen Iris File"
+msgstr "Λήψη καταγραφής Oxygen Iris"
+
+msgid "Download Oxygen Transfer Log File"
+msgstr "Λήψη καταγραφής Oxygen Transfer"
+
